@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hrcq"
+version = "0.2.0a1"
+description = "HRC-Q Brückengeometriesprache V2 – Kombination und Rücklese"
+authors = [{name="Daniel Bauer"}]
+license = {text="CC BY-SA 4.0"}
+requires-python = ">=3.10"
+readme = "README.md"
+dependencies = []
+
+[tool.setuptools]
+packages = ["hrcq"]

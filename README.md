@@ -1,6 +1,14 @@
 # C12-HRC-Algebra-Formula-Collection
 
-[HRC-Q Brückengeometriesprache · Gesamtfassung mit Kombinationsregeln und Dynamik (PDF)](Brueckengeometriesprache/HRC-Q_Brueckengeometriesprache_Gesamt.pdf)
+## HRC-Q Brückengeometriesprache · V2 · 0.2.0-alpha
+
+[Start and examples](Brueckengeometriesprache/V2/) · [Complete PDF](Brueckengeometriesprache/V2/HRC-Q_Brueckengeometriesprache_V2.pdf) · [Cube appendix](Brueckengeometriesprache/V2/HRC-Q_V2_Anhang_Wuerfel.pdf) · [Step-by-step text](Brueckengeometriesprache/V2/Endlauf.txt)
+
+[Python adapter and installation](Brueckengeometriesprache/Python/) · [Worked example](Brueckengeometriesprache/Python/beispiel.py) · [Contribute](CONTRIBUTING.md) · [Report an issue](https://github.com/DanielBauer-TheBoon/C12-HRC-Algebra-Formula-Collection/issues/new)
+
+The adapter joins finite forms on their shared axes. The two residual lists preserve unmatched cells for exact recovery. Python 3.10 or later is sufficient to run the example. [Earlier release and provenance](https://doi.org/10.5281/zenodo.25453441).
+
+## Mathematical Formula Collection
 
 The Mathematical Formula Collection  contrasts classical mathematics with finite rational computation in the HRC/C12 system across 62 print pages. 200 addressable entries present the problem statement, the classical derivation, the HRC/C12 calculation on the same example, the named comparison quantity, and a classical reference. An alphabetical formula index covers all four parts, and the complete Markdown edition permits reuse under CC BY-SA 4.0.
 
