@@ -16,6 +16,8 @@ The Python adapter compares the returned cell sets and residual lists with the i
 
 **Messgrenze.** Der Takt ordnet die Modellschritte. Für den Datenvergleich zählt, ob sich die geprüften Angaben gegenüber der Referenz ändern. Bleiben die geprüften Werte gleich, lässt sich an ihnen keine Störung ablesen. Ein abweichendes Ergebnis allein belegt weder einen Kanalfehler noch einen Eingriff.
 
+[Technical note 01 · Rotationsbrücke und sichtbares Aufbausignal · Lean 4](Brueckengeometriesprache/HRCQ_TN01.lean)
+
 ### Quadral view · C12-Linse
 
 [Open the offline example](Brueckengeometriesprache/V2/Start.html) by downloading the HTML file and expanding **Optionale Ansicht · Quadraltafel**. The four readings share a single 4 × 4 input. In the example, the sum is 26/9 and the three contrasts are −8/9, 0 and −4/9. Two different inputs produce the same readings. Keep the original cells or the reconstruction data if later operations need individual values.
