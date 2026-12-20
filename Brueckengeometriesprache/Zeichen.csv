@@ -1,0 +1,17 @@
+﻿Text;Unicode;Name;Regel
+D;U+E100;Drift;Weg → Reihe
+C;U+E101;Cut-Off;V → V
+S;U+E102;Semantik;V → Bit
+I;U+E103;Invarianz;V → V
+L;U+E104;Schlupf;V×V → Bit
+F;U+E105;Flow;V → Richtung
+U;U+E106;Anker;V → V
+E;U+E107;Atlas / Residuum;Y → Y
+K;U+E108;Kristallisator;V → V
+R;U+E109;Resonanz;V×V → Q
+Z;U+E10A;Integrität;Y×V → Bericht
+>;U+E10B;Folge;u v >   v(u(x))
+&;U+E10C;Gabel;u v &   (u(x),v(x))
+=;U+E10D;Identität;=   x ↦ x
+<1;U+E10E;Linker Teil;<1   (x,y) ↦ x
+<2;U+E10F;Rechter Teil;<2   (x,y) ↦ y

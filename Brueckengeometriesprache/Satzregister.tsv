@@ -1,0 +1,100 @@
+Lean	Axioms
+Binaer.auswertung_korrekt	depends on axioms: [propext, Quot.sound]
+Binaer.befehl_zurueck	depends on axioms: [propext, Quot.sound]
+Binaer.bruch_zurueck	depends on axioms: [propext, Quot.sound]
+Binaer.folge_zurueck	depends on axioms: [propext, Quot.sound]
+Binaer.getrennt	depends on axioms: [propext]
+Binaer.programm_zurueck	depends on axioms: [propext, Quot.sound]
+Binaer.term_zurueck	depends on axioms: [propext, Quot.sound]
+Binaer.zahl_zurueck	depends on axioms: [propext, Quot.sound]
+Binaer.zellen_zurueck	depends on axioms: [propext, Quot.sound]
+Formsprache.durchlauf	depends on axioms: [propext, Quot.sound]
+Formsprache.durchlaufNull	depends on axioms: [propext, Quot.sound]
+Formsprache.eindeutig	depends on axioms: [propext]
+Formsprache.k04Beispiel	depends on axioms: [propext, Quot.sound]
+Formsprache.leseschritt	depends on axioms: [propext]
+Formsprache.ruecklesen	depends on axioms: [propext]
+Formsprache.werttreu	depends on axioms: [propext, Quot.sound]
+Gesamt.direktvergleich	depends on axioms: [propext, Quot.sound]
+Gesamt.gesamtvergleich	depends on axioms: [propext, Quot.sound]
+Grundalgebra.division_durch_null	depends on axioms: [propext, Quot.sound]
+Grundalgebra.fortsetzung	depends on axioms: [propext, Quot.sound]
+Grundalgebra.korrekt	depends on axioms: [propext, Quot.sound]
+Grundalgebra.nullsperre	depends on axioms: [propext, Quot.sound]
+Lokal.erhaltung	depends on axioms: [propext]
+Lokal.erlaubt	does not depend on any axioms
+Lokal.freigabe_bleibt	depends on axioms: [propext]
+Lokal.gesperrt	does not depend on any axioms
+Lokal.kriterien	depends on axioms: [propext]
+Lokal.rueckweg	depends on axioms: [propext, Quot.sound]
+Lokal.umkehrfolge	depends on axioms: [propext, Quot.sound]
+Lokal.zweimal	depends on axioms: [propext, Quot.sound]
+Projektion.diagonalen	depends on axioms: [propext, Quot.sound]
+Projektion.ebeneVier	depends on axioms: [propext, Quot.sound]
+Projektion.einsZweiDrei	depends on axioms: [propext, Quot.sound]
+Projektion.ergaenzung	depends on axioms: [propext, Quot.sound]
+Projektion.festerBezug	depends on axioms: [propext, Quot.sound]
+Projektion.gegenbeispiel	does not depend on any axioms
+Projektion.gegenpaar	depends on axioms: [propext, Quot.sound]
+Projektion.messwert	depends on axioms: [propext, Quot.sound]
+Projektion.mittelwerte	depends on axioms: [propext, Quot.sound]
+Projektion.rueckweg	depends on axioms: [propext, Quot.sound]
+Projektion.stern	depends on axioms: [propext, Quot.sound]
+Projektion.sternSummen	depends on axioms: [propext, Quot.sound]
+Projektion.summen	depends on axioms: [propext, Quot.sound]
+Projektion.umrechnung	depends on axioms: [propext, Quot.sound]
+Sprachtabelle.pB01_a_wert	depends on axioms: [propext, Quot.sound]
+Sprachtabelle.pB01_b_wert	depends on axioms: [propext, Quot.sound]
+Sprachtabelle.pB02_a_wert	depends on axioms: [propext, Quot.sound]
+Sprachtabelle.pB02_b_wert	depends on axioms: [propext, Quot.sound]
+Sprachtabelle.pB03_a_wert	depends on axioms: [propext, Quot.sound]
+Sprachtabelle.pB04_a_wert	depends on axioms: [propext, Quot.sound]
+Sprachtabelle.pB04_b_wert	depends on axioms: [propext, Quot.sound]
+Sprachtabelle.pB04_c_wert	depends on axioms: [propext, Quot.sound]
+Sprachtabelle.pK01_a_wert	depends on axioms: [propext, Quot.sound]
+Sprachtabelle.pK01_b_wert	depends on axioms: [propext, Quot.sound]
+Sprachtabelle.pK02_a_wert	depends on axioms: [propext, Quot.sound]
+Sprachtabelle.pK03_a_wert	depends on axioms: [propext, Quot.sound]
+Sprachtabelle.pK03_b_wert	depends on axioms: [propext, Quot.sound]
+Sprachtabelle.pK03_c_wert	depends on axioms: [propext, Quot.sound]
+Sprachtabelle.pK03_d_wert	depends on axioms: [propext, Quot.sound]
+Sprachtabelle.pK04_a_wert	depends on axioms: [propext, Quot.sound]
+Sprachtabelle.pK04_b_wert	depends on axioms: [propext, Quot.sound]
+Sprachtabelle.pK04_c_wert	depends on axioms: [propext, Quot.sound]
+Sprachtabelle.pK04_d_wert	depends on axioms: [propext, Quot.sound]
+Sprachtabelle.pK05_a_wert	depends on axioms: [propext, Quot.sound]
+Sprachtabelle.pK05_b_wert	depends on axioms: [propext, Quot.sound]
+Sprachtabelle.pK06_a_wert	depends on axioms: [propext, Quot.sound]
+Sprachtabelle.pK07_a_wert	depends on axioms: [propext, Quot.sound]
+Sprachtabelle.pK07_b_wert	depends on axioms: [propext, Quot.sound]
+Sprachtabelle.pK07_c_wert	depends on axioms: [propext, Quot.sound]
+Sprachtabelle.pK07_d_wert	depends on axioms: [propext, Quot.sound]
+Sprachtabelle.pK08_a_wert	depends on axioms: [propext, Quot.sound]
+Sprachtabelle.pK08_b_wert	depends on axioms: [propext, Quot.sound]
+Sprachtabelle.pK08_c_wert	depends on axioms: [propext, Quot.sound]
+Sprachtabelle.pK08_d_wert	depends on axioms: [propext, Quot.sound]
+Sprachtabelle.pK09_a_wert	depends on axioms: [propext, Quot.sound]
+Sprachtabelle.pK09_b_wert	depends on axioms: [propext, Quot.sound]
+Sprachtabelle.pK09_c_wert	depends on axioms: [propext, Quot.sound]
+Sprachtabelle.pK10_a_wert	depends on axioms: [propext, Quot.sound]
+Sprachtabelle.pK10_b_wert	depends on axioms: [propext, Quot.sound]
+Sprachtabelle.pK11_a_wert	depends on axioms: [propext, Quot.sound]
+Sprachtabelle.pK12_a_wert	depends on axioms: [propext, Quot.sound]
+Sprachtabelle.pK12_b_wert	depends on axioms: [propext, Quot.sound]
+Sprachtabelle.pK12_c_wert	depends on axioms: [propext, Quot.sound]
+Vergleich.B01	does not depend on any axioms
+Vergleich.B02	does not depend on any axioms
+Vergleich.B03	does not depend on any axioms
+Vergleich.B04	does not depend on any axioms
+Vergleich.K01	does not depend on any axioms
+Vergleich.K02	does not depend on any axioms
+Vergleich.K03	does not depend on any axioms
+Vergleich.K04	does not depend on any axioms
+Vergleich.K05	does not depend on any axioms
+Vergleich.K06	does not depend on any axioms
+Vergleich.K07	does not depend on any axioms
+Vergleich.K08	does not depend on any axioms
+Vergleich.K09	does not depend on any axioms
+Vergleich.K10	does not depend on any axioms
+Vergleich.K11	does not depend on any axioms
+Vergleich.K12	does not depend on any axioms

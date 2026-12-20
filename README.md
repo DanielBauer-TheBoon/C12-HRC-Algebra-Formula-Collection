@@ -6,3 +6,5 @@ Geometry spans planar and spatial basic forms, conic sections, spherical segment
 The verification package documents the technical source state B1–6b (6b.028-r1), the three source lists, and the full Lean/Lake run. Lean 4.11.0 verified 86 core declarations and 200 additional finite computational checks without sorryAx or Classical.choice. Examples, general theorems, and continuum statements are assigned to their respective domains of validity, and model calculations on open foundational questions refer to the finite systems described.
 
  
+
+[HRC-Q Brückengeometriesprache · Alpha 0.1.0](Brueckengeometriesprache/) · [ZIP](Brueckengeometriesprache/HRC-Q_Brueckengeometriesprache_Alpha_0.1.0.zip)

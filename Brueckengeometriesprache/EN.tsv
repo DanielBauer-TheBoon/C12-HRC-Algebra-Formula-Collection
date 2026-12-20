@@ -1,0 +1,16 @@
+B01	6/8 divided by 2/3	9/8	6/8 and 3/4 have the same value.
+B02	Three steps from site 11	2	The final position is 1/6 of a turn from zero. The component stays the same.
+B03	Four quadrants	26/9	One quadrant contributes 13/18.
+B04	Two directions per site	+6, −6	The sum is zero at each of the 12 sites.
+K01	1/10 plus 2/10	3/10	The exact sum is 1/22517998136852480 below the stated binary64 value.
+K02	Squared distance from (1, 2) to the origin	5	The two contributions are 1 and 4.
+K03	System of linear equations	(2, 1)	Both equations have zero residual.
+K04	The square of 3/2 minus 2	1/4	The interval narrows from 1 to 1/2.
+K05	Signed area of a polygon	26/9	The difference from the regular dodecagon is −1/9.
+K06	Volume of an octahedron	4/3	Eight cells contribute 1/6 each.
+K07	Alternating phase on the ring	(0, 4)	Mean and alternating component after applying the ring Laplacian. The initial values were (0, 1).
+K08	Left Riemann sum and trapezoidal sum	7/32, 11/32	The differences from 1/3 are −11/96 and +1/96.
+K09	Remainder after three terms	−1/12	The full sum is 2/3 and the partial sum is 3/4.
+K10	Round trip modulo 7	6 → 4 → 6	All seven residue classes return to their starting values.
+K11	Edges in a complete graph on four vertices	6	The degree sum of 12 counts each edge twice.
+K12	Preimages of the target value 1/4	0	None of the values 0, 1/2 or 1 matches the target.

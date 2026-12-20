@@ -1,0 +1,201 @@
+﻿ID;Teil;Abschnitt;Buchzeile;Buchtitel;Vergleich_01
+G01.01;I;Ebene Grundformen;254;Rechteck und Quadrat;Nur Index
+G01.02;I;Ebene Grundformen;269;Rechtwinkliges Dreieck;Nur Index
+G01.03;I;Ebene Grundformen;284;Dreieck aus drei Punkten;Nur Index
+G01.04;I;Ebene Grundformen;299;Parallelogramm und Trapez;Nur Index
+G01.05;I;Ebene Grundformen;314;Regelmäßiges Zwölfeck und Gitterzwölfeck;Nur Index
+G01.06;I;Ebene Grundformen;329;Kreis, Umfang und Kreissektor;Nur Index
+G01.07;I;Ebene Grundformen;344;Ellipse;Nur Index
+G02.01;I;Grundkörper und Rotationskörper;361;Würfel;Nur Index
+G02.02;I;Grundkörper und Rotationskörper;376;Quader;Nur Index
+G02.03;I;Grundkörper und Rotationskörper;391;Gerades Prisma;Nur Index
+G02.04;I;Grundkörper und Rotationskörper;406;Kreiszylinder;Nur Index
+G02.05;I;Grundkörper und Rotationskörper;421;Pyramide;Nur Index
+G02.06;I;Grundkörper und Rotationskörper;436;Kreiskegel und Kegelstumpf;Nur Index
+G02.07;I;Grundkörper und Rotationskörper;451;Kugel und konzentrische Kugelschale;Nur Index
+G02.08;I;Grundkörper und Rotationskörper;466;Reguläres Tetraeder und Oktaeder;Nur Index
+G02.09;I;Grundkörper und Rotationskörper;481;Torus;Nur Index
+E01;I;Erweiterte Geometrie;498;Erster Strahlensatz;Nur Index
+E02;I;Erweiterte Geometrie;513;Zweiter Strahlensatz;Nur Index
+E03;I;Erweiterte Geometrie;528;Winkelhalbierende im Dreieck;Nur Index
+E04;I;Erweiterte Geometrie;543;Sehnensatz;Nur Index
+E05;I;Erweiterte Geometrie;558;Sekantensatz;Nur Index
+E06;I;Erweiterte Geometrie;573;Tangente und Sekante;Nur Index
+E07;I;Erweiterte Geometrie;588;Sinussatz;Nur Index
+E08;I;Erweiterte Geometrie;603;Kosinussatz;Nur Index
+E09;I;Erweiterte Geometrie;618;Heronsche Flächenformel;Nur Index
+E10;I;Erweiterte Geometrie;633;Inkreis und Umkreis;Nur Index
+E11;I;Erweiterte Geometrie;648;Raute und Drachenviereck;Nur Index
+E12;I;Erweiterte Geometrie;663;Innen- und Außenwinkel;Nur Index
+E13;I;Erweiterte Geometrie;678;Kreisgleichung und Tangente;Nur Index
+E14;I;Erweiterte Geometrie;693;Parabel aus Brennpunkt und Leitlinie;Nur Index
+E15;I;Erweiterte Geometrie;708;Hyperbel;Nur Index
+E16;I;Erweiterte Geometrie;723;Ellipsenbrennpunkte;Nur Index
+E17;I;Erweiterte Geometrie;738;Kugelkappe;Nur Index
+E18;I;Erweiterte Geometrie;753;Kugelschicht und Kugelzone;Nur Index
+E19;I;Erweiterte Geometrie;768;Dodekaeder;Nur Index
+E20;I;Erweiterte Geometrie;783;Ikosaeder;Nur Index
+E21;I;Erweiterte Geometrie;798;Die fünf platonischen Körper;Nur Index
+E22;I;Erweiterte Geometrie;813;Strahlenschnitt und Flächenskalierung;Nur Index
+E23;I;Erweiterte Geometrie;828;Kreisring und Hohlzylinder;Nur Index
+E24;I;Erweiterte Geometrie;843;Volumen aus orientierten Randdreiecken;Nur Index
+B01;II;Kernoperatoren;862;QFrac · Zähler und positiver Nenner;Beispiel
+B02;II;Kernoperatoren;877;C12 und Fiber24 · Ort und Richtung;Beispiel
+B03;II;Kernoperatoren;892;Quadraltrix16 · Vier Quadranten;Beispiel
+B04;II;Kernoperatoren;907;PortBridge · Integrale Auslese und Rücklauf;Beispiel
+K01;II;Algebra, Zahlentheorie und Logik;924;Brüche und Dezimaldarstellung;Beispiel
+K02;II;Algebra, Zahlentheorie und Logik;939;Potenzen und quadratische Formen;Beispiel
+K03;II;Algebra, Zahlentheorie und Logik;954;Lineare Gleichungen und Determinanten;Beispiel
+K04;II;Algebra, Zahlentheorie und Logik;969;Horner-Schema und Wurzeleinschluss;Beispiel
+K05;II;Algebra, Zahlentheorie und Logik;984;Orientierte Polygonfläche;Beispiel
+K06;II;Algebra, Zahlentheorie und Logik;999;Volumen aus Simplexzellen;Beispiel
+K07;II;Algebra, Zahlentheorie und Logik;1014;Mittelwert und Gegenphase;Beispiel
+K08;II;Algebra, Zahlentheorie und Logik;1029;Differenzen und Quadratur;Beispiel
+K09;II;Algebra, Zahlentheorie und Logik;1044;Geometrische Reihe und Rest;Beispiel
+K10;II;Algebra, Zahlentheorie und Logik;1059;Inverse Restklasse;Beispiel
+K11;II;Algebra, Zahlentheorie und Logik;1074;Gradbilanz am endlichen Graphen;Beispiel
+K12;II;Algebra, Zahlentheorie und Logik;1089;Bildmenge und Surjektivität;Beispiel
+T01;II;Trigonometrie und Winkeltakt;1106;Grad, Bogenmaß und Takt;Nur Index
+T02;II;Trigonometrie und Winkeltakt;1121;Richtungsport auf dem Einheitskreis;Nur Index
+T03;II;Trigonometrie und Winkeltakt;1136;Additionstheorem für den Kosinus;Nur Index
+T04;II;Trigonometrie und Winkeltakt;1151;Additionstheorem für den Sinus;Nur Index
+T05;II;Trigonometrie und Winkeltakt;1166;Doppelwinkel;Nur Index
+T06;II;Trigonometrie und Winkeltakt;1181;Halbwinkel ohne Vorzeichenverlust;Nur Index
+T07;II;Trigonometrie und Winkeltakt;1196;Tangens einer Summe;Nur Index
+T08;II;Trigonometrie und Winkeltakt;1211;Phasenverschiebung;Nur Index
+T09;II;Trigonometrie und Winkeltakt;1226;Periodenlänge und Abtastung;Nur Index
+T10;II;Trigonometrie und Winkeltakt;1241;Projektion auf eine Richtung;Nur Index
+T11;II;Trigonometrie und Winkeltakt;1256;Sehne und halber Zentriwinkel;Nur Index
+T12;II;Trigonometrie und Winkeltakt;1271;Sinuswelle und Mittelwert;Nur Index
+V01;II;Vektoren und analytische Geometrie;1288;Verbindungsvektor und Mittelpunkt;Nur Index
+V02;II;Vektoren und analytische Geometrie;1303;Betrag und Skalarprodukt;Nur Index
+V03;II;Vektoren und analytische Geometrie;1318;Kreuzprodukt und Dreiecksfläche;Nur Index
+V04;II;Vektoren und analytische Geometrie;1333;Spatprodukt;Nur Index
+V05;II;Vektoren und analytische Geometrie;1348;Gerade und Punktprobe;Nur Index
+V06;II;Vektoren und analytische Geometrie;1363;Ebene durch drei Punkte;Nur Index
+V07;II;Vektoren und analytische Geometrie;1378;Gerade schneidet Ebene;Nur Index
+V08;II;Vektoren und analytische Geometrie;1393;Schnittgerade zweier Ebenen;Nur Index
+V09;II;Vektoren und analytische Geometrie;1408;Abstand Punkt–Ebene;Nur Index
+V10;II;Vektoren und analytische Geometrie;1423;Abstand Punkt–Gerade;Nur Index
+V11;II;Vektoren und analytische Geometrie;1438;Winkel zweier Geraden;Nur Index
+V12;II;Vektoren und analytische Geometrie;1453;Winkel Gerade–Ebene;Nur Index
+V13;II;Vektoren und analytische Geometrie;1468;Orthogonale Projektion;Nur Index
+V14;II;Vektoren und analytische Geometrie;1483;Abstand windschiefer Geraden;Nur Index
+V15;II;Vektoren und analytische Geometrie;1498;Schwerpunkt und Schwerpunktskoordinaten;Nur Index
+V16;II;Vektoren und analytische Geometrie;1513;Spiegelung an einer Ebene;Nur Index
+D01;II;Differenzialrechnung;1530;Grenzsteigung und Sekante;Nur Index
+D02;II;Differenzialrechnung;1545;Potenzregel;Nur Index
+D03;II;Differenzialrechnung;1560;Faktor- und Summenregel;Nur Index
+D04;II;Differenzialrechnung;1575;Produktregel;Nur Index
+D05;II;Differenzialrechnung;1590;Quotientenregel;Nur Index
+D06;II;Differenzialrechnung;1605;Kettenregel;Nur Index
+D07;II;Differenzialrechnung;1620;Umkehrfunktion;Nur Index
+D08;II;Differenzialrechnung;1635;Implizites Ableiten;Nur Index
+D09;II;Differenzialrechnung;1650;Exponentialfunktion;Nur Index
+D10;II;Differenzialrechnung;1665;Logarithmus;Nur Index
+D11;II;Differenzialrechnung;1680;Sinus und Kosinus;Nur Index
+D12;II;Differenzialrechnung;1695;Höhere Ableitungen;Nur Index
+D13;II;Differenzialrechnung;1710;Tangente und Normale;Nur Index
+D14;II;Differenzialrechnung;1725;Monotonie auf dem Raster;Nur Index
+D15;II;Differenzialrechnung;1740;Lokale Extremwerte;Nur Index
+D16;II;Differenzialrechnung;1755;Wendestelle;Nur Index
+D17;II;Differenzialrechnung;1770;Zentrierte Steigung;Nur Index
+D18;II;Differenzialrechnung;1785;Newton-Schritt;Nur Index
+D19;II;Differenzialrechnung;1800;Krümmung eines Graphen;Nur Index
+D20;II;Differenzialrechnung;1815;Optimieren unter Nebenbedingung;Nur Index
+I01;II;Integralrechnung und Quadratur;1832;Stammfunktion einer Potenz;Nur Index
+I02;II;Integralrechnung und Quadratur;1847;Logarithmische Fläche;Nur Index
+I03;II;Integralrechnung und Quadratur;1862;Exponentielle Fläche;Nur Index
+I04;II;Integralrechnung und Quadratur;1877;Hauptsatz und Teleskopsumme;Nur Index
+I05;II;Integralrechnung und Quadratur;1892;Substitution;Nur Index
+I06;II;Integralrechnung und Quadratur;1907;Partielle Integration;Nur Index
+I07;II;Integralrechnung und Quadratur;1922;Mittelpunktregel;Nur Index
+I08;II;Integralrechnung und Quadratur;1937;Trapezregel;Nur Index
+I09;II;Integralrechnung und Quadratur;1952;Simpsonregel;Nur Index
+I10;II;Integralrechnung und Quadratur;1967;Rotationsvolumen;Nur Index
+I11;II;Integralrechnung und Quadratur;1982;Bogenlänge;Nur Index
+I12;II;Integralrechnung und Quadratur;1997;Fläche zwischen Graphen;Nur Index
+I13;II;Integralrechnung und Quadratur;2012;Mittelwert einer Funktion;Nur Index
+I14;II;Integralrechnung und Quadratur;2027;Uneigentliches Integral;Nur Index
+I15;II;Integralrechnung und Quadratur;2042;Symmetrie und vorzeichenbehaftete Fläche;Nur Index
+M01;II;Matrizen und Gleichungssysteme;2059;Matrizenprodukt;Nur Index
+M02;II;Matrizen und Gleichungssysteme;2074;Determinante zweiter Ordnung;Nur Index
+M03;II;Matrizen und Gleichungssysteme;2089;Determinante dritter Ordnung;Nur Index
+M04;II;Matrizen und Gleichungssysteme;2104;Inverse einer Matrix;Nur Index
+M05;II;Matrizen und Gleichungssysteme;2119;Gauß-Verfahren;Nur Index
+M06;II;Matrizen und Gleichungssysteme;2134;Rang und Lösungsmenge;Nur Index
+M07;II;Matrizen und Gleichungssysteme;2149;Cramersche Regel;Nur Index
+M08;II;Matrizen und Gleichungssysteme;2164;Basiswechsel;Nur Index
+M09;II;Matrizen und Gleichungssysteme;2179;Charakteristisches Polynom;Nur Index
+M10;II;Matrizen und Gleichungssysteme;2194;Eigenvektoren und Potenzen;Nur Index
+M11;II;Matrizen und Gleichungssysteme;2209;Stochastische Übergangsmatrix;Nur Index
+M12;II;Matrizen und Gleichungssysteme;2224;Stationäre Verteilung;Nur Index
+F01;II;Folgen, Reihen und Taylorpolynome;2241;Arithmetische Folge und Summe;Nur Index
+F02;II;Folgen, Reihen und Taylorpolynome;2256;Endliche geometrische Summe;Nur Index
+F03;II;Folgen, Reihen und Taylorpolynome;2271;Unendliche geometrische Reihe;Nur Index
+F04;II;Folgen, Reihen und Taylorpolynome;2286;Teleskopreihe;Nur Index
+F05;II;Folgen, Reihen und Taylorpolynome;2301;Binomischer Lehrsatz;Nur Index
+F06;II;Folgen, Reihen und Taylorpolynome;2316;Taylorpolynom und Restglied;Nur Index
+F07;II;Folgen, Reihen und Taylorpolynome;2331;Logarithmische Potenzreihe;Nur Index
+F08;II;Folgen, Reihen und Taylorpolynome;2346;Sinusreihe;Nur Index
+F09;II;Folgen, Reihen und Taylorpolynome;2361;Quotientenkriterium und Restabschätzung;Nur Index
+F10;II;Folgen, Reihen und Taylorpolynome;2376;Rekursion und erzeugende Funktion;Nur Index
+S01;II;Kombinatorik und Stochastik;2393;Fakultät und Permutationen;Nur Index
+S02;II;Kombinatorik und Stochastik;2408;Permutationen mit Wiederholungen;Nur Index
+S03;II;Kombinatorik und Stochastik;2423;Variationen ohne Zurücklegen;Nur Index
+S04;II;Kombinatorik und Stochastik;2438;Binomialkoeffizient;Nur Index
+S05;II;Kombinatorik und Stochastik;2453;Kombinationen mit Wiederholung;Nur Index
+S06;II;Kombinatorik und Stochastik;2468;Bedingte Wahrscheinlichkeit;Nur Index
+S07;II;Kombinatorik und Stochastik;2483;Satz der totalen Wahrscheinlichkeit;Nur Index
+S08;II;Kombinatorik und Stochastik;2498;Satz von Bayes;Nur Index
+S09;II;Kombinatorik und Stochastik;2513;Unabhängigkeit;Nur Index
+S10;II;Kombinatorik und Stochastik;2528;Binomialverteilung;Nur Index
+S11;II;Kombinatorik und Stochastik;2543;Kumulierte Binomialwahrscheinlichkeit;Nur Index
+S12;II;Kombinatorik und Stochastik;2558;Hypergeometrische Verteilung;Nur Index
+S13;II;Kombinatorik und Stochastik;2573;Geometrische Verteilung;Nur Index
+S14;II;Kombinatorik und Stochastik;2588;Erwartungswert;Nur Index
+S15;II;Kombinatorik und Stochastik;2603;Varianz und Standardabweichung;Nur Index
+S16;II;Kombinatorik und Stochastik;2618;Kovarianz;Nur Index
+S17;II;Kombinatorik und Stochastik;2633;Normalapproximation mit Stetigkeitskorrektur;Nur Index
+S18;II;Kombinatorik und Stochastik;2648;Einseitiger Binomialtest;Nur Index
+P01;III;Fünf Grundlagenfragen;2667;P und NP · Erreichbarkeit mit Zeugen;Nur Index
+P02;III;Fünf Grundlagenfragen;2682;Zeta-Nullstellen und Spiegelsymmetrie;Nur Index
+P03;III;Fünf Grundlagenfragen;2697;Navier–Stokes und Flussbilanz;Nur Index
+P04;III;Fünf Grundlagenfragen;2712;Goldbach und Restklassen;Nur Index
+P05;III;Fünf Grundlagenfragen;2727;Kreisquadratur und Banach–Tarski;Nur Index
+R01.01;IV;Strukturrätsel mit Lösungen;2746;Die Dezimalfalle;Nur Index
+R01.02;IV;Strukturrätsel mit Lösungen;2761;Sechs Ziffern, ein Stammbruch;Nur Index
+R01.03;IV;Strukturrätsel mit Lösungen;2776;Zehn Kehrwerte;Nur Index
+R02.01;IV;Strukturrätsel mit Lösungen;2791;Katheten zur Hypotenuse 13;Nur Index
+R02.02;IV;Strukturrätsel mit Lösungen;2806;Eine Summe von Wurzeln;Nur Index
+R02.03;IV;Strukturrätsel mit Lösungen;2821;Die beiden Würfeldiagonalen;Nur Index
+R03.01;IV;Strukturrätsel mit Lösungen;2836;Fast parallele Geraden;Nur Index
+R03.02;IV;Strukturrätsel mit Lösungen;2851;Hilbert-Matrix der Ordnung vier;Nur Index
+R03.03;IV;Strukturrätsel mit Lösungen;2868;Drei Punkte auf einer Geraden;Nur Index
+R04.01;IV;Strukturrätsel mit Lösungen;2883;Die doppelte Nullstelle;Nur Index
+R04.02;IV;Strukturrätsel mit Lösungen;2898;Zwei rationale Faktoren;Nur Index
+R04.03;IV;Strukturrätsel mit Lösungen;2913;Horner nahe einer vierfachen Nullstelle;Nur Index
+R05.01;IV;Strukturrätsel mit Lösungen;2928;Zwei Ursachen einer Flächendifferenz;Nur Index
+R05.02;IV;Strukturrätsel mit Lösungen;2943;Pick am konkaven L-Profil;Nur Index
+R05.03;IV;Strukturrätsel mit Lösungen;2958;Die Möndchen des Hippokrates;Nur Index
+R06.01;IV;Strukturrätsel mit Lösungen;2973;Drei Pyramiden im Würfel;Nur Index
+R06.02;IV;Strukturrätsel mit Lösungen;2988;Oktaeder im Würfel;Nur Index
+R06.03;IV;Strukturrätsel mit Lösungen;3003;Zylinder, Halbkugel und Kegel;Nur Index
+R07.01;IV;Strukturrätsel mit Lösungen;3018;Alle zwölf Phasen;Nur Index
+R07.02;IV;Strukturrätsel mit Lösungen;3033;Zwei Takte;Nur Index
+R07.03;IV;Strukturrätsel mit Lösungen;3048;Zwei Einheitsports;Nur Index
+R08.01;IV;Strukturrätsel mit Lösungen;3063;Zwei endliche Potenzsummen;Nur Index
+R08.02;IV;Strukturrätsel mit Lösungen;3078;Links- und Trapezsumme;Nur Index
+R08.03;IV;Strukturrätsel mit Lösungen;3093;Simpson bis Grad drei;Nur Index
+R09.01;IV;Strukturrätsel mit Lösungen;3108;Vorzeichen des geometrischen Restes;Nur Index
+R09.02;IV;Strukturrätsel mit Lösungen;3123;Die erste strikte Schwelle;Nur Index
+R09.03;IV;Strukturrätsel mit Lösungen;3138;Die harmonische Reihe wächst unbegrenzt;Nur Index
+R10.01;IV;Strukturrätsel mit Lösungen;3153;Euklid und Bézout;Nur Index
+R10.02;IV;Strukturrätsel mit Lösungen;3168;Kürzen modulo sieben;Nur Index
+R10.03;IV;Strukturrätsel mit Lösungen;3183;Zwei Kongruenzen;Nur Index
+R11.01;IV;Strukturrätsel mit Lösungen;3198;Sieben Knoten mit Grad drei;Nur Index
+R11.02;IV;Strukturrätsel mit Lösungen;3213;Euler am dualen Körperpaar;Nur Index
+R11.03;IV;Strukturrätsel mit Lösungen;3228;Vier Fixpunkte, vier Zweierzyklen;Nur Index
+R12.01;IV;Strukturrätsel mit Lösungen;3243;Der fehlende Viertelpunkt;Nur Index
+R12.02;IV;Strukturrätsel mit Lösungen;3258;Vorzeichenwechsel über den rationalen Zahlen;Nur Index
+R12.03;IV;Strukturrätsel mit Lösungen;3273;Wann ist ein Portnetz vollständig geschlossen?;Nur Index

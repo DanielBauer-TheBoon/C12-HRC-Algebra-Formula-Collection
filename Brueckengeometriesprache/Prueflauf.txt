@@ -1,0 +1,70 @@
+Lean (version 4.11.0, x86_64-unknown-linux-gnu, commit ec3042d94bd1, Release)
+Gesamtvergleich | 39 unabhängige Referenzwerte | OK
+K04.a | Falsche Rechnung mit passendem falschem Sollwert erkannt | OK
+Zeichentafel | 5 Struktur- und 4 Rechenzeichen | OK
+B01.a | 0 | 55 Bit | OK
+B01.b | 9/8 | 53 Bit | OK
+B02.a | 2 | 35 Bit | OK
+B02.b | 1/6 | 51 Bit | OK
+B03.a | 26/9 | 93 Bit | OK
+B04.a | 6 | 31 Bit | OK
+B04.b | -6 | 31 Bit | OK
+B04.c | 0 | 31 Bit | OK
+K01.a | 3/10 | 17 Bit | OK
+K01.b | -1/22517998136852480 | 17 Bit | OK
+K02.a | 5 | 33 Bit | OK
+K03.a | 2 | 85 Bit | OK
+K03.b | 1 | 87 Bit | OK
+K03.c | 0 | 41 Bit | OK
+K03.d | 0 | 27 Bit | OK
+K04.a | 1/4 | 25 Bit | OK
+K04.b | 1/4 | 45 Bit | OK
+K04.c | -1 | 25 Bit | OK
+K04.d | 2 | 25 Bit | OK
+K05.a | 26/9 | 175 Bit | OK
+K05.b | -1/9 | 21 Bit | OK
+K06.a | 4/3 | 99 Bit | OK
+K07.a | 0 | 45 Bit | OK
+K07.b | 4 | 37 Bit | OK
+K07.c | -4 | 37 Bit | OK
+K07.d | 4 | 45 Bit | OK
+K08.a | 7/32 | 107 Bit | OK
+K08.b | 11/32 | 131 Bit | OK
+K08.c | -11/96 | 31 Bit | OK
+K08.d | 1/96 | 31 Bit | OK
+K09.a | 2/3 | 29 Bit | OK
+K09.b | 3/4 | 33 Bit | OK
+K09.c | -1/12 | 39 Bit | OK
+K10.a | 4 | 47 Bit | OK
+K10.b | 6 | 47 Bit | OK
+K11.a | 6 | 63 Bit | OK
+K12.a | -2 | 31 Bit | OK
+K12.b | 2 | 31 Bit | OK
+K12.c | 6 | 31 Bit | OK
+Lean | 99 Prüfbelege | 19 ohne Axiome | 7 nur propext | 73 propext und Quot.sound
+Referenzteil | 16 von 16 ohne Axiome
+Erwartete Sperre K04.a | Sollwert
+Erwartete Sperre K04.a | Term oder Rückschrift
+Erwartete Sperre K04.a | Bitvergleich
+Erwartete Sperre K04.a | Eingabe
+Erwartete Sperre K04.a | Syntax
+Erwartete Sperre K04.a | Zahl oder Nenner
+39 Rechenwege · 16 Buchkennungen
+K1 | 5 Festcodes mit Rückweg | 4 Rahmenklassen | 10/15 Einzelwechsel frei | 2 fehlende Ränder verworfen
+K2 | 48 Festcodes mit Rückweg | 15 Rahmenklassen | 210/432 Einzelwechsel frei | 12 fehlende Ränder verworfen
+K3 | 15936 Festcodes mit Rückweg | 523 Rahmenklassen | 172702/430272 Einzelwechsel frei | 54 fehlende Ränder verworfen
+Alle zwölf Kanten | 65 Varianten | 11 Rahmenklassen | 64 ohne Volumen, 1 mit Volumen
+PASS_SCOPED | lokale Einheitszellen | jeweils 31 Schichten | orientierter Rand² = 0
+2113 K3-Vereinigungen aus 4225 geordneten Paaren
+1025 Vereinigungen | mögliche Rückwege je Vereinigung ohne Herkunftsangabe 1 | 1025 Paare
+64 Vereinigungen | mögliche Rückwege je Vereinigung ohne Herkunftsangabe 2 | 128 Paare
+1024 Vereinigungen | mögliche Rückwege je Vereinigung ohne Herkunftsangabe 3 | 3072 Paare
+Naht im Volumenrand: links +1, rechts −1, beide oder keines 0
+PASS_SCOPED | 4225 eindeutige Rücklesungen | 1025 ohne Zusatz | 128 mit zwei und 3072 mit drei möglichen Herkunftswerten
+Simplex | Strecke 5/4 | Dreieck 19/9 | Tetraeder 167/29
+DE EN RU ZH | 16 Ergebnisse je Ausgabe | 39 Rechenwege | 200 Buchkennungen | 121 Rollenpaare
+Lesen/DE.html PASS 13061 Fälle, davon 5 Sperren, plus Rücksetzen
+Lesen/EN.html PASS 13061 Fälle, davon 5 Sperren, plus Rücksetzen
+Lesen/RU.html PASS 13061 Fälle, davon 5 Sperren, plus Rücksetzen
+Lesen/ZH.html PASS 13061 Fälle, davon 5 Sperren, plus Rücksetzen
+PASS_SCOPED

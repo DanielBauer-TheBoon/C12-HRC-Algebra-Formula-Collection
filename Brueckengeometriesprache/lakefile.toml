@@ -1,0 +1,11 @@
+name = "HRCQFormsprache"
+version = "0.1.0-alpha"
+defaultTargets = ["Formsprache"]
+
+[[lean_lib]]
+name = "Formsprache"
+roots = ["Gesamt","Formsprache","Algebra","Schrift","Struktur","Binaer","Projektion","Lokal","Vergleich","Sprachtabelle"]
+
+[[lean_exe]]
+name = "vergleich"
+root = "Main"

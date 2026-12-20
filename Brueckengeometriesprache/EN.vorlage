@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HRC-Q Brückengeometriesprache · Basic algebra · Comparison 01</title>
+<meta name="author" content="Daniel Bauer">
+<meta name="description" content="Two ways to calculate the same fraction. This alpha version includes 16 examples from the book and a comparison in Lean 4.">
+<style>
+:root{--ink:#172e37;--accent:#006053;--muted:#475e64;--line:#b8cac6;--ground:#faf9f5;--paper:#fff;--wash:#e6f3ef;--serif:Georgia,'Times New Roman',serif;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
+*{box-sizing:border-box}
+body{margin:0 auto;width:min(94%,62rem);padding:2rem 1rem 2.5rem;color:var(--ink);background:var(--ground);font:1.04rem/1.53 Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:.2em}
+a:focus-visible,input:focus-visible,button:focus-visible,section:focus-visible{outline:3px solid #944906;outline-offset:3px}
+.skip{position:absolute;left:1rem;top:-10rem;background:white;padding:.5rem}.skip:focus{top:1rem}
+.top,.byline,form,footer{display:flex;align-items:baseline;justify-content:space-between;gap:.45rem 1rem;flex-wrap:wrap}
+.top{border-top:.25rem solid var(--ink);padding-top:.8rem}
+.eyebrow,.top,.sub,th{font-size:.77rem;line-height:1.45;font-weight:700;letter-spacing:.105em;text-transform:uppercase}
+.top,.eyebrow,.sub{color:var(--accent)}
+h1,h2,h3,p{margin:0}h3,.lede{overflow-wrap:anywhere}
+h1,h2{font-family:var(--serif);font-weight:normal;line-height:1.08;letter-spacing:-.03em}
+h1{font-size:clamp(1.7rem,5.1vw,3.55rem);overflow-wrap:anywhere;hyphens:auto;margin:.42em 0 .11em}
+h2{font-size:clamp(1.76rem,4vw,2.4rem);margin:.24em 0 .4em}
+.byline{font-size:1.03rem;color:var(--muted);padding-bottom:1.15rem;border-bottom:1px solid var(--line)}
+.lede{margin:1rem 0 1.6rem;max-width:49rem;font-size:1.13rem}
+section+section{margin-top:2rem}
+code,.number,output,input{font-family:var(--mono)}
+.math{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);background:var(--paper)}
+.path{padding:1.25rem 1.38rem;min-width:0}
+.path+.path{background:var(--wash);border-left:1px solid var(--line)}
+h3{font-size:1.04rem;color:var(--accent)}
+.expr{font:700 clamp(1.08rem,2.3vw,1.31rem)/1.45 var(--mono);letter-spacing:-.025em;margin:.55rem 0 .8rem;overflow-wrap:anywhere}
+.path ol{padding-left:1.45rem;margin:0;font-size:.985rem}
+li+li{margin-top:.34rem}
+li::marker{font-weight:bold;color:var(--accent)}
+.number,output,li,td{overflow-wrap:anywhere}
+.result{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:1.15rem;border-top:1px solid var(--line);padding-top:.75rem}
+output{font-weight:bold;font-size:1.32rem}
+.foot{font-size:.97rem;color:var(--muted);margin:.85rem 0}
+form{justify-content:flex-start;align-items:center;padding-top:1rem}
+label,button{font-weight:600}
+input,button{background:white;border:1px solid var(--accent);border-radius:3px;min-height:2.7rem;padding:.45rem .8rem;font-size:1rem;max-width:100%;color:var(--ink)}
+input{width:8.7rem}
+button{color:white;background:var(--accent);cursor:pointer}
+button:hover{background:#053d38;color:#fff}
+.reset{color:var(--accent);background:var(--paper)}
+.error{color:#8f2516;font-weight:bold}
+.branches{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1.2rem;margin-top:.85rem}.branches article{border-top:2px solid var(--accent);padding-top:.6rem}.branches p{font-size:.96rem;margin-top:.35rem}
+.legend{border-block:1px solid var(--line);padding:.8rem 0 1rem}
+dl{display:grid;grid-template-columns:3rem auto;gap:.33rem 0;margin:.6rem 0}
+dt{font-weight:bold;color:var(--accent)}
+dd{margin:0}
+.legend p{font-size:.97rem}
+table{width:100%;border-collapse:collapse;table-layout:fixed;margin:1.05rem 0 0;background:white;line-height:1.42;font-size:.94rem}
+col:nth-child(1){width:12%}col:nth-child(2){width:30%}col:nth-child(3){width:21%}
+th,td{text-align:left;padding:.6rem .65rem;vertical-align:top}
+th{font-size:.72rem;background:var(--ink);color:white;letter-spacing:.06em}
+td{border-bottom:1px solid var(--line)}
+td:first-child,td:nth-child(3){font-family:var(--mono);color:var(--accent);font-weight:bold}
+tr:nth-child(even){background:#f0f5f2}
+tr:nth-child(5) td{border-top:2px solid var(--accent)}
+.scope{margin-top:1.45rem;padding-left:1rem;border-left:.23rem solid var(--accent);font-size:.98rem}
+.scope p+p{margin-top:.45rem}
+footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-size:.88rem;color:var(--muted)}
+[hidden]{display:none!important}
+@media screen and (max-width:46rem){
+ body{width:100%;padding:1rem}
+ .top{font-size:.69rem}
+ .math{grid-template-columns:1fr}.path+.path{border-left:none;border-top:1px solid var(--line)}
+ .path{padding:1rem}
+ .byline{font-size:.94rem}
+ form{gap:.65rem}
+ form label{width:100%}
+ table,tbody,tr,td{display:block;width:100%}
+ thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ tbody tr{padding:.75rem;border-bottom:1px solid var(--line)}
+ td,tr:nth-child(5) td{border:none;padding:.13rem 0}
+ td:nth-child(2){font-weight:bold}
+ td:nth-child(3):before,td:nth-child(4):before{font:600 .85rem Arial,sans-serif;color:var(--muted)}
+ td:nth-child(3):before{content:"Result · "}td:nth-child(4):before{content:"Comparison · "}
+}
+@page{size:A4;margin:16mm 15mm}
+@media print{
+ body{font-size:10pt;background:white;color:#111;width:100%;padding:0}
+ .skip,.byline a,form,#feedback{display:none!important}
+ .top,h3,.eyebrow,.sub,li::marker,td:first-child,td:nth-child(3),footer{color:#142930}
+ h1{font-size:25pt}h2{font-size:21pt}h3{font-size:11pt}
+ .lede{font-size:11pt}.foot,.legend p,.path ol,.scope{font-size:9.5pt}
+ .expr{font-size:11pt}.path{padding:12pt}.path+.path{background:#fff}
+ section+section{margin-top:16pt}#buch{break-before:page;margin-top:0}
+ table{font-size:8.2pt;line-height:1.28;margin-top:8pt}
+ th,td{padding:4pt}th{font-size:7.7pt;color:#142930;background:white;border-block:1.2pt solid #142930}
+ tr,footer,.math,.scope{break-inside:avoid}
+ .branches{grid-template-columns:repeat(3,1fr);gap:10pt}.branches p{font-size:8.7pt}.branches h3{font-size:9.6pt}.scope{margin-top:10pt}footer{margin-top:12pt;font-size:8pt}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#buch">Skip to the 16 examples from the book</a>
+<header>
+<div class="top"><span>Alpha · 0.1.0</span><span>Daniel Bauer · 20 December 2026</span></div>
+<h1>HRC-Q Brückengeometriesprache</h1>
+<div class="byline"><span>Basic algebra · Comparison 01</span><a href="#buch">View the 16 examples</a></div>
+</header>
+<main>
+<section aria-labelledby="probe">
+<p class="lede">What do you get when you square three halves and subtract two? HRC-Q Brückengeometriesprache shows how a single input splits into two branches and how the branches come together again.</p>
+<p class="eyebrow">K04 · Worked example</p>
+<h2 id="probe">One value, two methods</h2>
+<p class="foot">Both methods start with <strong class="number" data-src>3/2</strong>. Each intermediate result remains an exact integer or fraction.</p>
+<div class="math">
+<div class="path">
+<h3>Direct calculation with fractions</h3>
+<p class="expr"><span data-product>(3/2) × (3/2)</span> − 2</p>
+<ol>
+<li>Square the fraction to get <strong class="number" data-square>9/4</strong>.</li>
+<li>Write two with the same denominator to get <strong class="number" id="two">8/4</strong>.</li>
+<li>Subtract the numerators and simplify the fraction.</li>
+</ol>
+<div class="result"><span>Result</span><output id="direct">1/4</output></div>
+</div>
+<div class="path">
+<h3>HRC-Q Brückengeometriesprache</h3>
+<p class="expr"><code aria-label="Identity, identity, fork, multiply, sequence, two, fork, subtract, sequence">= = &amp; × &gt; 2 &amp; − &gt;</code></p>
+<ol>
+<li><code>= = &amp;</code> sends the same value to both branches.</li>
+<li><code>× &gt;</code> multiplies the two values to give <strong class="number" data-square>9/4</strong>.</li>
+<li><code>2 &amp; − &gt;</code> pairs the square with two, then subtracts two from the square.</li>
+</ol>
+<div class="result"><span>Result</span><output id="formal">1/4</output></div>
+</div>
+</div>
+<form id="trial" hidden>
+<label for="input">Your fraction</label>
+<input id="input" type="text" value="3/2" maxlength="75" aria-describedby="hint feedback" autocomplete="off" spellcheck="false">
+<button type="submit">Calculate</button>
+<button type="button" class="reset" id="reset">Reset to 3/2</button>
+<p id="hint" style="flex-basis:100%;font-size:.91rem;color:var(--muted)">Enter an integer or a fraction with a positive denominator, such as −5/4.</p>
+</form>
+<p id="feedback" aria-live="polite" class="foot"></p>
+<p class="foot">Multiplication and subtraction suffice to evaluate this polynomial. Identifying its roots requires a separate proof.</p>
+</section>
+<section class="legend" aria-labelledby="symbols">
+<h3 id="symbols">The five structural symbols</h3>
+<dl>
+<dt><code>=</code></dt><dd>Identity. Return the input unchanged.</dd>
+<dt><code>&amp;</code></dt><dd>Fork. Give two branches the same input and pair their results.</dd>
+<dt><code>&gt;</code></dt><dd>Sequence. Pass the result of the first step to the second.</dd>
+<dt><code>&lt;1</code></dt><dd>Left component. Read the first value of a pair.</dd>
+<dt><code>&lt;2</code></dt><dd>Right component. Read the second value of a pair.</dd>
+</dl>
+<p>This comparison adds the four arithmetic operations on rational numbers <strong>+ &nbsp; − &nbsp; × &nbsp; ÷</strong>. Division by zero is blocked.</p>
+</section>
+<section aria-labelledby="zweige">
+<p class="eyebrow">A shared algebra</p>
+<h2 id="zweige">From a line segment to a solid</h2>
+<p>All three approaches start with a line segment (1D). We can describe each endpoint and the edge between them separately.</p>
+<div class="branches">
+<article><h3>Spatial language (3D)</h3><p>In K06, eight tetrahedra form an octahedron. Each cell has a volume of <strong>1/6</strong> for a total of <strong>4/3</strong>.</p></article>
+<article><h3>Planar language (2D)</h3><p>In K05 we divide each lattice coordinate by 6. The resulting dodecagon has area <strong>26/9</strong>, while the regular dodecagon has area <strong>3</strong>. The difference is <strong>−1/9</strong>.</p></article>
+<article><h3>Binary translation logic</h3><p>Read the first three addresses in the W16 code K1 from right to left. They represent the left endpoint, the edge and the right endpoint. <code>111</code> represents the entire segment and <code>101</code> represents just the endpoints.</p></article>
+</div>
+</section>
+<section id="buch" tabindex="-1" aria-labelledby="title-table">
+<p class="eyebrow">B01–B04 · K01–K12</p>
+<h2 id="title-table">The 16 examples from the book</h2>
+<p class="foot">Each row identifies the quantity being checked. A difference may reflect the model itself, as it does when comparing two distinct polygons.</p>
+<table>
+<colgroup><col><col><col><col></colgroup>
+<thead><tr><th scope="col">ID</th><th scope="col">Example</th><th scope="col">Result</th><th scope="col">Comparison</th></tr></thead>
+<tbody>@@ROWS@@</tbody>
+</table>
+<div class="scope">
+<h3>What Lean 4 verifies</h3>
+<p>The general translation theorem covers expressions built from rational numbers and the four arithmetic operations. For the same input, direct evaluation and the translated instruction sequence give the same result. Both methods block division by zero.</p>
+<p>The 16 examples check specific values and comparisons separately. Broader claims about entire families of formulas require their own proofs.</p>
+</div>
+</section>
+</main>
+<footer><span>Daniel Bauer · Mathematical Formula Collection, 12 December 2026 · Operator Logic v1.1</span><span>CC BY-SA 4.0</span></footer>
+<script>
+"use strict";
+(() => {
+ const byId=id=>document.getElementById(id);
+ const form=byId('trial'), input=byId('input'), msg=byId('feedback');
+ const gcd=(a,b)=>{if(a<0n)a=-a;while(b!==0n){const r=a%b;a=b;b=r}return a};
+ const rat=(a,b)=>{if(b<=0n)throw Error('The denominator must be positive.');const g=gcd(a,b);return [a/g,b/g]};
+ const show=([a,b])=>(b===1n?a.toString():a+'/'+b).replace('-','−');
+ const read=s=>{const parts=s.trim().replace(/−/g,'-').match(/^([+-]?\d{1,36})(?:\s*\/\s*([+-]?\d{1,36}))?$/);
+ if(!parts)throw Error('Enter an integer or a fraction. The numerator and denominator may have up to 36 digits each.');
+ return rat(BigInt(parts[1]),BigInt(parts[2]||'1'))};
+ const mul=([[a,b],[c,d]])=>rat(a*c,b*d);
+ const sub=([[a,b],[c,d]])=>rat(a*d-c*b,b*d);
+ const fork=(f,g)=>x=>[f(x),g(x)], then=(f,g)=>x=>g(f(x)), ident=x=>x;
+ const square=then(fork(ident,ident),mul);
+ const formal=then(fork(square,()=>[2n,1n]),sub);
+ const setAll=(sel,text)=>document.querySelectorAll(sel).forEach(n=>n.textContent=text);
+ function run(){
+  try{
+   const v=read(input.value), [a,b]=v;
+   const direct=rat(a*a-2n*b*b,b*b), result=formal(v);
+   if(direct[0]!==result[0]||direct[1]!==result[1])throw Error('The two methods disagree.');
+   setAll('[data-src]',show(v));setAll('[data-product]','('+show(v)+') × ('+show(v)+')');setAll('[data-square]',show(square(v)));
+   byId('two').textContent=b===1n?'2':(2n*b*b)+'/'+(b*b);
+   byId('direct').textContent=show(direct);byId('formal').textContent=show(result);
+   msg.textContent='For '+show(v)+', both methods give '+show(result)+'. The difference is zero.';
+   msg.className='foot';input.removeAttribute('aria-invalid');
+  }catch(e){msg.textContent=e.message+' The last valid calculation remains on display.';msg.className='foot error';input.setAttribute('aria-invalid','true');input.focus()}
+ }
+ form.addEventListener('submit',e=>{e.preventDefault();run()});
+ byId('reset').addEventListener('click',()=>{input.value='3/2';run();input.focus()});
+ form.hidden=false;
+})();
+</script>
+</body>
+</html>

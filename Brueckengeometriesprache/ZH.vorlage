@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HRC-Q Brückengeometriesprache · 基础代数 · 对照 01</title>
+<meta name="author" content="Daniel Bauer">
+<meta name="description" content="用两种方法算出同一个分数。本 Alpha 版包含书中的 16 个例题，并用 Lean 4 验证计算结果。">
+<style>
+:root{--ink:#172e37;--accent:#006053;--muted:#475e64;--line:#b8cac6;--ground:#faf9f5;--paper:#fff;--wash:#e6f3ef;--serif:Georgia,'Times New Roman',serif;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
+*{box-sizing:border-box}
+body{margin:0 auto;width:min(94%,62rem);padding:2rem 1rem 2.5rem;color:var(--ink);background:var(--ground);font:1.04rem/1.53 Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:.2em}
+a:focus-visible,input:focus-visible,button:focus-visible,section:focus-visible{outline:3px solid #944906;outline-offset:3px}
+.skip{position:absolute;left:1rem;top:-10rem;background:white;padding:.5rem}.skip:focus{top:1rem}
+.top,.byline,form,footer{display:flex;align-items:baseline;justify-content:space-between;gap:.45rem 1rem;flex-wrap:wrap}
+.top{border-top:.25rem solid var(--ink);padding-top:.8rem}
+.eyebrow,.top,.sub,th{font-size:.77rem;line-height:1.45;font-weight:700;letter-spacing:.105em;text-transform:uppercase}
+.top,.eyebrow,.sub{color:var(--accent)}
+h1,h2,h3,p{margin:0}h3,.lede{overflow-wrap:anywhere}
+h1,h2{font-family:var(--serif);font-weight:normal;line-height:1.08;letter-spacing:-.03em}
+h1{font-size:clamp(1.7rem,5.1vw,3.55rem);overflow-wrap:anywhere;hyphens:auto;margin:.42em 0 .11em}
+h2{font-size:clamp(1.76rem,4vw,2.4rem);margin:.24em 0 .4em}
+.byline{font-size:1.03rem;color:var(--muted);padding-bottom:1.15rem;border-bottom:1px solid var(--line)}
+.lede{margin:1rem 0 1.6rem;max-width:49rem;font-size:1.13rem}
+section+section{margin-top:2rem}
+code,.number,output,input{font-family:var(--mono)}
+.math{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);background:var(--paper)}
+.path{padding:1.25rem 1.38rem;min-width:0}
+.path+.path{background:var(--wash);border-left:1px solid var(--line)}
+h3{font-size:1.04rem;color:var(--accent)}
+.expr{font:700 clamp(1.08rem,2.3vw,1.31rem)/1.45 var(--mono);letter-spacing:-.025em;margin:.55rem 0 .8rem;overflow-wrap:anywhere}
+.path ol{padding-left:1.45rem;margin:0;font-size:.985rem}
+li+li{margin-top:.34rem}
+li::marker{font-weight:bold;color:var(--accent)}
+.number,output,li,td{overflow-wrap:anywhere}
+.result{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:1.15rem;border-top:1px solid var(--line);padding-top:.75rem}
+output{font-weight:bold;font-size:1.32rem}
+.foot{font-size:.97rem;color:var(--muted);margin:.85rem 0}
+form{justify-content:flex-start;align-items:center;padding-top:1rem}
+label,button{font-weight:600}
+input,button{background:white;border:1px solid var(--accent);border-radius:3px;min-height:2.7rem;padding:.45rem .8rem;font-size:1rem;max-width:100%;color:var(--ink)}
+input{width:8.7rem}
+button{color:white;background:var(--accent);cursor:pointer}
+button:hover{background:#053d38;color:#fff}
+.reset{color:var(--accent);background:var(--paper)}
+.error{color:#8f2516;font-weight:bold}
+.branches{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1.2rem;margin-top:.85rem}.branches article{border-top:2px solid var(--accent);padding-top:.6rem}.branches p{font-size:.96rem;margin-top:.35rem}
+.legend{border-block:1px solid var(--line);padding:.8rem 0 1rem}
+dl{display:grid;grid-template-columns:3rem auto;gap:.33rem 0;margin:.6rem 0}
+dt{font-weight:bold;color:var(--accent)}
+dd{margin:0}
+.legend p{font-size:.97rem}
+table{width:100%;border-collapse:collapse;table-layout:fixed;margin:1.05rem 0 0;background:white;line-height:1.42;font-size:.94rem}
+col:nth-child(1){width:12%}col:nth-child(2){width:30%}col:nth-child(3){width:21%}
+th,td{text-align:left;padding:.6rem .65rem;vertical-align:top}
+th{font-size:.72rem;background:var(--ink);color:white;letter-spacing:.06em}
+td{border-bottom:1px solid var(--line)}
+td:first-child,td:nth-child(3){font-family:var(--mono);color:var(--accent);font-weight:bold}
+tr:nth-child(even){background:#f0f5f2}
+tr:nth-child(5) td{border-top:2px solid var(--accent)}
+.scope{margin-top:1.45rem;padding-left:1rem;border-left:.23rem solid var(--accent);font-size:.98rem}
+.scope p+p{margin-top:.45rem}
+footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-size:.88rem;color:var(--muted)}
+[hidden]{display:none!important}
+@media screen and (max-width:46rem){
+ body{width:100%;padding:1rem}
+ .top{font-size:.69rem}
+ .math{grid-template-columns:1fr}.path+.path{border-left:none;border-top:1px solid var(--line)}
+ .path{padding:1rem}
+ .byline{font-size:.94rem}
+ form{gap:.65rem}
+ form label{width:100%}
+ table,tbody,tr,td{display:block;width:100%}
+ thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ tbody tr{padding:.75rem;border-bottom:1px solid var(--line)}
+ td,tr:nth-child(5) td{border:none;padding:.13rem 0}
+ td:nth-child(2){font-weight:bold}
+ td:nth-child(3):before,td:nth-child(4):before{font:600 .85rem Arial,sans-serif;color:var(--muted)}
+ td:nth-child(3):before{content:"结果 · "}td:nth-child(4):before{content:"对照 · "}
+}
+@page{size:A4;margin:16mm 15mm}
+@media print{
+ body{font-size:10pt;background:white;color:#111;width:100%;padding:0}
+ .skip,.byline a,form,#feedback{display:none!important}
+ .top,h3,.eyebrow,.sub,li::marker,td:first-child,td:nth-child(3),footer{color:#142930}
+ h1{font-size:25pt}h2{font-size:21pt}h3{font-size:11pt}
+ .lede{font-size:11pt}.foot,.legend p,.path ol,.scope{font-size:9.5pt}
+ .expr{font-size:11pt}.path{padding:12pt}.path+.path{background:#fff}
+ section+section{margin-top:16pt}#buch{break-before:page;margin-top:0}
+ table{font-size:8.2pt;line-height:1.28;margin-top:8pt}
+ th,td{padding:4pt}th{font-size:7.7pt;color:#142930;background:white;border-block:1.2pt solid #142930}
+ tr,footer,.math,.scope{break-inside:avoid}
+ .branches{grid-template-columns:repeat(3,1fr);gap:10pt}.branches p{font-size:8.7pt}.branches h3{font-size:9.6pt}.scope{margin-top:10pt}footer{margin-top:12pt;font-size:8pt}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#buch">跳至书中的 16 个例题</a>
+<header>
+<div class="top"><span>Alpha 版 · 0.1.0</span><span>Daniel Bauer · 20.12.2026</span></div>
+<h1>HRC-Q Brückengeometriesprache</h1>
+<div class="byline"><span>基础代数 · 对照 01</span><a href="#buch">查看书中的 16 个例题</a></div>
+</header>
+<main>
+<section aria-labelledby="probe">
+<p class="lede">把二分之三平方，再减去二，结果是多少？HRC-Q Brückengeometriesprache 可以表示同一个输入如何分成两条计算分支，以及两条分支如何合并。</p>
+<p class="eyebrow">K04 · 计算示例</p>
+<h2 id="probe">两种算法，同一结果</h2>
+<p class="foot">两种算法的初始值都是 <strong class="number" data-src>3/2</strong>。所有中间结果都保留为整数或分数。</p>
+<div class="math">
+<div class="path">
+<h3>直接用分数计算</h3>
+<p class="expr"><span data-product>(3/2) × (3/2)</span> − 2</p>
+<ol>
+<li>将分数平方，得到 <strong class="number" data-square>9/4</strong>。</li>
+<li>把二写成同分母的分数，得到 <strong class="number" id="two">8/4</strong>。</li>
+<li>将两个分子相减，再将结果约分。</li>
+</ol>
+<div class="result"><span>结果</span><output id="direct">1/4</output></div>
+</div>
+<div class="path">
+<h3>HRC-Q Brückengeometriesprache</h3>
+<p class="expr"><code aria-label="恒等，恒等，分支，乘法，顺序组合，二，分支，减法，顺序组合">= = &amp; × &gt; 2 &amp; − &gt;</code></p>
+<ol>
+<li><code>= = &amp;</code> 把同一个值传给两条分支。</li>
+<li><code>× &gt;</code> 将两个值相乘，得到 <strong class="number" data-square>9/4</strong>。</li>
+<li><code>2 &amp; − &gt;</code> 将平方值和二组成有序对，再用平方值减去二。</li>
+</ol>
+<div class="result"><span>结果</span><output id="formal">1/4</output></div>
+</div>
+</div>
+<form id="trial" hidden>
+<label for="input">输入分数</label>
+<input id="input" type="text" value="3/2" maxlength="75" aria-describedby="hint feedback" autocomplete="off" spellcheck="false">
+<button type="submit">计算</button>
+<button type="button" class="reset" id="reset">重置为 3/2</button>
+<p id="hint" style="flex-basis:100%;font-size:.91rem;color:var(--muted)">请输入整数或分母为正的分数，例如 −5/4。</p>
+</form>
+<p id="feedback" aria-live="polite" class="foot"></p>
+<p class="foot">求这个多项式的值只需要乘法和减法。要确定它的零点，还需另行证明。</p>
+</section>
+<section class="legend" aria-labelledby="symbols">
+<h3 id="symbols">五个结构符号</h3>
+<dl>
+<dt><code>=</code></dt><dd>恒等。原样返回输入值。</dd>
+<dt><code>&amp;</code></dt><dd>分支。两条分支接收相同的输入，输出组成一个有序对。</dd>
+<dt><code>&gt;</code></dt><dd>顺序组合。第一步的结果作为第二步的输入。</dd>
+<dt><code>&lt;1</code></dt><dd>左投影。取有序对的第一个分量。</dd>
+<dt><code>&lt;2</code></dt><dd>右投影。取有序对的第二个分量。</dd>
+</dl>
+<p>本次对照还使用有理数的四则运算 <strong>+ &nbsp; − &nbsp; × &nbsp; ÷</strong>。除数为零时，计算将被阻止。</p>
+</section>
+<section aria-labelledby="zweige">
+<p class="eyebrow">共同的代数基础</p>
+<h2 id="zweige">从线段到立体</h2>
+<p>三者都以线段（1D）为基本情形。线段的两个端点和连接它们的边可以分别表示。</p>
+<div class="branches">
+<article><h3>空间语言（3D）</h3><p>在 K06 中，一个八面体由八个四面体组成。每个四面体的体积为 <strong>1/6</strong>，总体积为 <strong>4/3</strong>。</p></article>
+<article><h3>平面语言（2D）</h3><p>在 K05 中，将每个格点的各个坐标分别除以 6。所得十二边形的面积为 <strong>26/9</strong>，正十二边形的面积为 <strong>3</strong>。前者减去后者，差为 <strong>−1/9</strong>。</p></article>
+<article><h3>二进制转换逻辑</h3><p>在 W16 的 K1 编码中，从右往左读前三位，依次对应左端点、边和右端点。<code>111</code> 表示整条线段，<code>101</code> 只表示两个端点。</p></article>
+</div>
+</section>
+<section id="buch" tabindex="-1" aria-labelledby="title-table">
+<p class="eyebrow">B01–B04 · K01–K12</p>
+<h2 id="title-table">书中的 16 个例题</h2>
+<p class="foot">每一行都列出所检验的量。有些差异源于模型本身，例如比较两个不同多边形的面积时就会出现这种情况。</p>
+<table>
+<colgroup><col><col><col><col></colgroup>
+<thead><tr><th scope="col">编号</th><th scope="col">书中例题</th><th scope="col">结果</th><th scope="col">对照</th></tr></thead>
+<tbody>@@ROWS@@</tbody>
+</table>
+<div class="scope">
+<h3>Lean 4 验证了什么</h3>
+<p>一般转换定理适用于由有理数四则运算构成的表达式。给定相同的输入，直接求值和执行转换后的指令序列会得到相同的结果。两种方式都会阻止除以零的运算。</p>
+<p>16 个例题的具体数值和对照结果均已逐项检验。要将结论推广到整类公式，还需另行证明。</p>
+</div>
+</section>
+</main>
+<footer><span>Daniel Bauer · 《数学公式汇编》，12.12.2026 · 《算子逻辑》v1.1</span><span>CC BY-SA 4.0</span></footer>
+<script>
+"use strict";
+(() => {
+ const byId=id=>document.getElementById(id);
+ const form=byId('trial'), input=byId('input'), msg=byId('feedback');
+ const gcd=(a,b)=>{if(a<0n)a=-a;while(b!==0n){const r=a%b;a=b;b=r}return a};
+ const rat=(a,b)=>{if(b<=0n)throw Error('分母必须大于零。');const g=gcd(a,b);return [a/g,b/g]};
+ const show=([a,b])=>(b===1n?a.toString():a+'/'+b).replace('-','−');
+ const read=s=>{const parts=s.trim().replace(/−/g,'-').match(/^([+-]?\d{1,36})(?:\s*\/\s*([+-]?\d{1,36}))?$/);
+ if(!parts)throw Error('请输入整数或分数。分子和分母各自最多可有 36 位数字。');
+ return rat(BigInt(parts[1]),BigInt(parts[2]||'1'))};
+ const mul=([[a,b],[c,d]])=>rat(a*c,b*d);
+ const sub=([[a,b],[c,d]])=>rat(a*d-c*b,b*d);
+ const fork=(f,g)=>x=>[f(x),g(x)], then=(f,g)=>x=>g(f(x)), ident=x=>x;
+ const square=then(fork(ident,ident),mul);
+ const formal=then(fork(square,()=>[2n,1n]),sub);
+ const setAll=(sel,text)=>document.querySelectorAll(sel).forEach(n=>n.textContent=text);
+ function run(){
+  try{
+   const v=read(input.value), [a,b]=v;
+   const direct=rat(a*a-2n*b*b,b*b), result=formal(v);
+   if(direct[0]!==result[0]||direct[1]!==result[1])throw Error('两种算法的结果不一致。');
+   setAll('[data-src]',show(v));setAll('[data-product]','('+show(v)+') × ('+show(v)+')');setAll('[data-square]',show(square(v)));
+   byId('two').textContent=b===1n?'2':(2n*b*b)+'/'+(b*b);
+   byId('direct').textContent=show(direct);byId('formal').textContent=show(result);
+   msg.textContent='输入 '+show(v)+' 时，两种算法的结果均为 '+show(result)+'，差为零。';
+   msg.className='foot';input.removeAttribute('aria-invalid');
+  }catch(e){msg.textContent=e.message+'页面仍显示上一次有效的计算结果。';msg.className='foot error';input.setAttribute('aria-invalid','true');input.focus()}
+ }
+ form.addEventListener('submit',e=>{e.preventDefault();run()});
+ byId('reset').addEventListener('click',()=>{input.value='3/2';run();input.focus()});
+ form.hidden=false;
+})();
+</script>
+</body>
+</html>

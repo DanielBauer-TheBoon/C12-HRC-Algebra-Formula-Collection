@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HRC-Q Brückengeometriesprache · Basic algebra · Comparison 01</title>
+<meta name="author" content="Daniel Bauer">
+<meta name="description" content="Two ways to calculate the same fraction. This alpha version includes 16 examples from the book and a comparison in Lean 4.">
+<style>
+:root{--ink:#172e37;--accent:#006053;--muted:#475e64;--line:#b8cac6;--ground:#faf9f5;--paper:#fff;--wash:#e6f3ef;--serif:Georgia,'Times New Roman',serif;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
+*{box-sizing:border-box}
+body{margin:0 auto;width:min(94%,62rem);padding:2rem 1rem 2.5rem;color:var(--ink);background:var(--ground);font:1.04rem/1.53 Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:.2em}
+a:focus-visible,input:focus-visible,button:focus-visible,section:focus-visible{outline:3px solid #944906;outline-offset:3px}
+.skip{position:absolute;left:1rem;top:-10rem;background:white;padding:.5rem}.skip:focus{top:1rem}
+.top,.byline,form,footer{display:flex;align-items:baseline;justify-content:space-between;gap:.45rem 1rem;flex-wrap:wrap}
+.top{border-top:.25rem solid var(--ink);padding-top:.8rem}
+.eyebrow,.top,.sub,th{font-size:.77rem;line-height:1.45;font-weight:700;letter-spacing:.105em;text-transform:uppercase}
+.top,.eyebrow,.sub{color:var(--accent)}
+h1,h2,h3,p{margin:0}h3,.lede{overflow-wrap:anywhere}
+h1,h2{font-family:var(--serif);font-weight:normal;line-height:1.08;letter-spacing:-.03em}
+h1{font-size:clamp(1.7rem,5.1vw,3.55rem);overflow-wrap:anywhere;hyphens:auto;margin:.42em 0 .11em}
+h2{font-size:clamp(1.76rem,4vw,2.4rem);margin:.24em 0 .4em}
+.byline{font-size:1.03rem;color:var(--muted);padding-bottom:1.15rem;border-bottom:1px solid var(--line)}
+.lede{margin:1rem 0 1.6rem;max-width:49rem;font-size:1.13rem}
+section+section{margin-top:2rem}
+code,.number,output,input{font-family:var(--mono)}
+.math{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);background:var(--paper)}
+.path{padding:1.25rem 1.38rem;min-width:0}
+.path+.path{background:var(--wash);border-left:1px solid var(--line)}
+h3{font-size:1.04rem;color:var(--accent)}
+.expr{font:700 clamp(1.08rem,2.3vw,1.31rem)/1.45 var(--mono);letter-spacing:-.025em;margin:.55rem 0 .8rem;overflow-wrap:anywhere}
+.path ol{padding-left:1.45rem;margin:0;font-size:.985rem}
+li+li{margin-top:.34rem}
+li::marker{font-weight:bold;color:var(--accent)}
+.number,output,li,td{overflow-wrap:anywhere}
+.result{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:1.15rem;border-top:1px solid var(--line);padding-top:.75rem}
+output{font-weight:bold;font-size:1.32rem}
+.foot{font-size:.97rem;color:var(--muted);margin:.85rem 0}
+form{justify-content:flex-start;align-items:center;padding-top:1rem}
+label,button{font-weight:600}
+input,button{background:white;border:1px solid var(--accent);border-radius:3px;min-height:2.7rem;padding:.45rem .8rem;font-size:1rem;max-width:100%;color:var(--ink)}
+input{width:8.7rem}
+button{color:white;background:var(--accent);cursor:pointer}
+button:hover{background:#053d38;color:#fff}
+.reset{color:var(--accent);background:var(--paper)}
+.error{color:#8f2516;font-weight:bold}
+.branches{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1.2rem;margin-top:.85rem}.branches article{border-top:2px solid var(--accent);padding-top:.6rem}.branches p{font-size:.96rem;margin-top:.35rem}
+.legend{border-block:1px solid var(--line);padding:.8rem 0 1rem}
+dl{display:grid;grid-template-columns:3rem auto;gap:.33rem 0;margin:.6rem 0}
+dt{font-weight:bold;color:var(--accent)}
+dd{margin:0}
+.legend p{font-size:.97rem}
+table{width:100%;border-collapse:collapse;table-layout:fixed;margin:1.05rem 0 0;background:white;line-height:1.42;font-size:.94rem}
+col:nth-child(1){width:12%}col:nth-child(2){width:30%}col:nth-child(3){width:21%}
+th,td{text-align:left;padding:.6rem .65rem;vertical-align:top}
+th{font-size:.72rem;background:var(--ink);color:white;letter-spacing:.06em}
+td{border-bottom:1px solid var(--line)}
+td:first-child,td:nth-child(3){font-family:var(--mono);color:var(--accent);font-weight:bold}
+tr:nth-child(even){background:#f0f5f2}
+tr:nth-child(5) td{border-top:2px solid var(--accent)}
+.scope{margin-top:1.45rem;padding-left:1rem;border-left:.23rem solid var(--accent);font-size:.98rem}
+.scope p+p{margin-top:.45rem}
+footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-size:.88rem;color:var(--muted)}
+[hidden]{display:none!important}
+@media screen and (max-width:46rem){
+ body{width:100%;padding:1rem}
+ .top{font-size:.69rem}
+ .math{grid-template-columns:1fr}.path+.path{border-left:none;border-top:1px solid var(--line)}
+ .path{padding:1rem}
+ .byline{font-size:.94rem}
+ form{gap:.65rem}
+ form label{width:100%}
+ table,tbody,tr,td{display:block;width:100%}
+ thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ tbody tr{padding:.75rem;border-bottom:1px solid var(--line)}
+ td,tr:nth-child(5) td{border:none;padding:.13rem 0}
+ td:nth-child(2){font-weight:bold}
+ td:nth-child(3):before,td:nth-child(4):before{font:600 .85rem Arial,sans-serif;color:var(--muted)}
+ td:nth-child(3):before{content:"Result · "}td:nth-child(4):before{content:"Comparison · "}
+}
+@page{size:A4;margin:16mm 15mm}
+@media print{
+ body{font-size:10pt;background:white;color:#111;width:100%;padding:0}
+ .skip,.byline a,form,#feedback{display:none!important}
+ .top,h3,.eyebrow,.sub,li::marker,td:first-child,td:nth-child(3),footer{color:#142930}
+ h1{font-size:25pt}h2{font-size:21pt}h3{font-size:11pt}
+ .lede{font-size:11pt}.foot,.legend p,.path ol,.scope{font-size:9.5pt}
+ .expr{font-size:11pt}.path{padding:12pt}.path+.path{background:#fff}
+ section+section{margin-top:16pt}#buch{break-before:page;margin-top:0}
+ table{font-size:8.2pt;line-height:1.28;margin-top:8pt}
+ th,td{padding:4pt}th{font-size:7.7pt;color:#142930;background:white;border-block:1.2pt solid #142930}
+ tr,footer,.math,.scope{break-inside:avoid}
+ .branches{grid-template-columns:repeat(3,1fr);gap:10pt}.branches p{font-size:8.7pt}.branches h3{font-size:9.6pt}.scope{margin-top:10pt}footer{margin-top:12pt;font-size:8pt}
+}
+</style>
+<style>
+nav.index,nav.index div{display:flex;flex-wrap:wrap;gap:.45rem 1rem;align-items:baseline}
+nav.index{justify-content:space-between;font-size:.92rem;padding:.8rem 0;border-bottom:1px solid var(--line)}
+nav.index [aria-current]{font-weight:bold;text-decoration:none;color:var(--ink)}
+#formen td:before{content:none}
+#buch details{margin-top:.45rem;font-size:.89rem}
+#buch summary{cursor:pointer;color:var(--accent);font-weight:bold}
+#buch .weg{padding:.65rem;background:var(--wash);margin:.5rem 0;overflow-wrap:anywhere}
+#buch .weg code{display:block;color:var(--ink);font-weight:normal;white-space:normal;overflow-wrap:anywhere;margin:.28rem 0}
+#buch .weg .bits{font-size:.77rem;line-height:1.55}
+@media print{nav.index,#buch details{display:none}}
+
+
+@font-face{font-family:"HRC-Operatorenschrift";src:url(data:font/ttf;base64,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) format("truetype");font-style:normal;font-weight:400;font-display:swap;unicode-range:U+E100-E10F}
+#zeichen{color:var(--ink,#172e37);line-height:1.42;scroll-margin-top:1rem}
+#zeichen .zt-note{color:var(--muted,#475e64);font-size:.96rem;max-width:83ch}
+#zeichen .zt-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.22rem 1rem;margin:1.25rem 0 .35rem}
+#zeichen .zt-head h3{line-height:1.3}
+#zeichen .zt-head span{font-size:.92em;color:var(--muted,#475e64)}
+#zeichen dl{display:block;border-block:1.5px solid var(--accent,#006053);margin:.42rem 0;font-size:.95rem;background:var(--paper,white)}
+#zeichen .zt-row{display:grid;grid-template-columns:16.5rem minmax(0,1fr);align-items:center;gap:.2rem .85rem;padding:.65rem .6rem;break-inside:avoid}
+#zeichen .zt-row+.zt-row{border-top:1px solid var(--line,#b8cac6)}
+#zeichen dt,#zeichen dd{margin:0;min-width:0;overflow-wrap:anywhere}
+#zeichen dt{display:flex;align-items:center;gap:.8rem;color:inherit;line-height:1.23}
+#zeichen .zt-mark{display:grid;grid-template-columns:2.55rem 4rem;grid-template-rows:auto auto;align-items:center;justify-items:center;flex:none}
+#zeichen .zt-pua{font:400 2.45rem/1 "HRC-Operatorenschrift";grid-row:1/3;color:var(--accent,#006053);user-select:none}
+#zeichen .zt-token{font:700 1.15rem/1.1 var(--mono,monospace);color:var(--accent,#006053)}
+#zeichen .zt-cp{font:400 .78rem/1.35 var(--mono,monospace);color:var(--muted,#475e64);white-space:nowrap}
+#zeichen .zt-data{display:grid;grid-template-columns:minmax(0,1fr) 13.8rem;align-items:center;gap:.24rem .8rem}
+#zeichen .zt-rule code{display:block;color:var(--muted,#475e64);font-size:.93em;margin-top:.12rem}
+#zeichen .zt-demo{font-size:1em;font-weight:600;white-space:normal;color:var(--ink,#172e37)}
+#zeichen .zt-demo b{color:var(--accent,#006053);white-space:nowrap}
+#zeichen .zt-number .zt-token{font-size:1.55rem;grid-column:1/3}
+#zeichen .zt-number .zt-cp{grid-column:1/3}
+#zeichen .zt-number .zt-rule code{color:inherit;margin:0;font-size:1em}
+#zeichen .zt-roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1.4rem}
+#zeichen .zt-roles .zt-row{grid-template-columns:minmax(0,1fr) auto;gap:.4rem;padding:.48rem .35rem}
+#zeichen .zt-roles .zt-row:nth-child(2){border-top:none}
+#zeichen .zt-roles dt{gap:.52rem}
+#zeichen .zt-roles dd{font-size:.94em;line-height:1.25;color:var(--muted,#475e64);text-align:right}
+#zeichen .zt-roles .zt-pua{font-size:2.12rem}
+#zeichen .zt-credit{margin-top:.65rem;font-size:.83rem;color:var(--muted,#475e64)}
+@media screen and (max-width:60rem){
+ #zeichen .zt-roles{display:block}
+ #zeichen .zt-roles .zt-row:nth-child(2){border-top:1px solid var(--line,#b8cac6)}
+ #zeichen .zt-data{grid-template-columns:minmax(0,1fr)}
+}
+@media screen and (max-width:40rem){
+ #zeichen .zt-row,#zeichen .zt-roles .zt-row{grid-template-columns:minmax(0,1fr);padding:.75rem .45rem}
+ #zeichen .zt-data{gap:.4rem}
+ #zeichen .zt-demo{padding:.32rem .48rem;background:var(--wash,#e6f3ef)}
+ #zeichen .zt-roles dd{text-align:left;padding-left:7.08rem}
+ #zeichen .zt-roles .zt-row{gap:.08rem}
+}
+@media screen and (max-width:21rem){#zeichen .zt-roles dd{padding-left:0}}
+@media print{
+ #zeichen{break-before:page;margin-top:0;line-height:1.22;color:#142930}
+ #zeichen h2{margin:0 0 5pt;font-size:19pt}
+ #zeichen .zt-note{font-size:9.2pt;max-width:none;line-height:1.28}
+ #zeichen .zt-head{margin:8pt 0 2pt;gap:2pt 8pt;break-after:avoid}
+ #zeichen .zt-head h3{font-size:10.7pt}
+ #zeichen .zt-head span{font-size:8.7pt}
+ #zeichen dl{margin:3pt 0;font-size:9pt;border-color:#142930}
+ #zeichen .zt-row{padding:4pt 2pt;gap:5pt;grid-template-columns:148pt minmax(0,1fr)}
+ #zeichen dt{gap:4pt}
+ #zeichen .zt-mark{grid-template-columns:23pt 35pt}
+ #zeichen .zt-pua,#zeichen .zt-roles .zt-pua{font-size:21pt;color:#142930}
+ #zeichen .zt-token{font-size:10pt;color:#142930}
+ #zeichen .zt-number .zt-token{font-size:12pt}
+ #zeichen .zt-cp{font-size:7.4pt}
+ #zeichen .zt-data{grid-template-columns:minmax(0,1fr) 116pt;gap:5pt}
+ #zeichen .zt-rule code{font-size:8.6pt;margin-top:1pt}
+ #zeichen .zt-roles{column-gap:10pt}
+ #zeichen .zt-roles .zt-row{padding:3pt 1pt;gap:3pt}
+ #zeichen .zt-roles dt{gap:3pt}
+ #zeichen .zt-roles dd{font-size:8.7pt}
+ #zeichen .zt-credit{margin:4pt 0 0;font-size:8pt}
+}
+
+
+#formen{color:var(--ink,#172e37);font-variant-numeric:tabular-nums}
+#formen .ft-marke{font:700 .77rem/1.45 Arial,sans-serif;letter-spacing:.105em;text-transform:uppercase;color:var(--accent,#006053);margin:0}
+#formen .ft-text,#formen .ft-note{color:var(--muted,#475e64);font-size:.97rem;line-height:1.5;margin:.8rem 0}
+#formen .ft-note strong{color:var(--ink,#172e37)}
+#formen table{border-collapse:collapse;table-layout:auto;background:#fff;margin:1rem 0 0;width:100%;font-size:.94rem;line-height:1.35}
+#formen th,#formen td{border:0;border-bottom:1px solid #b8cac6;background:transparent;color:inherit;padding:.45rem .6rem;font:inherit;letter-spacing:normal;text-align:right;text-transform:none;vertical-align:middle;overflow-wrap:normal}
+#formen thead th{font-weight:bold;font-size:.81rem;background:#172e37;color:white;padding-block:.66rem}
+#formen th:first-child{text-align:left}
+#formen tbody tr:nth-child(even){background:#f3f7f5}
+#formen tbody th{font-weight:600}
+#formen tbody td:nth-last-child(-n+2){color:#005c50;font-weight:bold}
+#formen td::before{content:none}
+#formen .ft-form{display:flex;align-items:center;gap:.65rem}
+#formen .ft-bild{display:block;width:4.7rem;height:3.48rem;flex:none}
+#formen .ft-bild path{fill:none;stroke:#172e37;stroke-linecap:round;stroke-width:2}
+#formen .ft-bild .ft-fern{stroke:#486762;stroke-width:1.65;stroke-dasharray:4 4}
+#formen .ft-bild circle{fill:#006053;stroke:#fff;stroke-width:.7}
+#formen .ft-label{display:none}
+@media screen and (max-width:60rem){
+ #formen table,#formen tbody{display:block;width:100%}
+ #formen thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ #formen tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:.5rem 1rem;padding:.8rem;border:0;border-top:1px solid #b8cac6}
+ #formen tbody th,#formen tbody td{display:block;width:auto;border:0;text-align:left;padding:0;overflow-wrap:anywhere}
+ #formen .ft-form{flex-wrap:wrap;gap:.2rem .65rem}
+ #formen .ft-label{display:block;font:400 .82rem/1.4 Arial,sans-serif;color:#475e64}
+ #formen tbody td:nth-last-child(-n+2){border-top:1px solid #b8cac6;padding-top:.45rem}
+}
+@media print{
+ #formen{break-inside:avoid}
+ #formen .ft-text,#formen .ft-note{font-size:9.5pt;margin:6pt 0}
+ #formen table{font-size:8.7pt;margin-top:8pt}
+ #formen th,#formen td{padding:3pt 3.5pt}
+ #formen thead th{background:white;color:#142930;font-size:7.7pt;border-block:1pt solid #142930;padding-block:4pt}
+ #formen .ft-bild{width:37pt;height:27.38pt}
+ #formen .ft-form{gap:4pt}
+ #formen tr{break-inside:avoid}
+}
+</style></head>
+<body>
+<a class="skip" href="#buch">Skip to the 16 examples from the book</a>
+<header>
+<div class="top"><span>Alpha · 0.1.0</span><span>Daniel Bauer · 20 December 2026</span></div>
+<h1>HRC-Q Brückengeometriesprache</h1>
+<div class="byline"><span>Basic algebra · Comparison 01</span><a href="#buch">View the 16 examples</a></div>
+</header><nav class="index"><div><a href="#probe">Try it</a> <a href="#zeichen">Notation</a> <a href="#formen">Shapes</a> <a href="#buch">Book examples</a></div><div><a lang="de" href="DE.html">Deutsch</a> <a lang="en" href="EN.html" aria-current="page">English</a> <a lang="ru" href="RU.html">Русский</a> <a lang="zh" href="ZH.html">简体中文</a></div></nav>
+<main>
+<section aria-labelledby="probe">
+<p class="lede">What do you get when you square three halves and subtract two? HRC-Q Brückengeometriesprache shows how a single input splits into two branches and how the branches come together again.</p>
+<p class="eyebrow">K04 · Worked example</p>
+<h2 id="probe">One value, two methods</h2>
+<p class="foot">Both methods start with <strong class="number" data-src>3/2</strong>. Each intermediate result remains an exact integer or fraction.</p>
+<div class="math">
+<div class="path">
+<h3>Direct calculation with fractions</h3>
+<p class="expr"><span data-product>(3/2) × (3/2)</span> − 2</p>
+<ol>
+<li>Square the fraction to get <strong class="number" data-square>9/4</strong>.</li>
+<li>Write two with the same denominator to get <strong class="number" id="two">8/4</strong>.</li>
+<li>Subtract the numerators and simplify the fraction.</li>
+</ol>
+<div class="result"><span>Result</span><output id="direct">1/4</output></div>
+</div>
+<div class="path">
+<h3>HRC-Q Brückengeometriesprache</h3>
+<p class="expr"><code aria-label="Identity, identity, fork, multiply, sequence, two, fork, subtract, sequence">= = &amp; × &gt; 2 &amp; − &gt;</code></p>
+<ol>
+<li><code>= = &amp;</code> sends the same value to both branches.</li>
+<li><code>× &gt;</code> multiplies the two values to give <strong class="number" data-square>9/4</strong>.</li>
+<li><code>2 &amp; − &gt;</code> pairs the square with two, then subtracts two from the square.</li>
+</ol>
+<div class="result"><span>Result</span><output id="formal">1/4</output></div>
+</div>
+</div>
+<form id="trial" hidden>
+<label for="input">Your fraction</label>
+<input id="input" type="text" value="3/2" maxlength="75" aria-describedby="hint feedback" autocomplete="off" spellcheck="false">
+<button type="submit">Calculate</button>
+<button type="button" class="reset" id="reset">Reset to 3/2</button>
+<p id="hint" style="flex-basis:100%;font-size:.91rem;color:var(--muted)">Enter an integer or a fraction with a positive denominator, such as −5/4.</p>
+</form>
+<p id="feedback" aria-live="polite" class="foot"></p>
+<p class="foot">Multiplication and subtraction suffice to evaluate this polynomial. Identifying its roots requires a separate proof.</p>
+</section>
+<section id="zeichen" lang="en" tabindex="-1" aria-labelledby="zt-titel">
+
+<h2 id="zt-titel">Symbols and how to read them</h2>
+<p class="zt-note">Each example starts with 3/2. The numeral 2 denotes the constant two. The arrow points to the result.</p>
+<div class="zt-head"><h3 id="zt-struktur">Five structural symbols</h3></div>
+<dl class="zt-structure" aria-labelledby="zt-struktur">
+<div class="zt-row"><dt><span class="zt-mark"><span class="zt-pua" aria-hidden="true"></span><code class="zt-token">=</code><span class="zt-cp">U+E10D</span></span><span>Identity</span></dt>
+<dd class="zt-data"><span class="zt-rule">Return the input unchanged.<code>x ↦ x</code></span><code class="zt-demo" role="math" aria-label="Identity, gives, three halves">= <b>→ 3/2</b></code></dd>
+</div>
+<div class="zt-row"><dt><span class="zt-mark"><span class="zt-pua" aria-hidden="true"></span><code class="zt-token">&amp;</code><span class="zt-cp">U+E10C</span></span><span>Fork</span></dt>
+<dd class="zt-data"><span class="zt-rule">Give both branches the same input and pair their results.<code>u v &amp;   x ↦ (u(x),v(x))</code></span><code class="zt-demo" role="math" aria-label="Identity, two, Fork, gives, the pair three halves and two">= 2 &amp; <b>→ (3/2, 2)</b></code></dd>
+</div>
+<div class="zt-row"><dt><span class="zt-mark"><span class="zt-pua" aria-hidden="true"></span><code class="zt-token">&gt;</code><span class="zt-cp">U+E10B</span></span><span>Sequence</span></dt>
+<dd class="zt-data"><span class="zt-rule">Pass the first result to the second step.<code>u v &gt;   x ↦ v(u(x))</code></span><code class="zt-demo" role="math" aria-label="Identity, Identity, Fork, Multiplication, Sequence, gives, nine quarters">= = &amp; × &gt; <b>→ 9/4</b></code></dd>
+</div>
+<div class="zt-row"><dt><span class="zt-mark"><span class="zt-pua" aria-hidden="true"></span><code class="zt-token">&lt;1</code><span class="zt-cp">U+E10E</span></span><span>Left component</span></dt>
+<dd class="zt-data"><span class="zt-rule">Read the first value of the pair.<code>(x,y) ↦ x</code></span><code class="zt-demo" role="math" aria-label="Identity, two, Fork, Left component, Sequence, gives, three halves">= 2 &amp; &lt;1 &gt; <b>→ 3/2</b></code></dd>
+</div>
+<div class="zt-row"><dt><span class="zt-mark"><span class="zt-pua" aria-hidden="true"></span><code class="zt-token">&lt;2</code><span class="zt-cp">U+E10F</span></span><span>Right component</span></dt>
+<dd class="zt-data"><span class="zt-rule">Read the second value of the pair.<code>(x,y) ↦ y</code></span><code class="zt-demo" role="math" aria-label="Identity, two, Fork, Right component, Sequence, gives, two">= 2 &amp; &lt;2 &gt; <b>→ 2</b></code></dd>
+</div>
+</dl>
+<div class="zt-head"><h3 id="zt-rechnen">Four arithmetic operations on fractions</h3><span>For division, the second value must be nonzero.</span></div>
+<dl class="zt-number" aria-labelledby="zt-rechnen">
+<div class="zt-row"><dt><span class="zt-mark"><code class="zt-token">+</code><span class="zt-cp">U+002B</span></span><span>Addition</span></dt>
+<dd class="zt-data"><span class="zt-rule"><code>(a,b) ↦ a + b</code></span><code class="zt-demo" role="math" aria-label="Identity, two, Fork, Addition, Sequence, gives, seven halves">= 2 &amp; + &gt; <b>→ 7/2</b></code></dd>
+</div>
+<div class="zt-row"><dt><span class="zt-mark"><code class="zt-token">−</code><span class="zt-cp">U+2212</span></span><span>Subtraction</span></dt>
+<dd class="zt-data"><span class="zt-rule"><code>(a,b) ↦ a − b</code></span><code class="zt-demo" role="math" aria-label="Identity, two, Fork, Subtraction, Sequence, gives, minus one half">= 2 &amp; − &gt; <b>→ −1/2</b></code></dd>
+</div>
+<div class="zt-row"><dt><span class="zt-mark"><code class="zt-token">×</code><span class="zt-cp">U+00D7</span></span><span>Multiplication</span></dt>
+<dd class="zt-data"><span class="zt-rule"><code>(a,b) ↦ a × b</code></span><code class="zt-demo" role="math" aria-label="Identity, two, Fork, Multiplication, Sequence, gives, three">= 2 &amp; × &gt; <b>→ 3</b></code></dd>
+</div>
+<div class="zt-row"><dt><span class="zt-mark"><code class="zt-token">÷</code><span class="zt-cp">U+00F7</span></span><span>Division</span></dt>
+<dd class="zt-data"><span class="zt-rule"><code>(a,b) ↦ a ÷ b</code></span><code class="zt-demo" role="math" aria-label="Identity, two, Fork, Division, Sequence, gives, three quarters">= 2 &amp; ÷ &gt; <b>→ 3/4</b></code></dd>
+</div>
+</dl>
+<div class="zt-head"><h3 id="zt-index">Eleven operator roles</h3><span>Input → Output</span></div>
+<p class="zt-note">These roles come from Operator Logic v1.1. Each signature shows the input and output types. The use of each role in HRC-Q requires a separate check.</p>
+<dl class="zt-roles" aria-labelledby="zt-index">
+<div class="zt-row"><dt><span class="zt-mark"><span class="zt-pua" aria-hidden="true"></span><code class="zt-token">D</code><span class="zt-cp">U+E100</span></span><span>Drift</span></dt>
+<dd>Path → Sequence</dd>
+</div>
+<div class="zt-row"><dt><span class="zt-mark"><span class="zt-pua" aria-hidden="true"></span><code class="zt-token">C</code><span class="zt-cp">U+E101</span></span><span>Cut-Off</span></dt>
+<dd>V → V</dd>
+</div>
+<div class="zt-row"><dt><span class="zt-mark"><span class="zt-pua" aria-hidden="true"></span><code class="zt-token">S</code><span class="zt-cp">U+E102</span></span><span>Semantics</span></dt>
+<dd>V → Bit</dd>
+</div>
+<div class="zt-row"><dt><span class="zt-mark"><span class="zt-pua" aria-hidden="true"></span><code class="zt-token">I</code><span class="zt-cp">U+E103</span></span><span>Invariance</span></dt>
+<dd>V → V</dd>
+</div>
+<div class="zt-row"><dt><span class="zt-mark"><span class="zt-pua" aria-hidden="true"></span><code class="zt-token">L</code><span class="zt-cp">U+E104</span></span><span>Slip</span></dt>
+<dd>V×V → Bit</dd>
+</div>
+<div class="zt-row"><dt><span class="zt-mark"><span class="zt-pua" aria-hidden="true"></span><code class="zt-token">F</code><span class="zt-cp">U+E105</span></span><span>Flow</span></dt>
+<dd>V → Direction</dd>
+</div>
+<div class="zt-row"><dt><span class="zt-mark"><span class="zt-pua" aria-hidden="true"></span><code class="zt-token">U</code><span class="zt-cp">U+E106</span></span><span>Anchor</span></dt>
+<dd>V → V</dd>
+</div>
+<div class="zt-row"><dt><span class="zt-mark"><span class="zt-pua" aria-hidden="true"></span><code class="zt-token">E</code><span class="zt-cp">U+E107</span></span><span>Atlas / Residual</span></dt>
+<dd>Y → Y</dd>
+</div>
+<div class="zt-row"><dt><span class="zt-mark"><span class="zt-pua" aria-hidden="true"></span><code class="zt-token">K</code><span class="zt-cp">U+E108</span></span><span>Crystallizer</span></dt>
+<dd>V → V</dd>
+</div>
+<div class="zt-row"><dt><span class="zt-mark"><span class="zt-pua" aria-hidden="true"></span><code class="zt-token">R</code><span class="zt-cp">U+E109</span></span><span>Resonance</span></dt>
+<dd>V×V → Q</dd>
+</div>
+<div class="zt-row"><dt><span class="zt-mark"><span class="zt-pua" aria-hidden="true"></span><code class="zt-token">Z</code><span class="zt-cp">U+E10A</span></span><span>Integrity</span></dt>
+<dd>Y×V → Report</dd>
+</div>
+</dl>
+<p class="zt-credit">Typeface · HRC-Operatorenschrift · Daniel Bauer · CC BY-SA 4.0</p>
+</section>
+<section aria-labelledby="zweige">
+<p class="eyebrow">A shared algebra</p>
+<h2 id="zweige">From a line segment to a solid</h2>
+<p>All three approaches start with a line segment (1D). We can describe each endpoint and the edge between them separately.</p>
+<div class="branches">
+<article><h3>Spatial language (3D)</h3><p>In K06, eight tetrahedra form an octahedron. Each cell has a volume of <strong>1/6</strong> for a total of <strong>4/3</strong>.</p></article>
+<article><h3>Planar language (2D)</h3><p>In K05 we divide each lattice coordinate by 6. The resulting dodecagon has area <strong>26/9</strong>, while the regular dodecagon has area <strong>3</strong>. The difference is <strong>−1/9</strong>.</p></article>
+<article><h3>Binary translation logic</h3><p>Read the first three addresses in the W16 code K1 from right to left. They represent the left endpoint, the edge and the right endpoint. <code>111</code> represents the entire segment and <code>101</code> represents just the endpoints.</p></article>
+</div>
+</section>
+<section id="formen" lang="en" aria-labelledby="ft-titel">
+
+<p class="ft-marke">Local configurations</p>
+<h2 id="ft-titel">Five basic shapes compared</h2>
+<p class="ft-text" id="ft-text">Selecting a cell includes its entire boundary. An edge therefore requires both endpoints. Configurations related by a symmetry of the shape belong to the same symmetry class.</p>
+<table role="table" aria-labelledby="ft-titel" aria-describedby="ft-text ft-note">
+<thead role="rowgroup"><tr role="row">
+<th scope="col" role="columnheader">Shape</th>
+<th scope="col" role="columnheader">Dimension</th>
+<th scope="col" role="columnheader">Vertices</th>
+<th scope="col" role="columnheader">Edges</th>
+<th scope="col" role="columnheader">Faces</th>
+<th scope="col" role="columnheader">Volume cells</th>
+<th scope="col" role="columnheader">Configurations</th>
+<th scope="col" role="columnheader">Symmetry classes</th>
+</tr></thead><tbody role="rowgroup">
+<tr role="row"><th scope="row" role="rowheader"><span class="ft-form"><svg class="ft-bild" viewBox="0 0 100 74" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path class="ft-nah" d="M11,37 L89,37"/><circle cx="11" cy="37" r="2.85"/><circle cx="89" cy="37" r="2.85"/></svg>Line segment</span></th>
+<td role="cell"><span class="ft-label" aria-hidden="true">Dimension</span>1</td>
+<td role="cell"><span class="ft-label" aria-hidden="true">Vertices</span>2</td>
+<td role="cell"><span class="ft-label" aria-hidden="true">Edges</span>1</td>
+<td role="cell"><span class="ft-label" aria-hidden="true">Faces</span>0</td>
+<td role="cell"><span class="ft-label" aria-hidden="true">Volume cells</span>0</td>
+<td role="cell"><span class="ft-label" aria-hidden="true">Configurations</span>5</td>
+<td role="cell"><span class="ft-label" aria-hidden="true">Symmetry classes</span>4</td>
+</tr>
+<tr role="row"><th scope="row" role="rowheader"><span class="ft-form"><svg class="ft-bild" viewBox="0 0 100 74" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><polygon points="50,8 18,63.43 82,63.43" fill="#e6f3ef"/><path class="ft-nah" d="M50,8 L18,63.43 M18,63.43 L82,63.43 M82,63.43 L50,8"/><circle cx="50" cy="8" r="2.85"/><circle cx="18" cy="63.43" r="2.85"/><circle cx="82" cy="63.43" r="2.85"/></svg>Triangle</span></th>
+<td role="cell"><span class="ft-label" aria-hidden="true">Dimension</span>2</td>
+<td role="cell"><span class="ft-label" aria-hidden="true">Vertices</span>3</td>
+<td role="cell"><span class="ft-label" aria-hidden="true">Edges</span>3</td>
+<td role="cell"><span class="ft-label" aria-hidden="true">Faces</span>1</td>
+<td role="cell"><span class="ft-label" aria-hidden="true">Volume cells</span>0</td>
+<td role="cell"><span class="ft-label" aria-hidden="true">Configurations</span>19</td>
+<td role="cell"><span class="ft-label" aria-hidden="true">Symmetry classes</span>9</td>
+</tr>
+<tr role="row"><th scope="row" role="rowheader"><span class="ft-form"><svg class="ft-bild" viewBox="0 0 100 74" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><polygon points="23,10 77,10 77,64 23,64" fill="#e6f3ef"/><path class="ft-nah" d="M23,10 L77,10 M77,10 L77,64 M77,64 L23,64 M23,64 L23,10"/><circle cx="23" cy="10" r="2.85"/><circle cx="77" cy="10" r="2.85"/><circle cx="77" cy="64" r="2.85"/><circle cx="23" cy="64" r="2.85"/></svg>Square</span></th>
+<td role="cell"><span class="ft-label" aria-hidden="true">Dimension</span>2</td>
+<td role="cell"><span class="ft-label" aria-hidden="true">Vertices</span>4</td>
+<td role="cell"><span class="ft-label" aria-hidden="true">Edges</span>4</td>
+<td role="cell"><span class="ft-label" aria-hidden="true">Faces</span>1</td>
+<td role="cell"><span class="ft-label" aria-hidden="true">Volume cells</span>0</td>
+<td role="cell"><span class="ft-label" aria-hidden="true">Configurations</span>48</td>
+<td role="cell"><span class="ft-label" aria-hidden="true">Symmetry classes</span>15</td>
+</tr>
+<tr role="row"><th scope="row" role="rowheader"><span class="ft-form"><svg class="ft-bild" viewBox="0 0 100 74" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><polygon points="50,6 12,51 47,68" fill="#e6f3ef"/><polygon points="50,6 47,68 88,46" fill="#c5e1d9"/><path class="ft-fern" d="M12,51 L88,46"/><path class="ft-nah" d="M50,6 L12,51 M50,6 L47,68 M50,6 L88,46 M12,51 L47,68 M47,68 L88,46"/><circle cx="50" cy="6" r="2.85"/><circle cx="12" cy="51" r="2.85"/><circle cx="47" cy="68" r="2.85"/><circle cx="88" cy="46" r="2.85"/></svg>Tetrahedron</span></th>
+<td role="cell"><span class="ft-label" aria-hidden="true">Dimension</span>3</td>
+<td role="cell"><span class="ft-label" aria-hidden="true">Vertices</span>4</td>
+<td role="cell"><span class="ft-label" aria-hidden="true">Edges</span>6</td>
+<td role="cell"><span class="ft-label" aria-hidden="true">Faces</span>4</td>
+<td role="cell"><span class="ft-label" aria-hidden="true">Volume cells</span>1</td>
+<td role="cell"><span class="ft-label" aria-hidden="true">Configurations</span>167</td>
+<td role="cell"><span class="ft-label" aria-hidden="true">Symmetry classes</span>29</td>
+</tr>
+<tr role="row"><th scope="row" role="rowheader"><span class="ft-form"><svg class="ft-bild" viewBox="0 0 100 74" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><polygon points="47,5 81,15 54,31 20,21" fill="#e6f3ef"/><polygon points="81,15 54,31 54,66 81,50" fill="#c5e1d9"/><polygon points="54,31 20,21 20,56 54,66" fill="#f0f7f5"/><path class="ft-fern" d="M47,5 L47,40 M47,40 L81,50 M47,40 L20,56"/><path class="ft-nah" d="M47,5 L81,15 M81,15 L54,31 M54,31 L20,21 M20,21 L47,5 M81,15 L81,50 M54,31 L54,66 M20,21 L20,56 M81,50 L54,66 M54,66 L20,56"/><circle cx="47" cy="5" r="2.85"/><circle cx="81" cy="15" r="2.85"/><circle cx="54" cy="31" r="2.85"/><circle cx="20" cy="21" r="2.85"/><circle cx="47" cy="40" r="2.85"/><circle cx="81" cy="50" r="2.85"/><circle cx="54" cy="66" r="2.85"/><circle cx="20" cy="56" r="2.85"/></svg>Cube</span></th>
+<td role="cell"><span class="ft-label" aria-hidden="true">Dimension</span>3</td>
+<td role="cell"><span class="ft-label" aria-hidden="true">Vertices</span>8</td>
+<td role="cell"><span class="ft-label" aria-hidden="true">Edges</span>12</td>
+<td role="cell"><span class="ft-label" aria-hidden="true">Faces</span>6</td>
+<td role="cell"><span class="ft-label" aria-hidden="true">Volume cells</span>1</td>
+<td role="cell"><span class="ft-label" aria-hidden="true">Configurations</span>15,936</td>
+<td role="cell"><span class="ft-label" aria-hidden="true">Symmetry classes</span>523</td>
+</tr>
+</tbody></table><p class="ft-note" id="ft-note">The empty configuration counts. Requiring all 12 cube edges leaves <strong>65 configurations in 11 symmetry classes</strong>.</p></section>
+<section id="buch" tabindex="-1" aria-labelledby="title-table">
+<p class="eyebrow">B01–B04 · K01–K12</p>
+<h2 id="title-table">The 16 examples from the book</h2>
+<p class="foot">Each row identifies the quantity being checked. A difference may reflect the model itself, as it does when comparing two distinct polygons.</p>
+<p class="foot">Expand the rows to see 39 individual calculations. An underscore marks a calculation with constants only. The bits encode the instructions. The input determines whether slot 0 refers to a scalar or the first value of a pair. B02 and K10 use a fixed number of full cycles. K12 checks the residuals for indices 0, 1 and 2.</p>
+<table>
+<colgroup><col><col><col><col></colgroup>
+<thead><tr><th scope="col">ID</th><th scope="col">Example</th><th scope="col">Result</th><th scope="col">Comparison</th></tr></thead>
+<tbody><tr id="b-B01"><td>B01</td><td>6/8 divided by 2/3</td><td>9/8</td><td>6/8 and 3/4 have the same value.<details><summary>Calculations (2)</summary><div class="weg" id="r-B01.a"><b>B01.a</b> · Input <b>_</b><code>6 8 &amp; ÷ &gt; 3 4 &amp; ÷ &gt; &amp; − &gt;</code> → <b>0</b><br>Instructions · 55 bit<code class="bits">1101010000011110000011101000111000101000000111000111101</code></div><div class="weg" id="r-B01.b"><b>B01.b</b> · Input <b>_</b><code>6 8 &amp; ÷ &gt; 2 3 &amp; ÷ &gt; &amp; ÷ &gt;</code> → <b>9/8</b><br>Instructions · 53 bit<code class="bits">11010100000111100000111010001110001100000101000111111</code></div></details></td></tr>
+<tr id="b-B02"><td>B02</td><td>Three steps from site 11</td><td>2</td><td>The final position is 1/6 of a turn from zero. The component stays the same.<details><summary>Calculations (2)</summary><div class="weg" id="r-B02.a"><b>B02.a</b> · Input <b>11</b><code>= 3 &amp; + &gt; 12 &amp; − &gt;</code> → <b>2</b><br>Instructions · 35 bit<code class="bits">11011001000010100010000011101100101</code></div><div class="weg" id="r-B02.b"><b>B02.b</b> · Input <b>11</b><code>= 3 &amp; + &gt; 12 &amp; − &gt; 12 &amp; ÷ &gt;</code> → <b>1/6</b><br>Instructions · 51 bit<code class="bits">110101000100001010001000001110110010100011101100111</code></div></details></td></tr>
+<tr id="b-B03"><td>B03</td><td>Four quadrants</td><td>26/9</td><td>One quadrant contributes 13/18.<details><summary>Calculations (1)</summary><div class="weg" id="r-B03.a"><b>B03.a</b> · Input <b>_</b><code>18 16 &amp; + &gt; 18 &amp; + &gt; 0 &amp; + &gt; 4 &amp; × &gt; 72 &amp; ÷ &gt;</code> → <b>26/9</b><br>Instructions · 93 bit<code class="bits">110101100001111101000000111010100010000011111010001000000010000011100011000011101011101000111</code></div></details></td></tr>
+<tr id="b-B04"><td>B04</td><td>Two directions per site</td><td>+6, −6</td><td>The sum is zero at each of the 12 sites.<details><summary>Calculations (3)</summary><div class="weg" id="r-B04.a"><b>B04.a</b> · Input <b>3</b><code>4 = &amp; × &gt; 2 &amp; ÷ &gt;</code> → <b>6</b><br>Instructions · 31 bit<code class="bits">1101100001110000101100001100111</code></div><div class="weg" id="r-B04.b"><b>B04.b</b> · Input <b>3</b><code>-4 = &amp; × &gt; 2 &amp; ÷ &gt;</code> → <b>-6</b><br>Instructions · 31 bit<code class="bits">1101100011010000101100001100111</code></div><div class="weg" id="r-B04.c"><b>B04.c</b> · Input <b>6,-6</b><code>&lt;1 &lt;2 &amp; + &gt; 12 &amp; × &gt;</code> → <b>0</b><br>Instructions · 31 bit<code class="bits">1101100100110010000011101100110</code></div></details></td></tr>
+<tr id="b-K01"><td>K01</td><td>1/10 plus 2/10</td><td>3/10</td><td>The exact sum is 1/22517998136852480 below the stated binary64 value.<details><summary>Calculations (2)</summary><div class="weg" id="r-K01.a"><b>K01.a</b> · Input <b>1/10,1/5</b><code>&lt;1 &lt;2 &amp; + &gt;</code> → <b>3/10</b><br>Instructions · 17 bit<code class="bits">11010001001100100</code></div><div class="weg" id="r-K01.b"><b>K01.b</b> · Input <b>3/10,1351079888211149/4503599627370496</b><code>&lt;1 &lt;2 &amp; − &gt;</code> → <b>-1/22517998136852480</b><br>Instructions · 17 bit<code class="bits">11010001001100101</code></div></details></td></tr>
+<tr id="b-K02"><td>K02</td><td>Squared distance from (1, 2) to the origin</td><td>5</td><td>The two contributions are 1 and 4.<details><summary>Calculations (1)</summary><div class="weg" id="r-K02.a"><b>K02.a</b> · Input <b>1,2</b><code>&lt;1 &lt;1 &amp; × &gt; &lt;2 &lt;2 &amp; × &gt; &amp; + &gt;</code> → <b>5</b><br>Instructions · 33 bit<code class="bits">110101000100101100110001100110100</code></div></details></td></tr>
+<tr id="b-K03"><td>K03</td><td>System of linear equations</td><td>(2, 1)</td><td>Both equations have zero residual.<details><summary>Calculations (4)</summary><div class="weg" id="r-K03.a"><b>K03.a</b> · Input <b>_</b><code>5 -1 &amp; × &gt; 1 1 &amp; × &gt; &amp; − &gt; 2 -1 &amp; × &gt; 1 1 &amp; × &gt; &amp; − &gt; &amp; ÷ &gt;</code> → <b>2</b><br>Instructions · 85 bit<code class="bits">1101010100000101100001001100001000000100011010100011000010011000010000001000110101111</code></div><div class="weg" id="r-K03.b"><b>K03.b</b> · Input <b>_</b><code>2 1 &amp; × &gt; 5 1 &amp; × &gt; &amp; − &gt; 2 -1 &amp; × &gt; 1 1 &amp; × &gt; &amp; − &gt; &amp; ÷ &gt;</code> → <b>1</b><br>Instructions · 87 bit<code class="bits">110101010000011000001000110000101100000100011010100011000010011000010000001000110101111</code></div><div class="weg" id="r-K03.c"><b>K03.c</b> · Input <b>2,1</b><code>2 &lt;1 &amp; × &gt; &lt;2 &amp; + &gt; 5 &amp; − &gt;</code> → <b>0</b><br>Instructions · 41 bit<code class="bits">11010100000110001011001100100000101100101</code></div><div class="weg" id="r-K03.d"><b>K03.d</b> · Input <b>2,1</b><code>&lt;1 &lt;2 &amp; − &gt; 1 &amp; − &gt;</code> → <b>0</b><br>Instructions · 27 bit<code class="bits">110110010011001010001000101</code></div></details></td></tr>
+<tr id="b-K04"><td>K04</td><td>The square of 3/2 minus 2</td><td>1/4</td><td>The interval narrows from 1 to 1/2.<details><summary>Calculations (4)</summary><div class="weg" id="r-K04.a"><b>K04.a</b> · Input <b>3/2</b><code>= = &amp; × &gt; 2 &amp; − &gt;</code> → <b>1/4</b><br>Instructions · 25 bit<code class="bits">1101100100101100001100101</code></div><div class="weg" id="r-K04.b"><b>K04.b</b> · Input <b>3/2</b><code>1 = &amp; × &gt; 0 &amp; + &gt; = &amp; × &gt; 2 &amp; − &gt;</code> → <b>1/4</b><br>Instructions · 45 bit<code class="bits">110111000001000010110000001000101100001100101</code></div><div class="weg" id="r-K04.c"><b>K04.c</b> · Input <b>1</b><code>= = &amp; × &gt; 2 &amp; − &gt;</code> → <b>-1</b><br>Instructions · 25 bit<code class="bits">1101100100101100001100101</code></div><div class="weg" id="r-K04.d"><b>K04.d</b> · Input <b>2</b><code>= = &amp; × &gt; 2 &amp; − &gt;</code> → <b>2</b><br>Instructions · 25 bit<code class="bits">1101100100101100001100101</code></div></details></td></tr>
+<tr id="b-K05"><td>K05</td><td>Signed area of a polygon</td><td>26/9</td><td>The difference from the regular dodecagon is −1/9.<details><summary>Calculations (2)</summary><div class="weg" id="r-K05.a"><b>K05.a</b> · Input <b>_</b><code>6 3 &amp; × &gt; 0 5 &amp; × &gt; &amp; − &gt; 5 5 &amp; × &gt; 3 3 &amp; × &gt; &amp; − &gt; &amp; + &gt; 3 6 &amp; × &gt; 5 0 &amp; × &gt; &amp; − &gt; &amp; + &gt; 4 &amp; × &gt; 72 &amp; ÷ &gt;</code> → <b>26/9</b><br>Instructions · 175 bit<code class="bits">1101011110000111100000101000110000000001011001101010001011000001011001100001010000001010001101011000001010000001111001100001011000000011010110000011100011000011101011101000111</code></div><div class="weg" id="r-K05.b"><b>K05.b</b> · Input <b>26/9</b><code>= 3 &amp; − &gt;</code> → <b>-1/9</b><br>Instructions · 21 bit<code class="bits">110100010000101000101</code></div></details></td></tr>
+<tr id="b-K06"><td>K06</td><td>Volume of an octahedron</td><td>4/3</td><td>Eight cells contribute 1/6 each.<details><summary>Calculations (1)</summary><div class="weg" id="r-K06.a"><b>K06.a</b> · Input <b>_</b><code>1 1 &amp; + &gt; 1 &amp; + &gt; 1 &amp; + &gt; 1 &amp; + &gt; 1 &amp; + &gt; 1 &amp; + &gt; 1 &amp; + &gt; 6 &amp; ÷ &gt;</code> → <b>4/3</b><br>Instructions · 99 bit<code class="bits">110111010000010000001000100000100010000010001000001000100000100010000010001000001000100000111100111</code></div></details></td></tr>
+<tr id="b-K07"><td>K07</td><td>Alternating phase on the ring</td><td>(0, 4)</td><td>Mean and alternating component after applying the ring Laplacian. The initial values were (0, 1).<details><summary>Calculations (4)</summary><div class="weg" id="r-K07.a"><b>K07.a</b> · Input <b>1,-1</b><code>&lt;1 &lt;2 &amp; + &gt; 6 &amp; × &gt; 12 &amp; ÷ &gt;</code> → <b>0</b><br>Instructions · 45 bit<code class="bits">110101000100110010000011110011000011101100111</code></div><div class="weg" id="r-K07.b"><b>K07.b</b> · Input <b>1,-1</b><code>2 &lt;1 &amp; × &gt; &lt;2 &amp; − &gt; &lt;2 &amp; − &gt;</code> → <b>4</b><br>Instructions · 37 bit<code class="bits">1101010000011000101100110010101100101</code></div><div class="weg" id="r-K07.c"><b>K07.c</b> · Input <b>-1,1</b><code>2 &lt;1 &amp; × &gt; &lt;2 &amp; − &gt; &lt;2 &amp; − &gt;</code> → <b>-4</b><br>Instructions · 37 bit<code class="bits">1101010000011000101100110010101100101</code></div><div class="weg" id="r-K07.d"><b>K07.d</b> · Input <b>4,-4</b><code>&lt;1 &lt;2 &amp; − &gt; 6 &amp; × &gt; 12 &amp; ÷ &gt;</code> → <b>4</b><br>Instructions · 45 bit<code class="bits">110101000100110010100011110011000011101100111</code></div></details></td></tr>
+<tr id="b-K08"><td>K08</td><td>Left Riemann sum and trapezoidal sum</td><td>7/32, 11/32</td><td>The differences from 1/3 are −11/96 and +1/96.<details><summary>Calculations (4)</summary><div class="weg" id="r-K08.a"><b>K08.a</b> · Input <b>_</b><code>0 0 &amp; × &gt; 1 1 &amp; × &gt; &amp; + &gt; 2 2 &amp; × &gt; &amp; + &gt; 3 3 &amp; × &gt; &amp; + &gt; 64 &amp; ÷ &gt;</code> → <b>7/32</b><br>Instructions · 107 bit<code class="bits">11011101000000000000110000100000010001101000001100000110011010000010100000010100011010000011101010101000111</code></div><div class="weg" id="r-K08.b"><b>K08.b</b> · Input <b>_</b><code>0 0 &amp; × &gt; 1 1 &amp; × &gt; &amp; + &gt; 2 2 &amp; × &gt; &amp; + &gt; 3 3 &amp; × &gt; &amp; + &gt; 64 &amp; ÷ &gt; 1 8 &amp; ÷ &gt; &amp; + &gt;</code> → <b>11/32</b><br>Instructions · 131 bit<code class="bits">11011111000000000000110000100000010001101000001100000110011010000010100000010100011010000011101010101000111000100000011101000111100</code></div><div class="weg" id="r-K08.c"><b>K08.c</b> · Input <b>7/32</b><code>= 1 3 &amp; ÷ &gt; &amp; − &gt;</code> → <b>-11/96</b><br>Instructions · 31 bit<code class="bits">1101100100001000000101000111101</code></div><div class="weg" id="r-K08.d"><b>K08.d</b> · Input <b>11/32</b><code>= 1 3 &amp; ÷ &gt; &amp; − &gt;</code> → <b>1/96</b><br>Instructions · 31 bit<code class="bits">1101100100001000000101000111101</code></div></details></td></tr>
+<tr id="b-K09"><td>K09</td><td>Remainder after three terms</td><td>−1/12</td><td>The full sum is 2/3 and the partial sum is 3/4.<details><summary>Calculations (3)</summary><div class="weg" id="r-K09.a"><b>K09.a</b> · Input <b>-1/2</b><code>1 1 = &amp; − &gt; &amp; ÷ &gt;</code> → <b>2/3</b><br>Instructions · 29 bit<code class="bits">11011000010000001000010101111</code></div><div class="weg" id="r-K09.b"><b>K09.b</b> · Input <b>-1/2</b><code>1 = &amp; + &gt; = = &amp; × &gt; &amp; + &gt;</code> → <b>3/4</b><br>Instructions · 33 bit<code class="bits">110101000001000010100010010110100</code></div><div class="weg" id="r-K09.c"><b>K09.c</b> · Input <b>-1/2</b><code>= = &amp; × &gt; = &amp; × &gt; 1 = &amp; − &gt; &amp; ÷ &gt;</code> → <b>-1/12</b><br>Instructions · 39 bit<code class="bits">110111000100101100101100001000010101111</code></div></details></td></tr>
+<tr id="b-K10"><td>K10</td><td>Round trip modulo 7</td><td>6 → 4 → 6</td><td>All seven residue classes return to their starting values.<details><summary>Calculations (2)</summary><div class="weg" id="r-K10.a"><b>K10.a</b> · Input <b>6</b><code>3 = &amp; × &gt; 2 7 &amp; × &gt; &amp; − &gt;</code> → <b>4</b><br>Instructions · 47 bit<code class="bits">11010100000101000010110000110000010101000110101</code></div><div class="weg" id="r-K10.b"><b>K10.b</b> · Input <b>4</b><code>5 = &amp; × &gt; 2 7 &amp; × &gt; &amp; − &gt;</code> → <b>6</b><br>Instructions · 47 bit<code class="bits">11010100000101100010110000110000010101000110101</code></div></details></td></tr>
+<tr id="b-K11"><td>K11</td><td>Edges in a complete graph on four vertices</td><td>6</td><td>The degree sum of 12 counts each edge twice.<details><summary>Calculations (1)</summary><div class="weg" id="r-K11.a"><b>K11.a</b> · Input <b>_</b><code>3 3 &amp; + &gt; 3 &amp; + &gt; 3 &amp; + &gt; 2 &amp; ÷ &gt;</code> → <b>6</b><br>Instructions · 63 bit<code class="bits">110111000001010000001010001000001010001000001010001000001100111</code></div></details></td></tr>
+<tr id="b-K12"><td>K12</td><td>Preimages of the target value 1/4</td><td>0</td><td>None of the values 0, 1/2 or 1 matches the target.<details><summary>Calculations (3)</summary><div class="weg" id="r-K12.a"><b>K12.a</b> · Input <b>0</b><code>4 = &amp; × &gt; 2 &amp; − &gt;</code> → <b>-2</b><br>Instructions · 31 bit<code class="bits">1101100001110000101100001100101</code></div><div class="weg" id="r-K12.b"><b>K12.b</b> · Input <b>1</b><code>4 = &amp; × &gt; 2 &amp; − &gt;</code> → <b>2</b><br>Instructions · 31 bit<code class="bits">1101100001110000101100001100101</code></div><div class="weg" id="r-K12.c"><b>K12.c</b> · Input <b>2</b><code>4 = &amp; × &gt; 2 &amp; − &gt;</code> → <b>6</b><br>Instructions · 31 bit<code class="bits">1101100001110000101100001100101</code></div></details></td></tr></tbody>
+</table>
+<div class="scope">
+<h3>What Lean 4 verifies</h3>
+<p>The general translation theorem covers expressions built from rational numbers and the four arithmetic operations. For the same input, direct evaluation and the translated instruction sequence give the same result. Both methods block division by zero.</p>
+<p>The 16 examples check specific values and comparisons separately. Broader claims about entire families of formulas require their own proofs.</p>
+</div>
+</section>
+</main>
+<footer><span>Daniel Bauer · Mathematical Formula Collection, 12 December 2026 · Operator Logic v1.1</span><span>CC BY-SA 4.0</span></footer>
+<script>
+"use strict";
+(() => {
+ const byId=id=>document.getElementById(id);
+ const form=byId('trial'), input=byId('input'), msg=byId('feedback');
+ const gcd=(a,b)=>{if(a<0n)a=-a;while(b!==0n){const r=a%b;a=b;b=r}return a};
+ const rat=(a,b)=>{if(b<=0n)throw Error('The denominator must be positive.');const g=gcd(a,b);return [a/g,b/g]};
+ const show=([a,b])=>(b===1n?a.toString():a+'/'+b).replace('-','−');
+ const read=s=>{const parts=s.trim().replace(/−/g,'-').match(/^([+-]?\d{1,36})(?:\s*\/\s*([+-]?\d{1,36}))?$/);
+ if(!parts)throw Error('Enter an integer or a fraction. The numerator and denominator may have up to 36 digits each.');
+ return rat(BigInt(parts[1]),BigInt(parts[2]||'1'))};
+ const mul=([[a,b],[c,d]])=>rat(a*c,b*d);
+ const sub=([[a,b],[c,d]])=>rat(a*d-c*b,b*d);
+ const fork=(f,g)=>x=>[f(x),g(x)], then=(f,g)=>x=>g(f(x)), ident=x=>x;
+ const square=then(fork(ident,ident),mul);
+ const formal=then(fork(square,()=>[2n,1n]),sub);
+ const setAll=(sel,text)=>document.querySelectorAll(sel).forEach(n=>n.textContent=text);
+ function run(){
+  try{
+   const v=read(input.value), [a,b]=v;
+   const direct=rat(a*a-2n*b*b,b*b), result=formal(v);
+   if(direct[0]!==result[0]||direct[1]!==result[1])throw Error('The two methods disagree.');
+   setAll('[data-src]',show(v));setAll('[data-product]','('+show(v)+') × ('+show(v)+')');setAll('[data-square]',show(square(v)));
+   byId('two').textContent=b===1n?'2':(2n*b*b)+'/'+(b*b);
+   byId('direct').textContent=show(direct);byId('formal').textContent=show(result);
+   msg.textContent='For '+show(v)+', both methods give '+show(result)+'. The difference is zero.';
+   msg.className='foot';input.removeAttribute('aria-invalid');
+  }catch(e){msg.textContent=e.message+' The last valid calculation remains on display.';msg.className='foot error';input.setAttribute('aria-invalid','true');input.focus()}
+ }
+ form.addEventListener('submit',e=>{e.preventDefault();run()});
+ byId('reset').addEventListener('click',()=>{input.value='3/2';run();input.focus()});
+ form.hidden=false;
+})();
+</script>
+</body>
+</html>

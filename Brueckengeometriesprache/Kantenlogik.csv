@@ -1,0 +1,122 @@
+﻿von;nach;Eingabe;Folge;Ausgabe_Folge;Gabel;Ausgabe_Gabel
+D;D;Weg;0;–;1;(Reihe × Reihe)
+D;C;Weg;0;–;0;–
+D;S;Weg;0;–;0;–
+D;I;Weg;0;–;0;–
+D;L;Weg;0;–;0;–
+D;F;Weg;0;–;0;–
+D;U;Weg;0;–;0;–
+D;E;Weg;0;–;0;–
+D;K;Weg;0;–;0;–
+D;R;Weg;0;–;0;–
+D;Z;Weg;0;–;0;–
+C;D;V;0;–;0;–
+C;C;V;1;V;1;(V × V)
+C;S;V;1;Bit;1;(V × Bit)
+C;I;V;1;V;1;(V × V)
+C;L;V;0;–;0;–
+C;F;V;1;Richtung;1;(V × Richtung)
+C;U;V;1;V;1;(V × V)
+C;E;V;0;–;0;–
+C;K;V;1;V;1;(V × V)
+C;R;V;0;–;0;–
+C;Z;V;0;–;0;–
+S;D;V;0;–;0;–
+S;C;V;0;–;1;(Bit × V)
+S;S;V;0;–;1;(Bit × Bit)
+S;I;V;0;–;1;(Bit × V)
+S;L;V;0;–;0;–
+S;F;V;0;–;1;(Bit × Richtung)
+S;U;V;0;–;1;(Bit × V)
+S;E;V;0;–;0;–
+S;K;V;0;–;1;(Bit × V)
+S;R;V;0;–;0;–
+S;Z;V;0;–;0;–
+I;D;V;0;–;0;–
+I;C;V;1;V;1;(V × V)
+I;S;V;1;Bit;1;(V × Bit)
+I;I;V;1;V;1;(V × V)
+I;L;V;0;–;0;–
+I;F;V;1;Richtung;1;(V × Richtung)
+I;U;V;1;V;1;(V × V)
+I;E;V;0;–;0;–
+I;K;V;1;V;1;(V × V)
+I;R;V;0;–;0;–
+I;Z;V;0;–;0;–
+L;D;(V × V);0;–;0;–
+L;C;(V × V);0;–;0;–
+L;S;(V × V);0;–;0;–
+L;I;(V × V);0;–;0;–
+L;L;(V × V);0;–;1;(Bit × Bit)
+L;F;(V × V);0;–;0;–
+L;U;(V × V);0;–;0;–
+L;E;(V × V);0;–;0;–
+L;K;(V × V);0;–;0;–
+L;R;(V × V);0;–;1;(Bit × Q)
+L;Z;(V × V);0;–;0;–
+F;D;V;0;–;0;–
+F;C;V;0;–;1;(Richtung × V)
+F;S;V;0;–;1;(Richtung × Bit)
+F;I;V;0;–;1;(Richtung × V)
+F;L;V;0;–;0;–
+F;F;V;0;–;1;(Richtung × Richtung)
+F;U;V;0;–;1;(Richtung × V)
+F;E;V;0;–;0;–
+F;K;V;0;–;1;(Richtung × V)
+F;R;V;0;–;0;–
+F;Z;V;0;–;0;–
+U;D;V;0;–;0;–
+U;C;V;1;V;1;(V × V)
+U;S;V;1;Bit;1;(V × Bit)
+U;I;V;1;V;1;(V × V)
+U;L;V;0;–;0;–
+U;F;V;1;Richtung;1;(V × Richtung)
+U;U;V;1;V;1;(V × V)
+U;E;V;0;–;0;–
+U;K;V;1;V;1;(V × V)
+U;R;V;0;–;0;–
+U;Z;V;0;–;0;–
+E;D;Y;0;–;0;–
+E;C;Y;0;–;0;–
+E;S;Y;0;–;0;–
+E;I;Y;0;–;0;–
+E;L;Y;0;–;0;–
+E;F;Y;0;–;0;–
+E;U;Y;0;–;0;–
+E;E;Y;1;Y;1;(Y × Y)
+E;K;Y;0;–;0;–
+E;R;Y;0;–;0;–
+E;Z;Y;0;–;0;–
+K;D;V;0;–;0;–
+K;C;V;1;V;1;(V × V)
+K;S;V;1;Bit;1;(V × Bit)
+K;I;V;1;V;1;(V × V)
+K;L;V;0;–;0;–
+K;F;V;1;Richtung;1;(V × Richtung)
+K;U;V;1;V;1;(V × V)
+K;E;V;0;–;0;–
+K;K;V;1;V;1;(V × V)
+K;R;V;0;–;0;–
+K;Z;V;0;–;0;–
+R;D;(V × V);0;–;0;–
+R;C;(V × V);0;–;0;–
+R;S;(V × V);0;–;0;–
+R;I;(V × V);0;–;0;–
+R;L;(V × V);0;–;1;(Q × Bit)
+R;F;(V × V);0;–;0;–
+R;U;(V × V);0;–;0;–
+R;E;(V × V);0;–;0;–
+R;K;(V × V);0;–;0;–
+R;R;(V × V);0;–;1;(Q × Q)
+R;Z;(V × V);0;–;0;–
+Z;D;(Y × V);0;–;0;–
+Z;C;(Y × V);0;–;0;–
+Z;S;(Y × V);0;–;0;–
+Z;I;(Y × V);0;–;0;–
+Z;L;(Y × V);0;–;0;–
+Z;F;(Y × V);0;–;0;–
+Z;U;(Y × V);0;–;0;–
+Z;E;(Y × V);0;–;0;–
+Z;K;(Y × V);0;–;0;–
+Z;R;(Y × V);0;–;0;–
+Z;Z;(Y × V);0;–;1;(Bericht × Bericht)

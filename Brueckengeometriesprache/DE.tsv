@@ -1,0 +1,16 @@
+B01	6/8 durch 2/3	9/8	6/8 und 3/4 haben denselben Wert.
+B02	Drei Schritte ab Ort 11	2	Endposition bei 1/6 Umdrehung vom Nullpunkt. Die Komponente bleibt erhalten.
+B03	Vier Quadranten	26/9	Ein Quadrant trägt 13/18 bei.
+B04	Zwei Richtungen je Ort	+6, −6	An allen 12 Orten ist die Summe null.
+K01	1/10 plus 2/10	3/10	Die exakte Summe liegt um 1/22517998136852480 unter dem angegebenen Binär64-Wert.
+K02	Abstandsquadrat des Punkts (1, 2)	5	Die beiden Beiträge sind 1 und 4.
+K03	Lineares Gleichungssystem	(2, 1)	Beide Zeilenreste sind null.
+K04	Quadrat von 3/2 minus 2	1/4	Die Intervallbreite sinkt von 1 auf 1/2.
+K05	Orientierte Polygonfläche	26/9	Die Differenz zum regelmäßigen Zwölfeck beträgt −1/9.
+K06	Oktaedervolumen	4/3	Acht Beiträge von je 1/6.
+K07	Gegenphase im Ring	(0, 4)	Mittelwert und Wechselanteil nach Anwendung des Ring-Laplacians. Zuvor (0, 1).
+K08	Linkssumme und Trapezsumme	7/32, 11/32	Die Abweichungen von 1/3 betragen −11/96 und +1/96.
+K09	Rest nach drei Gliedern	−1/12	Gesamtsumme 2/3, Teilsumme 3/4.
+K10	Rückweg modulo 7	6 → 4 → 6	Alle sieben Restklassen kehren zurück.
+K11	Kanten im vollständigen Graphen mit vier Knoten	6	Die Gradsumme 12 zählt jede Kante zweimal.
+K12	Urbilder des Zielwerts 1/4	0	Kein Treffer unter 0, 1/2 und 1.
