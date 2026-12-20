@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HRC-Q Brückengeometriesprache · V2 · Alpha 0.2.0</title>
+<meta name="author" content="Daniel Bauer">
+<style>
+:root{--ink:#142f37;--green:#006154;--line:#b3cbc5;--bad:#8a381d}
+*{box-sizing:border-box}
+body{max-width:60rem;margin:auto;padding:2rem 1rem;color:var(--ink);background:#fafbf8;font:1rem/1.53 Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+header,footer,.wahl{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.45rem 1rem}
+header,footer{font-size:.9rem;border-top:1px solid var(--line);padding:.8rem 0}
+header{border-top:5px solid var(--ink);color:var(--green);font-weight:bold}
+h1,h2{font:normal clamp(1.95rem,5vw,3rem)/1.14 Georgia,serif;margin:1.1rem 0 .7rem}
+h2{font-size:clamp(1.45rem,3.8vw,1.8rem)}
+p{margin:.44rem 0 .75rem;max-width:78ch}
+section{margin-top:1.5rem;border-top:1px solid var(--line)}
+.num{color:var(--green);font:bold .9rem Arial,sans-serif;margin-right:.65rem;vertical-align:.15em}
+.wahl{justify-content:flex-start;gap:.5rem;margin:.9rem 0}
+button{color:var(--green);background:white;font:inherit;min-height:2.8rem;border:1px solid var(--green);border-radius:.3rem;cursor:pointer;padding:.4rem .8rem}
+button[aria-pressed=true]{color:white;background:var(--green)}
+button:focus-visible,summary:focus-visible{outline:3px solid #b75a00;outline-offset:3px}
+[hidden]{display:none!important}
+.ergebnis{border-left:.32rem solid var(--green);background:#e2f2eb;padding:.85rem 1rem;margin:.8rem 0}
+.offen{background:#ffede4;border-color:var(--bad)}
+.ergebnis strong{color:var(--green);font-size:1.08rem}
+.offen strong{color:var(--bad)}
+.ergebnis p{margin:.22rem 0}
+summary{cursor:pointer;color:var(--green);padding:.4rem 0;font-weight:bold}
+details{margin:.8rem 0}
+table{width:100%;border-collapse:collapse;line-height:1.4;background:white}
+th,td{text-align:left;padding:.6rem;border-bottom:1px solid var(--line)}
+thead th{color:white;background:var(--ink);font-size:.93rem}
+caption{text-align:left;padding:.2rem 0 .65rem}
+footer{margin-top:1.5rem}
+@media(max-width:34rem){body{padding:.75rem}th,td{font-size:.95rem;padding:.4rem .25rem}thead th{font-size:.82rem}th{hyphens:auto}.ergebnis{padding:.65rem}.wahl button{flex:1 1 43%}}
+@media print{body{padding:0;font-size:10pt;background:white}.wahl{display:none}section{break-inside:avoid}thead th{color:var(--ink);background:white}}
+.qgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.45rem;max-width:33rem}.qgrid input{width:100%;padding:.4rem;font:inherit;color:var(--ink);border:1px solid var(--green);background:white;min-height:2.6rem;box-sizing:border-box}.qgrid input:focus{outline:3px solid #b75a00}fieldset{min-width:0;border:1px solid var(--line);padding:.8rem;margin:0}legend{font-size:.92rem}
+code{font:1rem/1.5 Consolas,monospace;white-space:normal;overflow-wrap:anywhere}
+.schreibweise{background:white;border:1px solid var(--line);margin:1rem 0;padding:.6rem 1rem}
+.schreibweise b{font-size:.87rem;color:var(--green)}
+.schreibweise code{display:block;padding:.25rem 0}
+.schreibweise details{border-top:1px solid var(--line);margin:.35rem 0 0;padding-top:.12rem}
+.schreibweise details code{background:#edf1f1;padding:.6rem .8rem}
+nav{display:flex;flex-wrap:wrap;gap:.45rem 1.3rem}
+a{color:var(--green);text-underline-offset:.2rem}
+a:focus-visible{outline:3px solid #b75a00;outline-offset:3px}
+#quadral{border-top:1px solid var(--line);padding-top:.6rem;margin-top:1.55rem}
+#quadral>summary{font-size:1.12rem}
+section:target h2{color:var(--green)}
+@media(max-width:34rem){.qgrid{gap:.23rem}.qgrid input{font-size:.9rem;padding:.24rem;appearance:textfield}.qgrid input::-webkit-inner-spin-button{appearance:none}.schreibweise{padding:.5rem}fieldset{padding:.42rem}}
+@media print{nav{display:none}.ergebnis,.schreibweise,table{break-inside:avoid}section{break-inside:auto}}
+</style>
+</head>
+<body>
+<header><span>HRC-Q Brückengeometriesprache</span><span>V2 · Alpha 0.2.0</span></header>
+<main>
+<h1>Zwei Formen verbinden und wieder trennen</h1>
+<p>Eine gemeinsame x-Adresse verbindet zwei Formen. Was geschieht mit den Zellen, für die sich kein Gegenstück findet? Wechseln Sie vom ganzen Quadrat zur linken Kante.</p>
+<nav aria-label="Abschnitte"><a href="#formen">Ganze Formen</a><a href="#einzeln">Eine Stelle</a><a href="#gewicht">Gewicht</a><a href="#wuerfel">Würfel</a><a href="#verlauf">Endlauf</a><a href="#quadral">Quadraltafel</a></nav>
+<noscript><p>Die Beispiele und Tabellen sind offline lesbar. Mit JavaScript können Sie die Beispiele wechseln und die Quadraltafel bearbeiten.</p></noscript>
+<section id="formen" aria-labelledby="quadrat">
+<h2 id="quadrat"><span class="num">01</span>Ganze Formen binden und trennen</h2>
+<p>A liegt in der xy-Ebene, B in der xz-Ebene. Maßstab und Lage der x-Achse stimmen überein. Jede Achse hat drei Zelladressen. Die 0 steht für den Anfang, das Sternchen für das offene Intervall und die 1 für das Ende. Das volle Einheitsquadrat umfasst vier Ecken, vier offene Kanten und eine offene Fläche.</p>
+<div class="schreibweise">
+<b>Schreibweise für ganze Formen</b>
+<code>binden(A, B)</code>
+<code>trennen(binden(A, B)) → (A, B)</code>
+<p>Beim Binden entstehen Tripel (x, y, z) aus Zellen mit gleichem x. Die übrigen Zellen von A und B bleiben getrennt gespeichert. Beim Trennen ergänzen sie die beiden Projektionen.</p>
+<details><summary>Maschinenschrift für Binden und Trennen</summary>
+<code>&lt;1 &lt;2 &amp; BIND &gt; TRENN &gt;</code>
+<p>Die Eingabe ist das Paar (A, B). Die beiden Auswahlen lesen A und B. Die Gabel übergibt das Paar an BIND. TRENN liest beide Formen zurück.</p>
+</details>
+</div>
+<div class="wahl" id="flaeche" role="group" aria-label="Form von A" hidden>
+<button aria-pressed="true" data-werte="voll">Ganzes Quadrat A</button>
+<button aria-pressed="false" data-werte="links">Nur linke Kante von A</button>
+</div>
+<div class="ergebnis" id="projektion" role="status" aria-atomic="true">
+<strong id="befund">Rückweg vollständig · A mit 9 von 9 Zellen und B mit 9 von 9 Zellen</strong>
+<p id="paare">Ganzes Quadrat A. Aus 9 × 9 = 81 Paaren entstehen 27 passende Tripel.</p>
+<p id="spur">Beide Formen belegen dieselben x-Adressen. Die Projektionen allein reichen aus.</p>
+</div>
+<table>
+<caption>Wie viele Zellen von B lassen sich aus den Tripeln allein ablesen?</caption>
+<thead><tr><th scope="col">Form A</th><th scope="col">Paare</th><th scope="col">Tripel</th><th scope="col">In B ablesbar</th><th scope="col">Rest von B</th></tr></thead>
+<tbody>
+<tr><th scope="row">Quadrat</th><td>81</td><td>27</td><td>9</td><td>0</td></tr>
+<tr><th scope="row">Linke Kante</th><td>27</td><td>9</td><td>3</td><td>6</td></tr>
+</tbody>
+</table>
+<details>
+<summary>Die Projektion und den Rest von B nachlesen</summary>
+<p>Die Zelle (0, *) in A ist die offene linke Kante. Die Zelle (0, 1) in B ist eine Ecke. Aus beiden wird das Tripel (0, *, 1). Ohne y bleibt die Adresse (0, 1) in B. Jede Adresse zählt nur einmal.</p>
+<p id="adressen">Die Projektion auf B ergibt (0, 0), (0, *), (0, 1), (*, 0), (*, *), (*, 1), (1, 0), (1, *) und (1, 1). Der Rest ist leer.</p>
+</details>
+</section>
+<section id="einzeln" aria-labelledby="stelle">
+<h2 id="stelle"><span class="num">02</span>An einer Stelle zählen</h2>
+<p>Hier vergleichen wir A und B an derselben Stelle im selben Bezugsrahmen. Die Zahl 1 bedeutet belegt, die Zahl 0 frei. Die beiden Belegungen heißen a und b.</p>
+<div class="schreibweise">
+<b>Schreibweise für die Zählung</b>
+<code>zaehlen(A, B)</code>
+<code>zweite(A, zaehlen(A, B))</code>
+<p>Der erste Ausdruck liefert an jeder Stelle den Zählwert m. Der zweite zieht die bekannte Belegung a davon ab und gewinnt b zurück.</p>
+<details><summary>Maschinenschrift für Zählung und Rückweg</summary>
+<code>&lt;1 &lt;1 &lt;2 &amp; ZAEHL &gt; &amp; ZWEITE &gt;</code>
+<p>Ein Zweig übernimmt A. Der andere zählt die Belegungen von A und B. ZWEITE erhält A und die Zählwerte.</p>
+</details>
+</div>
+<div class="wahl" id="belegung" role="group" aria-label="Belegung der Stelle" hidden>
+<button aria-pressed="false" data-werte="00">A frei · B frei</button>
+<button aria-pressed="false" data-werte="01">A frei · B belegt</button>
+<button aria-pressed="false" data-werte="10">A belegt · B frei</button>
+<button aria-pressed="true" data-werte="11">Beide belegt</button>
+</div>
+<div class="ergebnis" role="status" aria-atomic="true">
+<strong id="anzahl">Zählwert m = 1 + 1 = 2. Der Rückweg ergibt b = 2 − 1 = 1.</strong>
+<p id="schnitt">Schnitt a × b = 1 × 1 = 1. Die Vereinigung zählt die Stelle einmal und ergibt 1.</p>
+<p id="verlust">Bei a = 1 bleibt die Vereinigung für beide Werte von b gleich 1. Der Schnitt liefert hier b = 1.</p>
+</div>
+<p>Ohne Kenntnis von A kann schon der Zählwert 1 zwei Ursprünge haben. Die Stelle liegt entweder nur in A oder nur in B.</p>
+<details>
+<summary>Alle vier Belegungen vergleichen</summary>
+<table>
+<caption>Bei bekanntem a liefert m − a immer b. Der Schnitt kennzeichnet die doppelt belegte Stelle.</caption>
+<thead><tr><th scope="col">a</th><th scope="col">b</th><th scope="col">Summe m</th><th scope="col">Schnitt</th><th scope="col">Vereinigung</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>1</td><td>1</td><td>2</td><td>1</td><td>1</td></tr>
+</tbody>
+</table>
+</details>
+</section>
+<section id="gewicht" aria-labelledby="naht">
+<h2 id="naht"><span class="num">03</span>Gewichte an der gemeinsamen Naht</h2>
+<p>Die Belegung sagt, ob die Naht vorhanden ist. Für die Bilanz berücksichtigen wir zusätzlich Gewicht und Richtung. Bei entgegengesetzter Orientierung bleiben in Richtung A genau <b>1 − 3/4 = 4/4 − 3/4 = 1/4</b> übrig. Aus der Gegenrichtung lautet derselbe Wert <b>−1/4</b>.</p>
+</section>
+<section id="wuerfel" aria-labelledby="seite">
+<h2 id="seite"><span class="num">04</span>Würfel direkt zerlegen</h2>
+<p>Eine Seite mit 16 Knoten hat 15 Intervalle. Wählen Sie aus, ob der Würfel aus 16 Einheitszellen je Seite besteht oder aus den Zwischenräumen von 16 Knoten.</p>
+<div id="wechsel" hidden class="wahl" role="group" aria-label="Bezugsgröße"><button type="button" aria-pressed="true" id="z16">16 Zellen je Seite</button><button type="button" aria-pressed="false" id="k16">16 Knoten je Seite</button></div>
+<div class="ergebnis" aria-live="polite" aria-atomic="true">
+<b id="zTitel">16³ = 4.096 Einheitszellen</b>
+<p id="zKlassen">2.744 Kernzellen + 1.176 Zellen in Flächeninneren + 168 in Kanteninneren + 8 Ecken.</p>
+<p id="zRand">1.352 Schalenzellen und 1.536 nach außen weisende Einheitsquadrate.</p>
+<p id="zAdresse">Die Adresse (9, 8, 7) entspricht dem linearen Index 1.929.</p></div>
+<p>Die Koordinaten beginnen bei null. X läuft zuerst. Bei 15 Zellen je Seite ergeben sich 3.375 Volumenzellen. Die Zahl der Gitterknoten bleibt bei 16³ = 4.096.</p>
+</section>
+<script>
+(()=>{
+const d=id=>document.getElementById(id);
+const nstr=n=>n.toLocaleString('de-DE');
+function w(n){
+ const k=n-2, m=6*k*k, e=12*k, j=9+n*(8+n*7);
+ d('zTitel').textContent=n+'³ = '+nstr(n**3)+' Einheitszellen';
+ d('zKlassen').textContent=nstr(k**3)+' Kernzellen + '+nstr(m)+' Zellen in Flächeninneren + '+e+' in Kanteninneren + 8 Ecken.';
+ d('zRand').textContent=nstr(m+e+8)+' Schalenzellen und '+nstr(m+2*e+24)+' nach außen weisende Einheitsquadrate.';
+ d('zAdresse').textContent='Die Zelladresse (9, 8, 7) entspricht dem linearen Index '+nstr(j)+'.';
+ d('z16').setAttribute('aria-pressed',String(n===16));d('k16').setAttribute('aria-pressed',String(n===15));
+}
+d('z16').onclick=()=>w(16);d('k16').onclick=()=>w(15);d('wechsel').hidden=false;
+})();
+</script>
+<p><a href="#verlauf">Den Ablauf bis zur Mitte und zurück lesen</a></p><details id="verlauf"><summary>Textprotokoll des Endlaufs</summary><p>Würfel mit 16 Einheitszellen je Seite. Insgesamt 4.096 Zellen.</p><p>Abbau. Jede Randzelle zählt einmal.<br>Schritt 1. Von Seitenlänge 16 auf 14.<br>Die Schale enthält 1352 Zellen, davon 1176 in Flächeninneren, 168 in Kanteninneren und 8 an den Ecken.<br>4096 minus 1352 ergibt 2744 verbleibende Zellen.</p><p>Schritt 2. Von Seitenlänge 14 auf 12.<br>Die Schale enthält 1016 Zellen, davon 864 in Flächeninneren, 144 in Kanteninneren und 8 an den Ecken.<br>2744 minus 1016 ergibt 1728 verbleibende Zellen.</p><p>Schritt 3. Von Seitenlänge 12 auf 10.<br>Die Schale enthält 728 Zellen, davon 600 in Flächeninneren, 120 in Kanteninneren und 8 an den Ecken.<br>1728 minus 728 ergibt 1000 verbleibende Zellen.</p><p>Schritt 4. Von Seitenlänge 10 auf 8.<br>Die Schale enthält 488 Zellen, davon 384 in Flächeninneren, 96 in Kanteninneren und 8 an den Ecken.<br>1000 minus 488 ergibt 512 verbleibende Zellen.</p><p>Schritt 5. Von Seitenlänge 8 auf 6.<br>Die Schale enthält 296 Zellen, davon 216 in Flächeninneren, 72 in Kanteninneren und 8 an den Ecken.<br>512 minus 296 ergibt 216 verbleibende Zellen.</p><p>Schritt 6. Von Seitenlänge 6 auf 4.<br>Die Schale enthält 152 Zellen, davon 96 in Flächeninneren, 48 in Kanteninneren und 8 an den Ecken.<br>216 minus 152 ergibt 64 verbleibende Zellen.</p><p>Schritt 7. Von Seitenlänge 4 auf 2.<br>Die Schale enthält 56 Zellen, davon 24 in Flächeninneren, 24 in Kanteninneren und 8 an den Ecken.<br>64 minus 56 ergibt 8 verbleibende Zellen.</p><p>Schritt 8. Von Seitenlänge 2 auf 0.<br>Die Schale enthält 8 Zellen, davon 0 in Flächeninneren, 0 in Kanteninneren und 8 an den Ecken.<br>8 minus 8 ergibt 0 verbleibende Zellen.</p><p>Aufbau. Wir setzen die Schalen von innen nach außen zurück.<br>0 plus 8 ergibt 8.<br>8 plus 56 ergibt 64.<br>64 plus 152 ergibt 216.<br>216 plus 296 ergibt 512.<br>512 plus 488 ergibt 1000.<br>1000 plus 728 ergibt 1728.<br>1728 plus 1016 ergibt 2744.<br>2744 plus 1352 ergibt 4096.<br>Endvergleich. Soll 4096. Ist 4096. Differenz 0.<br>Dieser Rückweg prüft die Anzahl im vollen Würfel. Für beliebige Muster braucht man zusätzlich ihre Belegung.</p><p>Adressprobe mit Seitenlänge 16. Die erste Stelle hat den Index null.<br>Punkt (9, 8, 7). Zuerst 8 plus 16 mal 7 ergibt 120.<br>Dann 9 plus 16 mal 120 ergibt Index 1929.<br>1929 durch 16 ergibt 120 mit Rest 9.<br>120 durch 16 ergibt 7 mit Rest 8.<br>Die beiden Reste und der letzte Quotient ergeben (9, 8, 7).</p><p>Bei 16 Gitterknoten je Achse sind es 15 Zwischenräume je Achse. Für Volumenzellen dieses Gitters gilt der zweite Durchlauf.</p><p>Würfel mit 15 Einheitszellen je Seite. Insgesamt 3.375 Zellen.</p><p>Abbau. Jede Randzelle zählt einmal.<br>Schritt 1. Von Seitenlänge 15 auf 13.<br>Die Schale enthält 1178 Zellen, davon 1014 in Flächeninneren, 156 in Kanteninneren und 8 an den Ecken.<br>3375 minus 1178 ergibt 2197 verbleibende Zellen.</p><p>Schritt 2. Von Seitenlänge 13 auf 11.<br>Die Schale enthält 866 Zellen, davon 726 in Flächeninneren, 132 in Kanteninneren und 8 an den Ecken.<br>2197 minus 866 ergibt 1331 verbleibende Zellen.</p><p>Schritt 3. Von Seitenlänge 11 auf 9.<br>Die Schale enthält 602 Zellen, davon 486 in Flächeninneren, 108 in Kanteninneren und 8 an den Ecken.<br>1331 minus 602 ergibt 729 verbleibende Zellen.</p><p>Schritt 4. Von Seitenlänge 9 auf 7.<br>Die Schale enthält 386 Zellen, davon 294 in Flächeninneren, 84 in Kanteninneren und 8 an den Ecken.<br>729 minus 386 ergibt 343 verbleibende Zellen.</p><p>Schritt 5. Von Seitenlänge 7 auf 5.<br>Die Schale enthält 218 Zellen, davon 150 in Flächeninneren, 60 in Kanteninneren und 8 an den Ecken.<br>343 minus 218 ergibt 125 verbleibende Zellen.</p><p>Schritt 6. Von Seitenlänge 5 auf 3.<br>Die Schale enthält 98 Zellen, davon 54 in Flächeninneren, 36 in Kanteninneren und 8 an den Ecken.<br>125 minus 98 ergibt 27 verbleibende Zellen.</p><p>Schritt 7. Von Seitenlänge 3 auf 1.<br>Die Schale enthält 26 Zellen, davon 6 in Flächeninneren, 12 in Kanteninneren und 8 an den Ecken.<br>27 minus 26 ergibt 1 verbleibende Zellen.</p><p>Schritt 8. Von Seitenlänge 1 auf 0.<br>Die Mittelzelle bildet den letzten Rest.<br>1 minus 1 ergibt 0 verbleibende Zellen.</p><p>Aufbau. Wir setzen die Schalen von innen nach außen zurück.<br>0 plus 1 ergibt 1.<br>1 plus 26 ergibt 27.<br>27 plus 98 ergibt 125.<br>125 plus 218 ergibt 343.<br>343 plus 386 ergibt 729.<br>729 plus 602 ergibt 1331.<br>1331 plus 866 ergibt 2197.<br>2197 plus 1178 ergibt 3375.<br>Endvergleich. Soll 3375. Ist 3375. Differenz 0.<br>Dieser Rückweg prüft die Anzahl im vollen Würfel. Für beliebige Muster braucht man zusätzlich ihre Belegung.</p><p>Adressprobe mit Seitenlänge 15. Die erste Stelle hat den Index null.<br>Punkt (9, 8, 7). Zuerst 8 plus 15 mal 7 ergibt 113.<br>Dann 9 plus 15 mal 113 ergibt Index 1704.<br>1704 durch 15 ergibt 113 mit Rest 9.<br>113 durch 15 ergibt 7 mit Rest 8.<br>Die beiden Reste und der letzte Quotient ergeben (9, 8, 7).</p></details>
+<details id="quadral">
+<summary>Optionale Ansicht · Quadraltafel</summary>
+<h2 id="direkt">Vier Vergleiche an einer Tafel</h2>
+<p>Die 16 Felder teilen sich den Nenner 72. Summe und drei Kontraste greifen direkt auf dieselben Eingaben zu. Wechseln Sie zwischen B03 und der Gegenprobe. Vier gleiche Ergebnisse können eine andere Belegung verbergen.</p>
+<div id="qControls" hidden>
+<div class="wahl" role="group" aria-label="Beispiel auswählen"><button id="qA" type="button">B03 einsetzen</button><button id="qB" type="button">Gegenprobe einsetzen</button></div>
+<fieldset><legend>Zähler ändern · von −9999 bis 9999</legend><div class="qgrid" id="qgrid"></div></fieldset></div>
+<div class="ergebnis" aria-live="polite" aria-atomic="true">
+<p id="qres">Beide Tafeln ergeben als Summe 26/9, rechts minus links −8/9, oben minus unten 0 und Ecken minus Kern −4/9.</p>
+<p id="qcorner">Die linke obere Ecke liefert in B03 genau 1/4 und in der Gegenprobe 17/72.</p>
+<p id="qback">Die vier Werte und zwölf mitgeführte Stellen ergeben alle 16 Ausgangswerte.</p></div>
+<details><summary>Die Rechnung als Text lesen</summary>
+<p>B03 hat viermal die Zeile (18, 16, 18, 0). Die Gegenprobe ersetzt die oberste Zeile durch (17, 17, 18, 0) und die unterste durch (19, 15, 18, 0). Alle Zeilensummen bleiben 52.</p>
+<p id="qdetail">Vom Bild der Tafel werden die Beiträge der zwölf bekannten Stellen abgezogen. Die ersten drei Felder oben und das erste unten lassen sich aus den vier Restwerten bestimmen.</p></details>
+</details>
+<script>
+(()=>{
+const elt=id=>document.getElementById(id);
+function bild(v){
+ let s=0,x=0,y=0,r=0;
+ v.forEach((a,i)=>{const u=i%4,t=Math.floor(i/4);s+=a;x+=(u<2?-a:a);y+=(t<2?a:-a);
+ r+=a*(Number(u===0||u===3)+Number(t===0||t===3)-1)});
+ return [s,x,y,r];
+}
+function bruch(n){
+ let a=Math.abs(n),b=72;while(b)[a,b]=[b,a%b];
+ return (n/a+(a===72?'':'/'+(72/a))).replace('-','−');
+}
+function pruefe(v){
+ const allgemein=bild(v), bekannt=bild(v.map((a,i)=>[0,1,2,12].includes(i)?0:a));
+ const rest=allgemein.map((a,i)=>a-bekannt[i]), [s,x,y,r]=rest;
+ const neu=[(2*r-s+y)/2,(s-2*r-x)/2,(s+x)/2,(s-y)/2];
+ return {allgemein,rest,neu,ok:[0,1,2,12].every((i,j)=>v[i]===neu[j])};
+}
+const inputs=[];
+function auslesen(){
+ const v=inputs.map(x=>x.value.trim()===''?NaN:Number(x.value));
+ inputs.forEach((x,i)=>x.setAttribute('aria-invalid',String(!(Number.isInteger(v[i])&&Math.abs(v[i])<=9999))));
+ if(!v.every(a=>Number.isInteger(a)&&Math.abs(a)<=9999)){
+  elt('qres').textContent='Die Rechnung wartet auf 16 ganze Zahlen zwischen −9999 und 9999.';
+  for(let id of ['qcorner','qback','qdetail'])elt(id).textContent='';return;
+ }
+ const {allgemein,rest,neu,ok}=pruefe(v);
+ const [s,x,y,r]=allgemein.map(bruch);
+ elt('qres').textContent='Summe '+s+' · Rechts minus links '+x+' · Oben minus unten '+y+' · Ecken minus Kern '+r+'.';
+ elt('qcorner').textContent='Linke obere Ecke '+bruch(v[0])+'. Unterschied zu B03 '+bruch(v[0]-18)+'.';
+ elt('qback').textContent=ok?'Rückweg vollständig. Vier Messwerte und zwölf bekannte Stellen ergeben 16 von 16 Eingaben.':'Rückweg unvollständig.';
+ elt('qdetail').textContent='Nach Abzug der zwölf bekannten Beiträge bleiben die vier Zähler ('+rest.join(', ')+'). Die ersten drei Zähler oben sind '+neu.slice(0,3).join(', ')+'. Der erste unten ist '+neu[3]+'.';
+}
+for(let i=0;i<16;i++){
+ const input=document.createElement('input');input.type='number';input.min='-9999';input.max='9999';
+ input.setAttribute('aria-label','Zeile '+(1+Math.floor(i/4))+', Spalte '+(1+i%4));input.addEventListener('input',auslesen);inputs.push(input);elt('qgrid').appendChild(input);
+}
+function laden(b){
+ const v=[18-b,16+b,18,0,18,16,18,0,18,16,18,0,18+b,16-b,18,0];
+ inputs.forEach((input,i)=>input.value=String(v[i]));auslesen();
+}
+elt('qA').onclick=()=>laden(0);elt('qB').onclick=()=>laden(1);laden(0);elt('qControls').hidden=false;
+})();
+</script>
+
+</main>
+<footer><span>Daniel Bauer · 20.12.2026</span><span>CC BY-SA 4.0</span></footer>
+<script>
+'use strict';
+const get=id=>document.getElementById(id);
+function stelle(w){
+ const [a,b]=Array.from(w,Number),m=a+b,j=a*b,u=Math.max(a,b);
+ get('anzahl').textContent='Zählwert m = '+a+' + '+b+' = '+m+'. Der Rückweg ergibt b = '+m+' − '+a+' = '+(m-a)+'.';
+ get('schnitt').textContent='Schnitt a × b = '+a+' × '+b+' = '+j+'. Die Vereinigung '+(u?'zählt die Stelle einmal und ergibt 1.':'ergibt 0. Die Stelle ist frei.');
+ get('verlust').textContent=a?'Bei a = 1 bleibt die Vereinigung für beide Werte von b gleich 1. Der Schnitt liefert hier b = '+j+'.':'Bei a = 0 genügt die Vereinigung. Sie liefert b = '+u+'.';
+ return {a,b,m,j,u};
+}
+function binden(A,B){
+ const paare=A.flatMap(a=>B.map(b=>[a,b]));
+ const tripel=paare.filter(([[x],[t]])=>x===t).map(([[x,y],[,z]])=>[x,y,z]);
+ const passt=new Set(tripel.map(([x])=>x));
+ const restA=A.filter(([x])=>!passt.has(x));
+ const restB=B.filter(([x])=>!passt.has(x));
+ return {tripel,restA,restB};
+}
+function trennen({tripel,restA,restB}){
+ const links=new Set(tripel.map(([x,y])=>x+y));
+ const rechts=new Set(tripel.map(([x,y,z])=>x+z));
+ return {A:new Set([...links,...restA.map(p=>p.join(''))]),
+         B:new Set([...rechts,...restB.map(p=>p.join(''))])};
+}
+function kopple(w){
+ const achse=['0','*','1'],B=achse.flatMap(x=>achse.map(z=>[x,z]));
+ const A=B.filter(([x])=>w==='voll'||x==='0');
+ const paket=binden(A,B),{tripel,restA,restB}=paket,aus=trennen(paket);
+ const pruefe=(form,wert)=>form.length===wert.size&&form.every(p=>wert.has(p.join('')));
+ const passt=pruefe(A,aus.A)&&pruefe(B,aus.B);
+ const zurueck=new Set(tripel.map(([x,y,z])=>x+z));
+ const format=xs=>xs.map(([x,z])=>'('+x+', '+z+')').join(', ');
+ get('projektion').className='ergebnis'+(passt?'':' offen');
+ get('befund').textContent='Rückweg '+(passt?'vollständig':'offen')+' · A mit '+aus.A.size+' von '+A.length+' Zellen und B mit '+aus.B.size+' von '+B.length+' Zellen';
+ get('paare').textContent=(w==='voll'?'Ganzes Quadrat A. ':'Linke Kante von A mit ihren beiden Endpunkten. ')+'Aus '+A.length+' × '+B.length+' = '+(A.length*B.length)+' Paaren entstehen '+tripel.length+' passende Tripel.';
+ get('spur').textContent=restB.length?'Nur x = 0 ist in A belegt. Die Projektion auf B ergibt '+zurueck.size+' Zellen. Mit den '+restB.length+' getrennt gespeicherten Zellen sind alle '+aus.B.size+' wieder vorhanden.':'Beide Formen belegen dieselben x-Adressen. Die Projektionen allein reichen aus.';
+ get('adressen').textContent='Die Projektion auf B ergibt '+format([...zurueck])+'. '+(restB.length?'Der Rest von B enthält '+format(restB)+'.':'Der Rest ist leer.');
+ return {tripel,restA,restB,zurueck,aus,passt};
+}
+function binde(id,aktion){
+ const box=get(id),knopf=box.querySelectorAll('button');
+ for(const k of knopf)k.addEventListener('click',()=>{
+  for(const t of knopf)t.setAttribute('aria-pressed',String(t===k));
+  aktion(k.dataset.werte);
+ });
+ box.hidden=false;
+}
+binde('belegung',stelle);
+binde('flaeche',kopple);
+</script>
+</body>
+</html>

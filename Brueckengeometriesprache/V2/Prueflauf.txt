@@ -1,0 +1,308 @@
+Quadrat | 512 Belegungen | 48 gültig | 464 Randfehler verworfen
+XY + XZ | 2304 Paare | ohne Reste beide 818, nur links 727, nur rechts 727, keine Seite 32 | je Seite 1545 | mit Resten 2304 vollständige Rückwege
+XY + XY | 2304 Paare | Bindung, Trennung, Vereinigung, Schnitt und Rückgewinnung der zweiten Form aus erster Form und Zählung korrekt
+Achsen 1D bis 3D | 828 Paare mit gemeinsamer Achse, 15 Achsenfolgen an den Grenzen, ein reiner Kantenrest
+Schrift | 5 verschiedene Programme | 56 gekürzte und 10 verlängerte Bytefolgen verworfen | fehlerhafte Achsen, Eingabetypen und Ausdrücke gesperrt
+PASS_SCOPED
+Seitenzahlen 0 bis 32 | 278784 Zellen, Adressen und exponierte Flächen direkt ausgezählt | 0 Abweichungen
+16³ | 4096 Adressen über Text und Bytes in beiden Richtungen geprüft
+Gerichteter Rand | 289 Gewichtspaare und Rückwege | Produkt und Randwechsel korrekt
+Grundalgebra | 39/39 der Rechenwege in Text und V2-Bytes | 16 Buchbeispiele
+Endlauf | 0 bis 256 | Rückkehr zur Ausgangszahl und beide Textprotokolle korrekt
+SHA-256 | 49 Dateien stimmen überein
+Lean (version 4.11.0, x86_64-unknown-linux-gnu, commit ec3042d94bd1, Release)
+Gesamtvergleich | 39 unabhängige Referenzwerte | OK
+K04.a | Falsche Rechnung mit passendem falschem Sollwert erkannt | OK
+Zeichentafel | 5 Struktur- und 4 Rechenzeichen | OK
+B01.a | 0 | 55 Bit | OK
+B01.b | 9/8 | 53 Bit | OK
+B02.a | 2 | 35 Bit | OK
+B02.b | 1/6 | 51 Bit | OK
+B03.a | 26/9 | 93 Bit | OK
+B04.a | 6 | 31 Bit | OK
+B04.b | -6 | 31 Bit | OK
+B04.c | 0 | 31 Bit | OK
+K01.a | 3/10 | 17 Bit | OK
+K01.b | -1/22517998136852480 | 17 Bit | OK
+K02.a | 5 | 33 Bit | OK
+K03.a | 2 | 85 Bit | OK
+K03.b | 1 | 87 Bit | OK
+K03.c | 0 | 41 Bit | OK
+K03.d | 0 | 27 Bit | OK
+K04.a | 1/4 | 25 Bit | OK
+K04.b | 1/4 | 45 Bit | OK
+K04.c | -1 | 25 Bit | OK
+K04.d | 2 | 25 Bit | OK
+K05.a | 26/9 | 175 Bit | OK
+K05.b | -1/9 | 21 Bit | OK
+K06.a | 4/3 | 99 Bit | OK
+K07.a | 0 | 45 Bit | OK
+K07.b | 4 | 37 Bit | OK
+K07.c | -4 | 37 Bit | OK
+K07.d | 4 | 45 Bit | OK
+K08.a | 7/32 | 107 Bit | OK
+K08.b | 11/32 | 131 Bit | OK
+K08.c | -11/96 | 31 Bit | OK
+K08.d | 1/96 | 31 Bit | OK
+K09.a | 2/3 | 29 Bit | OK
+K09.b | 3/4 | 33 Bit | OK
+K09.c | -1/12 | 39 Bit | OK
+K10.a | 4 | 47 Bit | OK
+K10.b | 6 | 47 Bit | OK
+K11.a | 6 | 63 Bit | OK
+K12.a | -2 | 31 Bit | OK
+K12.b | 2 | 31 Bit | OK
+K12.c | 6 | 31 Bit | OK
+Lean | 99 Prüfbelege | 19 ohne Axiome | 7 nur propext | 73 propext und Quot.sound
+Referenzteil | 16 von 16 ohne Axiome
+Erwartete Sperre K04.a | Sollwert
+Erwartete Sperre K04.a | Term oder Rückschrift
+Erwartete Sperre K04.a | Bitvergleich
+Erwartete Sperre K04.a | Eingabe
+Erwartete Sperre K04.a | Syntax
+Erwartete Sperre K04.a | Zahl oder Nenner
+39 Rechenwege · 16 Buchkennungen
+K1 | 5 Festcodes mit Rückweg | 4 Rahmenklassen | 10/15 Einzelwechsel frei | 2 fehlende Ränder verworfen
+K2 | 48 Festcodes mit Rückweg | 15 Rahmenklassen | 210/432 Einzelwechsel frei | 12 fehlende Ränder verworfen
+K3 | 15936 Festcodes mit Rückweg | 523 Rahmenklassen | 172702/430272 Einzelwechsel frei | 54 fehlende Ränder verworfen
+Alle zwölf Kanten | 65 Varianten | 11 Rahmenklassen | 64 ohne Volumen, 1 mit Volumen
+PASS_SCOPED | lokale Einheitszellen | jeweils 31 Schichten | orientierter Rand² = 0
+2113 K3-Vereinigungen aus 4225 geordneten Paaren
+1025 Vereinigungen | mögliche Rückwege je Vereinigung ohne Herkunftsangabe 1 | 1025 Paare
+64 Vereinigungen | mögliche Rückwege je Vereinigung ohne Herkunftsangabe 2 | 128 Paare
+1024 Vereinigungen | mögliche Rückwege je Vereinigung ohne Herkunftsangabe 3 | 3072 Paare
+Naht im Volumenrand: links +1, rechts −1, beide oder keines 0
+PASS_SCOPED | 4225 eindeutige Rücklesungen | 1025 ohne Zusatz | 128 mit zwei und 3072 mit drei möglichen Herkunftswerten
+Simplex | Strecke 5/4 | Dreieck 19/9 | Tetraeder 167/29
+DE EN RU ZH | 16 Ergebnisse je Ausgabe | 39 Rechenwege | 200 Buchkennungen | 121 Rollenpaare
+Lesen/DE.html PASS 13061 Fälle, davon 5 Sperren, plus Rücksetzen
+Lesen/EN.html PASS 13061 Fälle, davon 5 Sperren, plus Rücksetzen
+Lesen/RU.html PASS 13061 Fälle, davon 5 Sperren, plus Rücksetzen
+Lesen/ZH.html PASS 13061 Fälle, davon 5 Sperren, plus Rücksetzen
+SHA-256 | 49 Dateien stimmen überein
+PASS_SCOPED
+
+
+
+
+
+
+
+'Aufbau.auswahl' depends on axioms: [propext]
+'Aufbau.planWirkt' depends on axioms: [propext, Quot.sound]
+'Aufbau.gemeinsameHerleitung' depends on axioms: [propext, Quot.sound]
+'Aufbau.transitiv' depends on axioms: [propext, Quot.sound]
+'Direkt.ergaenzen' depends on axioms: [propext, Quot.sound]
+'Direkt.vereinigung' depends on axioms: [propext, Quot.sound]
+'Direkt.direkt' depends on axioms: [propext, Quot.sound]
+'Dynamik.wortErhaelt' depends on axioms: [propext]
+'Dynamik.verketten' depends on axioms: [propext, Quot.sound]
+'Dynamik.rueckwaerts' depends on axioms: [propext, Quot.sound]
+'Dynamik.inverseLinks' depends on axioms: [propext, Quot.sound]
+'Dynamik.inverseRechts' depends on axioms: [propext, Quot.sound]
+'Dynamik.gleichheit' depends on axioms: [propext, Quot.sound]
+'Dynamik.gruppengesetze' depends on axioms: [propext, Quot.sound]
+'Dynamik.rechtswirkung' depends on axioms: [propext, Quot.sound]
+'Dynamik.randZurueck' depends on axioms: [propext]
+'Dynamik.rahmenErhaelt' depends on axioms: [propext]
+'Dynamik.freigabe' depends on axioms: [propext]
+'Dynamik.transportSchritt' depends on axioms: [propext, Quot.sound]
+'Dynamik.transportWort' depends on axioms: [propext, Quot.sound]
+'Ringprobe.zusammen' depends on axioms: [propext, Quot.sound]
+'Ringprobe.gruppierung' depends on axioms: [propext, Quot.sound]
+'Ringprobe.lesespur' does not depend on any axioms
+'Ringprobe.ankerRueckweg' depends on axioms: [propext, Quot.sound]
+'Ringprobe.impulsOrt' depends on axioms: [propext, Quot.sound]
+'Ringprobe.spur' depends on axioms: [propext, Quot.sound]
+'Ringprobe.gleichstand' does not depend on any axioms
+'Ringprobe.auswahl' depends on axioms: [propext]
+'Ringprobe.endwerte' does not depend on any axioms
+'Bezug.rueckweg' depends on axioms: [propext, Quot.sound]
+'Bezug.welt' depends on axioms: [propext, Quot.sound]
+'Bezug.listen' depends on axioms: [propext, Quot.sound]
+'Bezug.punkt' does not depend on any axioms
+'Bezug.kante' does not depend on any axioms
+'Bezug.taktRueckweg' depends on axioms: [propext, Quot.sound]
+'Bezug.taktBeispiel' does not depend on any axioms
+'Umlauf.gitter' depends on axioms: [propext, Quot.sound]
+'Umlauf.invers' depends on axioms: [propext, Quot.sound]
+'Umlauf.vier' depends on axioms: [propext, Quot.sound]
+'Umlauf.halbOhneFixpunkt' depends on axioms: [propext, Quot.sound]
+'Umlauf.messung' depends on axioms: [propext, Quot.sound]
+'Umlauf.formen' depends on axioms: [propext, Quot.sound]
+'Umlauf.spur' does not depend on any axioms
+'Umlauf.gleichesEnde' depends on axioms: [propext, Quot.sound]
+'Umlauf.zaehlung' does not depend on any axioms
+'Umlauf.windungNichtAusEndlage' depends on axioms: [propext, Quot.sound]
+'Anteil.traeger' depends on axioms: [propext, Quot.sound]
+'Anteil.naht' depends on axioms: [propext, Quot.sound]
+'Anteil.gemeinsam' depends on axioms: [propext, Quot.sound]
+'Anteil.richtung' depends on axioms: [propext, Quot.sound]
+'Anteil.zweiEbenen' depends on axioms: [propext, Quot.sound]
+'Anteil.beispiele' does not depend on any axioms
+'Zwischenform.projektionen' does not depend on any axioms
+'Zwischenform.vereinigung' does not depend on any axioms
+'Zwischenform.sichtbareForm' depends on axioms: [Quot.sound]
+'Zwischenform.rekonstruktion' depends on axioms: [Quot.sound]
+'Zwischenform.vollstaendig' depends on axioms: [Quot.sound]
+'Zwischenform.dreiUrbilder' does not depend on any axioms
+'Zwischenform.keinRueckweg' does not depend on any axioms
+'Kombination.boolRueckweg' does not depend on any axioms
+'Kombination.formRueckweg' depends on axioms: [Quot.sound]
+'Kombination.innen' depends on axioms: [propext]
+'Kombination.gleicherTraeger' does not depend on any axioms
+'Kombination.ohneSchnitt' does not depend on any axioms
+'Kombination.plusRueckweg' depends on axioms: [propext]
+'Kombination.minusRueckweg' depends on axioms: [propext]
+'Kombination.additiv' depends on axioms: [propext, Quot.sound]
+'Kombination.nichtInjektiv' does not depend on any axioms
+'Kombination.nichtLinear' depends on axioms: [propext, Quot.sound]
+'Belegung.mehrheit' does not depend on any axioms
+'Belegung.rueck' does not depend on any axioms
+'Belegung.zulaessig' depends on axioms: [propext, Quot.sound]
+'Belegung.gegen' depends on axioms: [propext]
+'Bindung.projektionRechts' does not depend on any axioms
+'Bindung.projektionLinks' does not depend on any axioms
+'Bindung.rueckwegRechts' depends on axioms: [propext, Quot.sound]
+'Bindung.rueckwegLinks' depends on axioms: [propext, Quot.sound]
+'Bindung.beideRichtungen' depends on axioms: [propext, Quot.sound]
+'Bindung.fehlendeAdresse' depends on axioms: [propext, Quot.sound]
+'Bindung.zaehler' depends on axioms: [propext]
+'VierFelder.direkt' depends on axioms: [propext, Quot.sound]
+'VierFelder.eindeutig' depends on axioms: [propext, Quot.sound]
+'VierFelder.probe' does not depend on any axioms
+'Direktvergleich.zeilen' does not depend on any axioms
+'Direktvergleich.gleichesBild' does not depend on any axioms
+'Direktvergleich.zentrum' does not depend on any axioms
+'Direktvergleich.lesart' does not depend on any axioms
+'Direktvergleich.keineAbkuerzung' does not depend on any axioms
+'Verbund.ausEntscheid' does not depend on any axioms
+'Verbund.linksEnthalten' does not depend on any axioms
+'Verbund.rechtsEnthalten' does not depend on any axioms
+'Verbund.linksGenau' depends on axioms: [propext, Quot.sound]
+'Verbund.rechtsGenau' depends on axioms: [propext, Quot.sound]
+'Verbund.ruecklesen' depends on axioms: [propext, Quot.sound]
+'Verbund.stetsGueltig' does not depend on any axioms
+'Verbund.erneut' depends on axioms: [propext, Quot.sound]
+'Verbund.kette' depends on axioms: [propext, Quot.sound]
+'Adresse.lineareSchranke' depends on axioms: [propext]
+'Adresse.raumSchranke' depends on axioms: [propext]
+'Adresse.zurueckZumPunkt' depends on axioms: [propext]
+'Adresse.zurueckZurZahl' depends on axioms: [propext]
+'Adresse.sechzehn' does not depend on any axioms
+'Wuerfelzahl.leer' does not depend on any axioms
+'Wuerfelzahl.einzeln' does not depend on any axioms
+'Wuerfelzahl.schichten' does not depend on any axioms
+'Wuerfelzahl.zellen' depends on axioms: [propext, Quot.sound]
+'Wuerfelzahl.schale' depends on axioms: [propext, Quot.sound]
+'Wuerfelzahl.aussen' depends on axioms: [propext, Quot.sound]
+'Wuerfelzahl.sechzehn' does not depend on any axioms
+V2 | 109 Lean-Prüfbelege | 0 sorryAx | 0 Classical.choice
+
+### Beispiele
+1D | 2 → 3 → 2 | Randlücken und abhängige Zellen geprüft
+2D | 8 → 9 → 8 | Randlücken und abhängige Zellen geprüft
+3D | 26 → 27 → 26 | Randlücken und abhängige Zellen geprüft
+Benachbarte Quadrate | 9 → 15 → 9 | 6 Ergänzungen, 6 Rücknahmen | gemeinsame Kante und beide Endpunkte bleiben
+Ebenenquadrate | (5,8,5) → (1,4,4) → 9 | beide Vorzeichen von x möglich
+Bitstrom | 117 von 117 Manipulationen verworfen
+PASS_SCOPED
+
+### Wuerfel
+K1 | 5 Formen | 4 Klassen unter 2 Rahmen | 5 unter 1 orientierungserhaltenden Rahmen
+  5 Herleitungen und Rückwege ab Basis | maximal 3 Schritte | 10 gerichtete erlaubte Wechsel
+  Ordnungen alle (Ordnung, Anzahl) [(1, 1), (2, 1)]
+  Ordnungen positiv (Ordnung, Anzahl) [(1, 1)]
+K2 | 48 Formen | 15 Klassen unter 8 Rahmen | 16 unter 4 orientierungserhaltenden Rahmen
+  48 Herleitungen und Rückwege ab Basis | maximal 9 Schritte | 210 gerichtete erlaubte Wechsel
+  Ordnungen alle (Ordnung, Anzahl) [(1, 1), (2, 5), (4, 2)]
+  Ordnungen positiv (Ordnung, Anzahl) [(1, 1), (2, 1), (4, 2)]
+K3 | 15936 Formen | 523 Klassen unter 48 Rahmen | 778 unter 24 orientierungserhaltenden Rahmen
+  15936 Herleitungen und Rückwege ab Basis | maximal 27 Schritte | 172702 gerichtete erlaubte Wechsel
+  Ordnungen alle (Ordnung, Anzahl) [(1, 1), (2, 19), (3, 8), (4, 12), (6, 8)]
+  Ordnungen positiv (Ordnung, Anzahl) [(1, 1), (2, 9), (3, 8), (4, 6)]
+  Gleiche Klasse bei 100 und 111. Beide um 000 ergänzt, verschiedene Zielklassen.
+  Adresse 000 | 392 von 523 Ausgangsklassen mit mehreren Zielklassen, Sperre zählt als Stillstand
+  Adresse *00 | 508 von 523 Ausgangsklassen mit mehreren Zielklassen, Sperre zählt als Stillstand
+  Adresse **0 | 194 von 523 Ausgangsklassen mit mehreren Zielklassen, Sperre zählt als Stillstand
+  Adresse *** | 0 von 523 Ausgangsklassen mit mehreren Zielklassen, Sperre zählt als Stillstand
+K3 mit zwölf festen Kanten | 65 Formen | 11 Klassen unter 48 Rahmen | 11 unter 24 orientierungserhaltenden Rahmen
+  65 Herleitungen und Rückwege ab Basis | maximal 7 Schritte | 386 gerichtete erlaubte Wechsel
+  Gleiche Klasse bei 1** und *0*. Beide um 0** ergänzt, verschiedene Zielklassen.
+PASS_SCOPED
+
+### Markierung
+K1 | 2 Rahmen | 5 Formen × 3 Adressen = 15 Paare | 9 markierte Klassen | 3 gesperrt | 6 beweglich | 0 mehrdeutige Ziele oder Rückwege
+K2 | 8 Rahmen | 48 Formen × 9 Adressen = 432 Paare | 77 markierte Klassen | 39 gesperrt | 38 beweglich | 0 mehrdeutige Ziele oder Rückwege
+K3 | 48 Rahmen | 15936 Formen × 27 Adressen = 430272 Paare | 10290 markierte Klassen | 6164 gesperrt | 4126 beweglich | 0 mehrdeutige Ziele oder Rückwege
+K3 | 24 Rahmen | 15936 Formen × 27 Adressen = 430272 Paare | 18270 markierte Klassen | 10916 gesperrt | 7354 beweglich | 0 mehrdeutige Ziele oder Rückwege
+K3 | 48 Rahmen | 65 Formen × 7 Adressen = 455 Paare | 36 markierte Klassen | 10 gesperrt | 26 beweglich | 0 mehrdeutige Ziele oder Rückwege
+PASS_SCOPED
+
+### Schreibprobe
+Belegung 0 0 → 0 → 0
+Belegung 0 1 → 1 → 1
+Belegung 1 0 → 1 → 0
+Belegung 1 1 → 2 → 1
+Alpha | 4 binäre Paare und 625 rationale Gewichtspaare | Hin- und Rückweg | Text und Bits stimmen
+
+### Anschluss
+1 D | B 5 | Vereinigungen 3 | eindeutige 1 | mehrdeutige 2 | max. B für gleiches U 2 | fehlerhafte Rückwege mit Schnitt bzw. Rest 0
+Vollanschluss | A 3 B 3 J 1 U 5
+2 D | B 48 | Vereinigungen 14 | eindeutige 1 | mehrdeutige 13 | max. B für gleiches U 5 | fehlerhafte Rückwege mit Schnitt bzw. Rest 0
+Vollanschluss | A 9 B 9 J 3 U 15
+3 D | B 15936 | Vereinigungen 698 | eindeutige 1 | mehrdeutige 697 | max. B für gleiches U 48 | fehlerhafte Rückwege mit Schnitt bzw. Rest 0
+Vollanschluss | A 27 B 27 J 9 U 45
+486 signierte Skalierungen | 0 Fehler | PASS_SCOPED
+
+### Umlauf
+Schritt | Zähler | Soll | Ist | Fehlerquadrat
+0 | 0 | (9, 8, 7) | (9, 8, 7) | 0
+1 | 3 | (7, 9, 7) | (7, 9, 7) | 0
+2 | 6 | (6, 7, 7) | (6, 7, 7) | 0
+3 | 9 | (8, 6, 7) | (8, 6, 7) | 0
+4 | 12 | (9, 8, 7) | (9, 8, 7) | 0
+5 | 9 | (8, 6, 7) | (8, 6, 7) | 0
+6 | 6 | (6, 7, 7) | (6, 7, 7) | 0
+7 | 3 | (7, 9, 7) | (7, 9, 7) | 0
+8 | 0 | (9, 8, 7) | (9, 8, 7) | 0
+FULLCIRCLE | Lage 4 | +12 | Windung +1 | 27/27 Zellen am Ausgangsort
+FULLCLOSE | Lage 8 | Gesamtzähler 0 | Rahmen, Objekt und Markierung zurück
+Die Anzahl ausgeführter Vierteldrehungen bleibt 8.
+4.096 Gitterpunkte | 16.384 Viertelschritte mit Umkehrung | OK
+Erkannt | Stillstand | Schritt 1 | Richtung, Zähler oder Rest
+Erkannt | Doppelumlauf | Schritt 5 | Richtung, Zähler oder Rest
+Erkannt | Falsche Achse | Schritt 0 | Mitte, Achse, Rahmen, Maßstab, Plan oder Objekt
+Erkannt | Falsche Mitte | Schritt 0 | Mitte, Achse, Rahmen, Maßstab, Plan oder Objekt
+Erkannt | Rückwärts statt vorwärts | Schritt 1 | Vierteldrehung oder Richtung
+Erkannt | Fehlende Lage | Schritt 2 | Schrittreihenfolge
+Erkannt | Falsche Ecke | Schritt 1 | Objektlage oder Eckenzuordnung
+Erkannt | Nur Rest statt Gesamtzähler | Schritt 4 | Richtung, Zähler oder Rest
+Erkannt | Falsches Zellbild | Schritt 2 | 27 Zellzuordnungen
+Erkannt | Fehler im Rückweg | Schritt 7 | Richtung, Zähler oder Rest
+PASS_SCOPED
+
+### Kontakt
+Versatz (1, 0, 0) | Schnitt nach Dimensionen (4, 4, 1, 0) | Vereinigung 45
+Versatz (1, 1, 0) | Schnitt nach Dimensionen (2, 1, 0, 0) | Vereinigung 51
+Versatz (1, 1, 1) | Schnitt nach Dimensionen (1, 0, 0, 0) | Vereinigung 53
+Versatz (2, 0, 0) | Schnitt nach Dimensionen (0, 0, 0, 0) | Vereinigung 54
+169 Gewichtspaare auf derselben Naht | 1 − 1 = 0 | 1 − 3/4 = 1/4
+3 Achsen im gleichen Rahmen | zwei Ebenen ergeben nach Abzug der gemeinsamen Achse den Raumwert
+PASS_SCOPED
+
+### Harmonik
+Block und Rang [(1, 1), (2, 1), (3, 2), (4, 2), (6, 2), (12, 4)] | Rangsumme 12 | 36 Produkte korrekt
+Wirkung des Ringoperators | 5 skalare Blöcke und Blockpolynom bei d=12 korrekt
+4096 geordnete Paare | Produkt ergibt Schnitt | Summe abzüglich Schnitt ergibt Vereinigung
+A, B, Schnitt, Vereinigung | {1,3} Rang 3 | {3,4} Rang 4 | {3} Rang 2 | {1,3,4} Rang 5
+Ortsmaske {0,3,6,9} | 8 Auswahlen vertauschen | 56 hängen von der Reihenfolge ab
+Verträgliche Blockmengen | {} {1,3} {2,6} {1,2,3,6} {4,12} {1,3,4,12} {2,4,6,12} {1,2,3,4,6,12}
+B am Impuls e0, Wert an Platz 1 | Maske zuerst -1/12 | Maske zuletzt 0
+PASS_SCOPED | Spektrale Blockauswahl im Ring, keine räumliche Flächenmessung
+
+### Quadraltest
+Quadraltrix16 | 16 Einheitsmatrizen, 2 Gegenproben, 1000 rationale Tafeln | 16/16 Rückweg je Fall
+XY × XZ | 2304 Paare | beide direkt 818 | B direkt 1545 | alle mit Rest exakt
+PASS_SCOPED
+PASS_SCOPED | PHYSICAL_VALIDITY_NOT_TESTED

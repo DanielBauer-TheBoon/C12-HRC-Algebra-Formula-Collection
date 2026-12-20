@@ -1,0 +1,112 @@
+HRC-Q Brückengeometriesprache · V2 · 20.12.2026
+Daniel Bauer · CC BY-SA 4.0
+
+Würfel mit 16 Einheitszellen je Seite. Insgesamt 4.096 Zellen.
+
+Abbau. Jede Randzelle zählt einmal.
+Schritt 1. Von Seitenlänge 16 auf 14.
+Die Schale enthält 1352 Zellen, davon 1176 in Flächeninneren, 168 in Kanteninneren und 8 an den Ecken.
+4096 minus 1352 ergibt 2744 verbleibende Zellen.
+
+Schritt 2. Von Seitenlänge 14 auf 12.
+Die Schale enthält 1016 Zellen, davon 864 in Flächeninneren, 144 in Kanteninneren und 8 an den Ecken.
+2744 minus 1016 ergibt 1728 verbleibende Zellen.
+
+Schritt 3. Von Seitenlänge 12 auf 10.
+Die Schale enthält 728 Zellen, davon 600 in Flächeninneren, 120 in Kanteninneren und 8 an den Ecken.
+1728 minus 728 ergibt 1000 verbleibende Zellen.
+
+Schritt 4. Von Seitenlänge 10 auf 8.
+Die Schale enthält 488 Zellen, davon 384 in Flächeninneren, 96 in Kanteninneren und 8 an den Ecken.
+1000 minus 488 ergibt 512 verbleibende Zellen.
+
+Schritt 5. Von Seitenlänge 8 auf 6.
+Die Schale enthält 296 Zellen, davon 216 in Flächeninneren, 72 in Kanteninneren und 8 an den Ecken.
+512 minus 296 ergibt 216 verbleibende Zellen.
+
+Schritt 6. Von Seitenlänge 6 auf 4.
+Die Schale enthält 152 Zellen, davon 96 in Flächeninneren, 48 in Kanteninneren und 8 an den Ecken.
+216 minus 152 ergibt 64 verbleibende Zellen.
+
+Schritt 7. Von Seitenlänge 4 auf 2.
+Die Schale enthält 56 Zellen, davon 24 in Flächeninneren, 24 in Kanteninneren und 8 an den Ecken.
+64 minus 56 ergibt 8 verbleibende Zellen.
+
+Schritt 8. Von Seitenlänge 2 auf 0.
+Die Schale enthält 8 Zellen, davon 0 in Flächeninneren, 0 in Kanteninneren und 8 an den Ecken.
+8 minus 8 ergibt 0 verbleibende Zellen.
+
+Aufbau. Wir setzen die Schalen von innen nach außen zurück.
+0 plus 8 ergibt 8.
+8 plus 56 ergibt 64.
+64 plus 152 ergibt 216.
+216 plus 296 ergibt 512.
+512 plus 488 ergibt 1000.
+1000 plus 728 ergibt 1728.
+1728 plus 1016 ergibt 2744.
+2744 plus 1352 ergibt 4096.
+Endvergleich. Soll 4096. Ist 4096. Differenz 0.
+Dieser Rückweg prüft die Anzahl im vollen Würfel. Für beliebige Muster braucht man zusätzlich ihre Belegung.
+
+Adressprobe mit Seitenlänge 16. Die erste Stelle hat den Index null.
+Punkt (9, 8, 7). Zuerst 8 plus 16 mal 7 ergibt 120.
+Dann 9 plus 16 mal 120 ergibt Index 1929.
+1929 durch 16 ergibt 120 mit Rest 9.
+120 durch 16 ergibt 7 mit Rest 8.
+Die beiden Reste und der letzte Quotient ergeben (9, 8, 7).
+
+Bei 16 Gitterknoten je Achse sind es 15 Zwischenräume je Achse. Für Volumenzellen dieses Gitters gilt der zweite Durchlauf.
+
+Würfel mit 15 Einheitszellen je Seite. Insgesamt 3.375 Zellen.
+
+Abbau. Jede Randzelle zählt einmal.
+Schritt 1. Von Seitenlänge 15 auf 13.
+Die Schale enthält 1178 Zellen, davon 1014 in Flächeninneren, 156 in Kanteninneren und 8 an den Ecken.
+3375 minus 1178 ergibt 2197 verbleibende Zellen.
+
+Schritt 2. Von Seitenlänge 13 auf 11.
+Die Schale enthält 866 Zellen, davon 726 in Flächeninneren, 132 in Kanteninneren und 8 an den Ecken.
+2197 minus 866 ergibt 1331 verbleibende Zellen.
+
+Schritt 3. Von Seitenlänge 11 auf 9.
+Die Schale enthält 602 Zellen, davon 486 in Flächeninneren, 108 in Kanteninneren und 8 an den Ecken.
+1331 minus 602 ergibt 729 verbleibende Zellen.
+
+Schritt 4. Von Seitenlänge 9 auf 7.
+Die Schale enthält 386 Zellen, davon 294 in Flächeninneren, 84 in Kanteninneren und 8 an den Ecken.
+729 minus 386 ergibt 343 verbleibende Zellen.
+
+Schritt 5. Von Seitenlänge 7 auf 5.
+Die Schale enthält 218 Zellen, davon 150 in Flächeninneren, 60 in Kanteninneren und 8 an den Ecken.
+343 minus 218 ergibt 125 verbleibende Zellen.
+
+Schritt 6. Von Seitenlänge 5 auf 3.
+Die Schale enthält 98 Zellen, davon 54 in Flächeninneren, 36 in Kanteninneren und 8 an den Ecken.
+125 minus 98 ergibt 27 verbleibende Zellen.
+
+Schritt 7. Von Seitenlänge 3 auf 1.
+Die Schale enthält 26 Zellen, davon 6 in Flächeninneren, 12 in Kanteninneren und 8 an den Ecken.
+27 minus 26 ergibt 1 verbleibende Zellen.
+
+Schritt 8. Von Seitenlänge 1 auf 0.
+Die Mittelzelle bildet den letzten Rest.
+1 minus 1 ergibt 0 verbleibende Zellen.
+
+Aufbau. Wir setzen die Schalen von innen nach außen zurück.
+0 plus 1 ergibt 1.
+1 plus 26 ergibt 27.
+27 plus 98 ergibt 125.
+125 plus 218 ergibt 343.
+343 plus 386 ergibt 729.
+729 plus 602 ergibt 1331.
+1331 plus 866 ergibt 2197.
+2197 plus 1178 ergibt 3375.
+Endvergleich. Soll 3375. Ist 3375. Differenz 0.
+Dieser Rückweg prüft die Anzahl im vollen Würfel. Für beliebige Muster braucht man zusätzlich ihre Belegung.
+
+Adressprobe mit Seitenlänge 15. Die erste Stelle hat den Index null.
+Punkt (9, 8, 7). Zuerst 8 plus 15 mal 7 ergibt 113.
+Dann 9 plus 15 mal 113 ergibt Index 1704.
+1704 durch 15 ergibt 113 mit Rest 9.
+113 durch 15 ergibt 7 mit Rest 8.
+Die beiden Reste und der letzte Quotient ergeben (9, 8, 7).

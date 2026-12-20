@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HRC-Q · Ein Umlauf und sein Rückweg</title>
+<meta name="author" content="Daniel Bauer">
+<style>
+:root{--ink:#142F37;--green:#006154;--line:#b3cbc5;--bad:#8a381d}
+*{box-sizing:border-box}
+body{max-width:63rem;margin:auto;padding:2rem 1rem;color:var(--ink);background:#fafbf8;font:1rem/1.53 Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}
+header,footer,.row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.45rem 1rem}
+header,footer{font-size:.9rem;border-top:1px solid var(--line);padding:.8rem 0}
+header{border-top:5px solid var(--ink);color:var(--green);font-weight:bold}
+h1,h2{font:normal clamp(1.95rem,5vw,3rem)/1.14 Georgia,serif;margin:1.1rem 0 .7rem}
+h2{font-size:1.55rem}
+p{margin:.5rem 0 .9rem}
+button{color:var(--green);background:#fff;font:inherit;min-height:2.7rem;border:1px solid var(--green);border-radius:.3rem;cursor:pointer;padding:.4rem .8rem}
+button[aria-pressed=true]{color:white;background:var(--green)}
+button:focus-visible{outline:3px solid orange;outline-offset:3px}
+#fall{display:flex;gap:.5rem;flex-wrap:wrap;margin:1.1rem 0}
+[hidden]{display:none!important}
+#urteil{border-left:.32rem solid var(--green);background:#e2f2eb;padding:1rem;margin:1rem 0}
+#urteil.fehler{background:#ffede4;border-color:var(--bad)}
+#urteil strong{color:var(--green);font-size:1.12rem}
+.fehler strong{color:var(--bad)!important}
+#urteil p{margin:.3rem 0 0}
+table{width:100%;border-collapse:collapse;line-height:1.4;background:white}
+caption{text-align:left;padding:.3rem 0 .8rem}
+th,td{text-align:left;padding:.62rem;border-bottom:1px solid var(--line)}
+thead th{color:white;background:var(--ink);font-size:.93rem}
+tr.fehler{background:#ffede4}
+td{font-family:Consolas,monospace}
+td:last-child{font-family:inherit}
+.note{font-size:.93rem}
+footer{margin-top:1.5rem}
+@media(max-width:46rem){
+thead{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+table,tbody,tr,th,td{display:block;width:100%}
+tr{border-bottom:1px solid var(--line);padding:.6rem}
+th,td{padding:.12rem;border:none;display:flex;justify-content:space-between;gap:.3rem}
+th:before,td:before{content:attr(data-t);font:normal .91rem Arial,sans-serif}
+}
+@media print{body{padding:0;font-size:10pt;background:white}#fall{display:none}thead th{color:var(--ink);background:white}tr,#urteil{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><span>HRC-Q · Brückengeometriesprache</span><span>Lesetest · W16 / C12</span></header>
+<main>
+<h1>Ein Umlauf und sein Rückweg</h1>
+<p>Der markierte Punkt startet bei <b>(9, 8, 7)</b>. Die feste Drehachse verläuft parallel zur z-Achse durch den Würfelmittelpunkt (7,5 | 7,5 | 7,5). Bei jeder positiven Vierteldrehung wächst der Zähler um drei C12-Schritte. Der Punkt bewegt sich im festen Rahmen.</p>
+<div id="fall" role="group" aria-label="Testlauf wählen" hidden>
+<button aria-pressed="true" data-id="vor">Positiver Umlauf</button>
+<button aria-pressed="false" data-id="gegen">Falsch herum</button>
+<button aria-pressed="false" data-id="halt">Stillstand</button>
+<button aria-pressed="false" data-id="doppelt">Doppelter Umlauf</button>
+<button aria-pressed="false" data-id="quer">Falsche Achse</button>
+</div>
+<noscript><p>Die Tabelle zeigt den richtigen Lauf. Mit JavaScript lassen sich zusätzlich vier Fehlerfälle wählen.</p></noscript>
+<section id="urteil" role="status" aria-live="polite" aria-atomic="true">
+<strong id="status">Positiver Umlauf · Alle fünf Punkte stimmen überein.</strong>
+<p id="erste">Vier positive Vierteldrehungen ergeben +12 C12-Schritte, also genau einen positiven Umlauf.</p>
+<p id="ende">Der Endpunkt stimmt. Der ungekürzte Zähler steht bei +12. Der Rest nach Division durch 12 ist 0.</p>
+</section>
+<table>
+<caption id="hinweis">Jede Zeile zeigt die Lage nach einer weiteren Vierteldrehung. Die Differenz ist Ist minus Soll in der Reihenfolge x, y, z.</caption>
+<thead><tr><th scope="col">Prüfpunkt</th><th scope="col">Soll</th><th scope="col">Ist</th><th scope="col">Differenz</th><th scope="col">Zähler<br>Soll / Ist</th><th scope="col">Abstandsquadrat<br>zur festen Achse</th></tr></thead>
+<tbody id="spur">
+<tr><th scope="row" data-t="Prüfpunkt">Start</th><td data-t="Soll">(9, 8, 7)</td><td data-t="Ist">(9, 8, 7)</td><td data-t="Differenz">(0, 0, 0)</td><td data-t="Zähler Soll / Ist">0 / 0</td><td data-t="Abstandsquadrat">2,5</td></tr>
+<tr><th scope="row" data-t="Prüfpunkt">1</th><td data-t="Soll">(7, 9, 7)</td><td data-t="Ist">(7, 9, 7)</td><td data-t="Differenz">(0, 0, 0)</td><td data-t="Zähler Soll / Ist">+3 / +3</td><td data-t="Abstandsquadrat">2,5</td></tr>
+<tr><th scope="row" data-t="Prüfpunkt">2</th><td data-t="Soll">(6, 7, 7)</td><td data-t="Ist">(6, 7, 7)</td><td data-t="Differenz">(0, 0, 0)</td><td data-t="Zähler Soll / Ist">+6 / +6</td><td data-t="Abstandsquadrat">2,5</td></tr>
+<tr><th scope="row" data-t="Prüfpunkt">3</th><td data-t="Soll">(8, 6, 7)</td><td data-t="Ist">(8, 6, 7)</td><td data-t="Differenz">(0, 0, 0)</td><td data-t="Zähler Soll / Ist">+9 / +9</td><td data-t="Abstandsquadrat">2,5</td></tr>
+<tr><th scope="row" data-t="Prüfpunkt">4</th><td data-t="Soll">(9, 8, 7)</td><td data-t="Ist">(9, 8, 7)</td><td data-t="Differenz">(0, 0, 0)</td><td data-t="Zähler Soll / Ist">+12 / +12</td><td data-t="Abstandsquadrat">2,5</td></tr>
+</tbody>
+</table>
+<p class="note">Die erste Vierteldrehung ersetzt x durch 15 minus y, übernimmt das alte x als y und lässt z stehen. Aus (9, 8, 7) wird so (7, 9, 7). Das Querabstandsquadrat beträgt am Start 1,5² + 0,5² = 2,5.</p>
+<h2>Wann ist der Rückweg vollständig?</h2>
+<p><b>FULLCIRCLE</b> erfordert hier die vier positiven Vierteldrehungen um die vorgegebene Achse. Viermal +3 ergibt +12. Der Punkt steht wieder am Anfang, der Zähler dokumentiert einen positiven Umlauf.</p>
+<p><b>FULLCLOSE</b> erfordert zusätzlich den exakten inversen Weg. Die Gegenbewegung führt vom Prüfpunkt 4 über 3, 2 und 1 zurück zum Start. Der Zähler fällt von +12 über +9, +6 und +3 auf 0.</p>
+<p id="rueck">Rückweg geprüft. Die vier Gegendrehungen treffen alle Zwischenpunkte in umgekehrter Reihenfolge. Der Gesamtzähler beträgt 0.</p>
+<p class="note">Modelltest mit vorgegebenen Bewegungsregeln. Der Zähler wird aus den ausgeführten Befehlen gewonnen. Die Prüfung umfasst weder Messgeräte noch eine physikalische Bestätigung.</p>
+</main>
+<footer><span>Daniel Bauer · 20.12.2026</span><span>CC BY-SA 4.0</span></footer>
+<script>
+'use strict';
+const get=id=>document.getElementById(id);
+const soll=[[9,8,7],[7,9,7],[6,7,7],[8,6,7],[9,8,7]];
+const vor=([x,y,z])=>[15-y,x,z], gegen=([x,y,z])=>[y,15-x,z], quer=([x,y,z])=>[x,15-z,y];
+const tests={
+ vor:[vor,1,3,'Vier positive Vierteldrehungen ergeben +12 C12-Schritte, also genau einen positiven Umlauf.'],
+ gegen:[gegen,1,-3,'Die Richtung ist umgekehrt.'],
+ halt:[vor,0,3,'Der Punkt bleibt stehen.'],
+ doppelt:[vor,2,3,'Zwei Vierteldrehungen je Prüfintervall ergeben insgesamt acht Vierteldrehungen.'],
+ quer:[quer,1,3,'Die Drehachse verläuft parallel zu x. Die Zählung allein erkennt den Achsenwechsel nicht.']
+};
+const sign=n=>n>0?'+'+n:String(n).replace('-','−');
+const punkt=p=>'('+p.join(', ')+')';
+const gleich=(p,q)=>p.every((x,j)=>x===q[j]);
+function pruefe(id){
+ const [regel,anzahl,plus,grund]=tests[id];
+ let p=soll[0].slice(),t=0,erste='',zeilen=[];
+ for(let i=0;i<5;i++){
+  if(i)for(let k=0;k<anzahl;k++){p=regel(p);t+=plus}
+  const fehler=!gleich(p,soll[i])||t!==3*i;
+  const delta=p.map((x,j)=>sign(x-soll[i][j]));
+  if(fehler&&!erste)erste='Erste Abweichung bei Prüfpunkt '+i+'. Erwartet wurde '+punkt(soll[i])+', erreicht wurde '+punkt(p)+'. ';
+  const r=((2*p[0]-15)**2+(2*p[1]-15)**2)/4;
+  const werte=[punkt(soll[i]),punkt(p),punkt(delta),sign(3*i)+' / '+sign(t),String(r).replace('.',',')];
+  const titel=['Soll','Ist','Differenz','Zähler Soll / Ist','Abstandsquadrat'];
+  zeilen.push('<tr'+(fehler?' class="fehler"':'')+'><th scope="row" data-t="Prüfpunkt">'+(i||'Start')+'</th>'+werte.map((v,j)=>'<td data-t="'+titel[j]+'">'+v+'</td>').join('')+'</tr>');
+ }
+ get('spur').innerHTML=zeilen.join('');
+ get('urteil').className=erste?'fehler':'';
+ get('erste').textContent=erste+grund;
+ get('ende').textContent=(gleich(p,soll[0])?'Der Endpunkt stimmt.':'Der Endpunkt weicht ab.')+' Der ungekürzte Zähler steht bei '+sign(t)+'. Der Rest nach Division durch 12 ist '+((t%12+12)%12)+'.';
+ get('hinweis').textContent='Vergleich nach jedem der vier Prüfintervalle. Die Differenz ist Ist minus Soll in der Reihenfolge x, y, z.';
+ let invers=!erste;
+ for(let i=3;i>=0&&invers;i--){p=gegen(p);t-=3;invers=gleich(p,soll[i])&&t===3*i}
+ get('rueck').textContent=invers?'Rückweg geprüft. Die vier Gegendrehungen treffen alle Zwischenpunkte in umgekehrter Reihenfolge. Der Gesamtzähler beträgt 0.':'FULLCLOSE für den vorgegebenen Weg entfällt. Schon der Hinweg weicht ab.';
+ return !erste;
+}
+const knoepfe=get('fall').querySelectorAll('button');
+for(const taste of knoepfe)taste.addEventListener('click',()=>{
+ const passt=pruefe(taste.dataset.id);
+ get('status').textContent=taste.textContent+' · '+(passt?'Alle fünf Punkte stimmen überein.':'Der vorgegebene Lauf weicht ab.');
+ for(const b of knoepfe)b.setAttribute('aria-pressed',String(b===taste));
+});
+get('fall').hidden=false;
+</script>
+</body></html>
