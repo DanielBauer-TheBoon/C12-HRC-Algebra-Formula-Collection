@@ -8,6 +8,14 @@
 
 The adapter joins finite forms on their shared axes. The two residual lists preserve unmatched cells for exact recovery. Python 3.10 or later is sufficient to run the example. [Earlier release and provenance](https://doi.org/10.5281/zenodo.25453441).
 
+### Quadral view · C12-Linse
+
+[Open the offline example](Brueckengeometriesprache/V2/Start.html) by downloading the HTML file and expanding **Optionale Ansicht · Quadraltafel**. The four readings share a single 4 × 4 input. In the example, the sum is 26/9 and the three contrasts are −8/9, 0 and −4/9. Two different inputs produce the same readings. Keep the original cells or the reconstruction data if later operations need individual values.
+
+Die **Innenansicht** ist die optionale C12-Linse. Sie zeigt Summe und drei Vergleiche derselben Tafel. „Closed to user“ bezeichnet hier einen möglichen Einsatz in einer zugangsbeschränkten Anwendung. Zugriffsrechte und eine gegebenenfalls benötigte Verschlüsselung liegen bei der einbindenden Anwendung. Der veröffentlichte Adapter enthält beides nicht.
+
+This view provides neither encryption nor access control. A host application that needs either must supply it separately.
+
 ## Mathematical Formula Collection
 
 The Mathematical Formula Collection  contrasts classical mathematics with finite rational computation in the HRC/C12 system across 62 print pages. 200 addressable entries present the problem statement, the classical derivation, the HRC/C12 calculation on the same example, the named comparison quantity, and a classical reference. An alphabetical formula index covers all four parts, and the complete Markdown edition permits reuse under CC BY-SA 4.0.
