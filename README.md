@@ -6,7 +6,7 @@
 
 Four ordered pairs give the same result. Can three observations and a damaged message recover the original pair? Follow 0330 ⊕ 000F = 033F from a diagram on paper to a checked Lean proof. Then change the starting phase and see why recovering the word can still leave its route open.
 
-[Download the complete edition](Downloads/LanguageTree/1.0.0-rc.1/The_Language_Tree_1.0.0-rc.1.zip) · [SHA-256](Downloads/LanguageTree/1.0.0-rc.1/SHA256SUMS.txt)
+[Zenodo · DOI 10.5281/zenodo.25511273](https://doi.org/10.5281/zenodo.25511273) · [Download the complete edition](Downloads/LanguageTree/1.0.0-rc.1/The_Language_Tree_1.0.0-rc.1.zip) · [SHA-256](Downloads/LanguageTree/1.0.0-rc.1/SHA256SUMS.txt)
 
 [Read the 44-page book](LanguageTree/book/The_Language_Tree.pdf) · [Plain text](LanguageTree/book/The_Language_Tree.txt) · [Examples and instructions](LanguageTree/) · [Mathematical catalogue](LanguageTree/catalogue/) · [Lean register](LanguageTree/proofs/Register.csv)
 
