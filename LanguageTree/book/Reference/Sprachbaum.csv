@@ -1,0 +1,124 @@
+﻿ID;Parent;Typ;Titel;Title;Bereich;Quelle
+HRCQ;;Wurzel;Formsprache;Form language;;
+S;HRCQ;Zweig;Leser;Readers;008;
+S00;S;Leser;Schichtzeichen;Slice symbols;Referenz → Rahmen;Leser.csv
+S01;S;Leser;C12-Portgewichte;C12 port weights;Raum → C12;Leser.csv
+S02;S;Leser;YZ-Zählkarte;YZ counts;Ebene → Raum;Leser.csv
+S03;S;Leser;Zwei Schatten;Two silhouettes;Raum → Ebenen;Leser.csv
+S04;S;Leser;Zwei Zählkarten;Two count maps;Ebenen → Formbestimmung;Leser.csv
+S05;S;Leser;Alle Liniensummen;All line sums;Formbestimmung → Gegenprobe;Leser.csv
+S06;S;Leser;Hüllenbreiten;Envelope widths;Block → Raum;Leser.csv
+S07;S;Leser;Hüllenmitten;Envelope centres;Raum → Grundalgebra;Leser.csv
+S08;S;Leser;Arbeit allein;Work only;Grundalgebra → Wirkung;Leser.csv
+S09;S;Leser;Abschnittswerte;Section values;Wirkung → Messabschnitte;Leser.csv
+S10;S;Leser;Zusatzmessorte;Extra sample sites;Messabschnitte → Druckvorgabe;Leser.csv
+S11;S;Leser;Direktwerte;Direct readings;Druckvorgabe → Direktprobe;Leser.csv
+S12;S;Leser;Zwei Momente;Two moments;Belegung → Binäre Folge;Leser.csv
+S13;S;Leser;Vier Tafelwerte;Four table values;Tafel → Grundalgebra;Leser.csv
+S14;S;Leser;Gedrehte XY-Karte;Rotated XY map;C12 → Umlauf;Leser.csv
+S15;S;Leser;W16-Radien;W16 radii;Kugel → Würfel;Leser.csv
+S16;S;Leser;Stammwerte;Trunk values;Stammweg → Parallelwege;Leser.csv
+S17;S;Leser;Gewichtete Paare;Weighted pairs;Parallelwege → Takt;Leser.csv
+S18;S;Leser;Kanal 1;Channel 1;Kanal → Sync Bridge;Leser.csv
+S19;S;Leser;Zweiter Nebenarm;Second side arm;Zusammenfluss → Rückführung;Leser.csv
+S20;S;Leser;Letzter Kanalwert;Final channel value;Kanalfolge → Rückrechnung;Leser.csv
+S21;S;Leser;K je X-Schicht;K by X slice;Feste Tiefen → Lesestrecken;Leser.csv
+S22;S;Leser;K je Y-Lage;K by Y layer;Mischrechentiefen → Fenster;Leser.csv
+S23;S;Leser;Ungeordnete K-Werte;Unordered K values;Fenster → Schlussprüfung;Leser.csv
+M;HRCQ;Zweig;Mathematische Methoden;Mathematical methods;008;
+F01;M;Familie;Mengenlehre;Set theory;008;Methoden.csv
+M01;F01;Methode;Stützmenge;Support set;Mengenlehre;Methoden.csv
+F02;M;Familie;Geometrie;Geometry;008;Methoden.csv
+M02;F02;Methode;Kartesische Punkte;Cartesian points;Geometrie;Methoden.csv
+M19;F02;Methode;Randquader;Bounding box;Geometrie;Methoden.csv
+M20;F02;Methode;Schalen um die Mitte;Centred shells;Geometrie;Methoden.csv
+F03;M;Familie;Logik;Logic;008;Methoden.csv
+M03;F03;Methode;Boolesche Normalform;Boolean normal form;Logik;Methoden.csv
+M04;F03;Methode;Grad bis drei;Degree at most three;Logik;Methoden.csv
+M08;F03;Methode;Gesamtparität;Total parity;Logik;Methoden.csv
+F04;M;Familie;Arithmetik;Arithmetic;008;Methoden.csv
+M05;F04;Methode;Ziffern zur Basis zwölf;Base twelve digits;Arithmetik;Methoden.csv
+M06;F04;Methode;Eine Zwölferstelle;One base twelve digit;Arithmetik;Methoden.csv
+F05;M;Familie;Kombinatorik;Combinatorics;008;Methoden.csv
+M07;F05;Methode;Belegungszahl;Population count;Kombinatorik;Methoden.csv
+F06;M;Familie;Ordnung;Order;008;Methoden.csv
+M09;F06;Methode;Abwärtshülle;Downward closure;Ordnung;Methoden.csv
+M10;F06;Methode;Kumulative Tafel;Cumulative array;Ordnung;Methoden.csv
+F07;M;Familie;Projektion;Projection;008;Methoden.csv
+M11;F07;Methode;X-Linien;X lines;Projektion;Methoden.csv
+M12;F07;Methode;Y-Linien;Y lines;Projektion;Methoden.csv
+M13;F07;Methode;Z-Linien;Z lines;Projektion;Methoden.csv
+M14;F07;Methode;Drei Ansichten;Three projections;Projektion;Methoden.csv
+M15;F07;Methode;Drei Schatten;Three silhouettes;Projektion;Methoden.csv
+F08;M;Familie;Momentenrechnung;Moments;008;Methoden.csv
+M16;F08;Methode;Zusatzmoment;Extra moment;Momentenrechnung;Methoden.csv
+M17;F08;Methode;Masse und erste Momente;Mass and first moments;Momentenrechnung;Methoden.csv
+F09;M;Familie;Tensorrechnung;Tensors;008;Methoden.csv
+M18;F09;Methode;Drei Matrixränge;Three matrix ranks;Tensorrechnung;Methoden.csv
+F10;M;Familie;Metrik;Metrics;008;Methoden.csv
+M21;F10;Methode;Paarabstände;Pair distances;Metrik;Methoden.csv
+F11;M;Familie;Symmetrie;Symmetry;008;Methoden.csv
+M22;F11;Methode;Drehbahn;Rotation orbit;Symmetrie;Methoden.csv
+M23;F11;Methode;Translationsbahn;Translation orbit;Symmetrie;Methoden.csv
+F12;M;Familie;Spektren;Spectra;008;Methoden.csv
+M24;F12;Methode;Komplexe Fourierwerte;Complex Fourier data;Spektren;Methoden.csv
+M25;F12;Methode;Fourierleistungen;Fourier powers;Spektren;Methoden.csv
+M26;F12;Methode;Walsh-Werte;Walsh data;Spektren;Methoden.csv
+M27;F12;Methode;Walsh-Leistungen;Walsh powers;Spektren;Methoden.csv
+F13;M;Familie;Graphen;Graphs;008;Methoden.csv
+M28;F13;Methode;Gerichtete Differenzen;Directed differences;Graphen;Methoden.csv
+M29;F13;Methode;Kantenwechsel;Edge changes;Graphen;Methoden.csv
+F14;M;Familie;Messung;Measurement;008;Methoden.csv
+M30;F14;Methode;Ortsanker;Site anchor;Messung;Methoden.csv
+M31;F14;Methode;Dreierparität;Three-site parity;Messung;Methoden.csv
+F15;M;Familie;Operatoren;Operators;008;Methoden.csv
+M32;F15;Methode;Graph-Laplace;Graph Laplacian;Operatoren;Methoden.csv
+M33;F15;Methode;Nachbarsummen;Neighbour sums;Operatoren;Methoden.csv
+F16;M;Familie;Topologie;Topology;008;Methoden.csv
+M34;F16;Methode;Komponenten und Zyklen;Components and cycles;Topologie;Methoden.csv
+M35;F16;Methode;Komponentengrößen;Component sizes;Topologie;Methoden.csv
+F17;M;Familie;Mengenoperationen;Set operations;008;Methoden.csv
+M36;F17;Methode;Erweiterung um eine Kante;One-edge dilation;Mengenoperationen;Methoden.csv
+F18;M;Familie;Optimierung;Optimisation;008;Methoden.csv
+M37;F18;Methode;Abstandsminimum;Distance minimum;Optimierung;Methoden.csv
+F19;M;Familie;Folgen;Sequences;008;Methoden.csv
+M38;F19;Methode;Lauflängen;Run lengths;Folgen;Methoden.csv
+M39;F19;Methode;Präfixsummen;Prefix sums;Folgen;Methoden.csv
+M40;F19;Methode;Ring-Nachbarsummen;Cyclic adjacent sums;Folgen;Methoden.csv
+F20;M;Familie;Statistik;Statistics;008;Methoden.csv
+M41;F20;Methode;Übergangshäufigkeiten;Transition counts;Statistik;Methoden.csv
+F21;M;Familie;Wahrscheinlichkeit;Probability;008;Methoden.csv
+M42;F21;Methode;Bedingte Häufigkeiten;Conditional frequencies;Wahrscheinlichkeit;Methoden.csv
+F22;M;Familie;Differenzen;Differences;008;Methoden.csv
+M43;F22;Methode;Zweite Differenzen;Second differences;Differenzen;Methoden.csv
+F23;M;Familie;Verzweigung;Branching;008;Methoden.csv
+M44;F23;Methode;Erster Zweig;First branch;Verzweigung;Methoden.csv
+M45;F23;Methode;Zweiter Zweig;Second branch;Verzweigung;Methoden.csv
+M46;F23;Methode;Paarhäufigkeiten;Pair histogram;Verzweigung;Methoden.csv
+F24;M;Familie;Takt;Phase;008;Methoden.csv
+M47;F24;Methode;Zwölf Taktklassen;Twelve phase classes;Takt;Methoden.csv
+F25;M;Familie;Dynamik;Dynamics;008;Methoden.csv
+M48;F25;Methode;Erste Zustandsänderung;First state change;Dynamik;Methoden.csv
+D4;HRCQ;Zweig;Verlauf;History;015;
+set;D4;Modus;Menge;Set;D4;Anwendung/hrcq15.py
+order;D4;Modus;Folge;Sequence;D4;Anwendung/hrcq15.py
+tree;D4;Modus;Baum;Tree;D4;Anwendung/hrcq15.py
+set_id;D4;Modus;Menge mit Namen;Named set;D4;Anwendung/hrcq15.py
+order_id;D4;Modus;Folge mit Namen;Named sequence;D4;Anwendung/hrcq15.py
+tree_id;D4;Modus;Baum mit Namen;Named tree;D4;Anwendung/hrcq15.py
+L;HRCQ;Zweig;Schreibvorlagen;Writing templates;015;
+core.en;L;Vorlage;English;English;v1 · ltr;Anwendung/Sprachen.json
+core.es;L;Vorlage;Español;Español;v1 · ltr;Anwendung/Sprachen.json
+core.fr;L;Vorlage;Français;Français;v1 · ltr;Anwendung/Sprachen.json
+core.pt;L;Vorlage;Português;Português;v1 · ltr;Anwendung/Sprachen.json
+core.ru;L;Vorlage;Русский;Русский;v1 · ltr;Anwendung/Sprachen.json
+core.zh;L;Vorlage;中文;中文;v1 · ltr;Anwendung/Sprachen.json
+core.ja;L;Vorlage;日本語;日本語;v1 · ltr;Anwendung/Sprachen.json
+core.ar;L;Vorlage;العربية;العربية;v1 · rtl;Anwendung/Sprachen.json
+core.hi;L;Vorlage;हिन्दी;हिन्दी;v1 · ltr;Anwendung/Sprachen.json
+core.de;L;Vorlage;Deutsch;Deutsch;v1 · ltr;Anwendung/Sprachen.json
+A;HRCQ;Zweig;Umsetzung und Austausch;Implementations and interchange;015;
+Python;A;Programm;Python;Python;set,order,tree,set_id,order_id,tree_id;Anwendung/hrcq15.py
+JS;A;Programm;JavaScript;JavaScript;set,order,tree,set_id,order_id,tree_id;Anwendung/hrcq15.js
+C11;A;Programm;C11;C11;order;Anwendung/order15.c
+JSON;A;Format;JSON;JSON;set,order,tree,set_id,order_id,tree_id;Anwendung/hrcq15.py

@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Language Tree · Three return questions</title>
+<style>
+:root{--ink:#1f2429;--blue:#193c60;--muted:#475461;--line:#b3bfc9;--paper:#fdfbf5;--shade:#e9eff3;--warn:#7f300d}
+*{box-sizing:border-box}
+body{max-width:980px;margin:0 auto;padding:20px 46px 36px;background:var(--paper);color:var(--ink);font:1.16rem/1.48 Georgia,'Times New Roman',serif}
+header,footer,.small,nav,label,button,select,.cap,th,caption,.state,summary{font:normal .88rem/1.45 system-ui,sans-serif}
+header,footer,nav,.controls,header div{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header,footer{justify-content:space-between;border-bottom:1px solid var(--blue);padding-bottom:10px}
+header span,.cap{font-weight:600;letter-spacing:.065em;color:var(--blue)}
+footer{border-top:1px solid var(--blue);border-bottom:0;padding:14px 0 0;margin-top:22px;color:var(--muted)}
+main{display:block}
+h1,h2,h3{color:var(--blue);font-weight:normal;line-height:1.18}
+h1{font-size:clamp(2rem,4.2vw,2.9rem);text-align:center;letter-spacing:-.02em;margin:.48em 0 .22em}
+h2{font-size:1.5rem;margin:.28em 0 .45em}
+h3{font-size:1.28rem;margin:1.05em 0 .4em}
+p{margin:.5em 0}
+.intro{text-align:center;max-width:66ch;margin:.4em auto 1.15em}
+button,select{cursor:pointer;border:1px solid #7d8f9e;border-radius:0;color:var(--blue);background:var(--paper);padding:.38em .7em;min-height:36px}
+button:disabled{opacity:.55;cursor:default}
+button:hover:enabled,select:hover{background:var(--shade)}
+button[aria-pressed=true],button[aria-pressed=true]:hover{background:var(--blue);color:white}
+button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #a34916;outline-offset:3px}
+nav{display:grid;grid-template-columns:1fr auto;align-items:end;gap:12px;border-top:1px solid var(--blue);padding:14px 0 18px}
+nav label{display:block;min-width:0;color:var(--muted)}
+nav select{display:block;width:100%;max-width:100%;margin-top:5px;font-size:.95rem;text-overflow:ellipsis}
+select,button{font-variant-numeric:tabular-nums}
+.controls{flex-wrap:nowrap}
+a,summary{color:var(--blue);text-underline-offset:.2em}
+summary{cursor:pointer;font-size:.95rem}
+code,.number{font:normal .94em/1.5 'DejaVu Sans Mono',Consolas,monospace;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#inputs{display:block;padding:.28em 0 .28em .8em;border-left:2px solid var(--blue);color:var(--blue);font-size:.92rem;white-space:pre-wrap}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:14px 0 8px}
+caption{text-align:left;color:var(--muted);padding:0 0 5px}
+th,td{border-bottom:1px solid var(--line);padding:.54em .72em;vertical-align:middle;text-align:left}
+th{font-weight:600;color:var(--blue)}
+thead th{border-block:1px solid var(--blue)}
+tbody tr:last-child>*{border-bottom-color:var(--blue)}
+td.joint,th.joint{background:var(--shade)}
+.state{display:inline;color:var(--ink);padding-left:.6em}
+.bad,.bad .state{color:var(--warn)}
+.small{color:var(--muted)}
+#conclusion{margin:.9em 0 .4em}
+#outcome{font-style:italic}
+.result{display:grid;grid-template-columns:minmax(0,1fr) 212px;gap:0 34px}
+.result>div{min-width:0}
+aside{padding:.1em 0 .5em;border-top:1px solid var(--line)}
+aside h3{margin-top:.64em}
+aside p{font-size:1.04rem;line-height:1.43}
+dl{margin:.35em 0 .75em}
+dt{display:block;font:600 .85rem/1.35 system-ui,sans-serif;color:var(--blue);padding:.56em 0 .25em}
+dd{display:block;font-size:.99em;overflow-wrap:anywhere;margin:0}
+dd+dd{margin-top:.18em}
+details{border-top:1px solid var(--line);padding-top:12px;margin:15px 0 2px}
+details p{max-width:78ch;font-size:1.04rem}
+.overview th,.overview td{padding:.45em .5em}
+.overview td{font-size:.9rem}
+.overview button{min-height:29px;font-size:.87rem;padding:.13em .48em}
+.overview tr.selected{background:var(--shade)}
+.hiddenText,.skip:not(:focus){position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+@media (max-width:820px){
+ body{padding:16px 21px}
+ .result{display:block}
+ aside{margin-top:16px}
+}
+@media (max-width:595px){
+ body{font-size:1.05rem;padding:12px 14px}
+ nav{grid-template-columns:minmax(0,1fr);gap:8px}
+ .controls{justify-content:space-between}
+ th,td{padding:.48em .33em;overflow-wrap:anywhere}
+ th,.state,.small,.cap,caption{font-size:.81rem}
+ .state{display:block;padding:0}
+ h2{font-size:1.32rem}
+ .overview td,.overview th{font-size:.78rem;padding:.38em .27em}
+}
+@page{size:A4;margin:16mm 18mm}
+@media print{
+ body{font-size:11pt;color:black;background:white;max-width:none;padding:0}
+ header div,nav,details,.skip,.hiddenText{display:none}
+ .result{display:block}
+ h1{font-size:24pt}
+ aside,table,dl{break-inside:avoid}
+ aside{margin-top:12pt}
+ section{break-inside:avoid}
+ h2,h3{break-after:avoid}
+ .small,caption,th,.cap,header,footer,.state{font-size:9pt}
+}
+
+:root{--ink:#172731;--blue:#18374a;--quiet:#475665;--muted:#475665;--rust:#8f442b;--warn:#8f442b;--paper:#fdfbf5;--shade:#eaf0f0}
+body{max-width:1000px;padding:24px 42px 36px;background:var(--paper);color:var(--ink)}
+button{cursor:pointer}
+a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:.2em}
+a:focus-visible,button:focus-visible{outline:2px solid var(--rust);outline-offset:3px}
+header{color:var(--blue);border-bottom-color:var(--blue);padding:0 0 11px}
+.lab-links{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 26px;padding:12px 0 10px;border:0;font:normal .88rem/1.5 system-ui,sans-serif}
+.lab-links a{padding:.15em 0;white-space:nowrap}
+.lab-links [aria-current=page]{font-weight:650;text-decoration:none;color:var(--rust)}
+.lab-links [aria-current=page]:hover{text-decoration:underline}
+.lab-scope{font:normal .93rem/1.5 system-ui,sans-serif;color:var(--muted);max-width:79ch;margin:1.15em auto;padding:.4em 0 .4em 1em;border-left:2px solid var(--rust)}
+.lab-scope p{margin:0}
+.skip-link:not(:focus){position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.scope-tags{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:.85em}
+.scope-tags select{font:1rem/1.4 monospace;color:var(--blue);background:var(--paper);min-height:36px;border:1px solid #76929d;padding:.24em .44em}
+@media(max-width:700px){body{padding:14px}.lab-links{gap:4px 15px}.lab-links a{font-size:.82rem}}
+@media print{body{padding:0;background:white;max-width:none}.lab-links,.skip-link{display:none}.lab-scope{font-size:9pt;break-inside:avoid}}
+</style>
+</head>
+<body>
+<a id="skip" class="skip" href="#caseTitle">Skip to the result</a>
+<header><span id="running">HRC-Q · THE LANGUAGE TREE</span><div><button id="en" type="button" lang="en" aria-pressed="true">English</button><button id="de" type="button" lang="de" aria-pressed="false">Deutsch</button></div></header>
+<nav id="links" class="lab-links" aria-label="Activities"><a id="lab0" href="index.html">1 · Order</a><a id="lab1" href="returns.html" aria-current="page">2 · Three returns</a><a id="lab2" href="measurements.html">3 · Measurements</a></nav>
+<main>
+<h1 id="heading">Three return questions</h1>
+<p class="intro" id="intro"></p>
+<noscript>This offline reader requires JavaScript. Diese lokale Ansicht benötigt JavaScript.</noscript>
+<nav id="navigation">
+<label for="caseSelect"><span id="caseLabel"></span><select id="caseSelect"></select></label>
+<div class="controls"><button id="prev" type="button"></button><button id="next" type="button"></button></div>
+</nav>
+<div class="hiddenText" id="spoken" role="status" aria-atomic="true"></div>
+<article aria-labelledby="caseTitle">
+<div class="cap" id="position"></div>
+<h2 tabindex="-1" id="caseTitle"></h2>
+<code id="inputs"></code>
+<div class="result">
+<div>
+<table aria-describedby="countMeaning">
+<caption id="caption"></caption>
+<thead><tr><th id="level" scope="col"></th><th id="local" scope="col"></th><th id="joint" scope="col" class="joint"></th></tr></thead>
+<tbody id="projection"></tbody>
+</table>
+<p class="small" id="countMeaning"></p>
+<p id="conclusion"></p>
+<p id="outcome"></p>
+<p id="note"></p>
+</div>
+<aside aria-labelledby="examplesTitle"><h3 id="examplesTitle"></h3><div id="examples"></div><p class="small" id="witnessNote"></p></aside>
+</div>
+</article>
+<details id="help"><summary id="helpTitle"></summary><div id="helpText"></div></details>
+<details id="index"><summary id="allTitle"></summary><div id="all"></div></details>
+</main>
+<footer><span>Daniel Bauer · HRC-Q</span><span id="edition"></span></footer>
+<script>
+'use strict';
+const examples=[{"id": "T01", "en": "The example from the book", "de": "Das Beispiel aus dem Buch", "note_en": "Three intact readings and the repaired rank determine 0330 ⊕ 000F. Both earlier readers fit the current packet.", "note_de": "Drei intakte Ablesungen und der reparierte Rang ergeben 0330 ⊕ 000F. Beide früheren Leser passen zum aktuellen Paket.", "inputs": "033F · ?00110 → 01 · {S00, S05} → M09", "stage": [1, 1, 2], "joint": [1, 1, 2], "cases": 2, "conflict": "none", "claim": "missing", "word": ["033F"], "construction": ["0330 ⊕ 000F"], "route": ["S00 → M09", "S05 → M09"]}, {"id": "T02", "en": "A claim without a witness", "de": "Angabe ohne Gegenbeleg", "note_en": "A fallible declaration of S05 alone cannot establish that S05 was used. The earlier reader could have been S00.", "note_de": "Das Wegfeld nennt S05. Wenn dieses Feld fehlerhaft sein darf, bleibt auch S00 möglich.", "inputs": "033F · 01 · S05? → M09", "stage": [1, 1, 2], "joint": [1, 1, 2], "cases": 2, "conflict": "none", "claim": "unconfirmed", "word": ["033F"], "construction": ["0330 ⊕ 000F"], "route": ["S00 → M09", "S05 → M09"]}, {"id": "T03", "en": "Accept the declaration as given", "de": "Angabe als Vorgabe übernehmen", "note_en": "This is a conditional reading. The caller requires the declared S05 route. The declaration itself is not verified.", "note_de": "Der Prüfer verlangt hier den angegebenen Weg über S05. Diese Eindeutigkeit hängt von der Vorgabe ab. Die Angabe selbst bleibt ungeprüft.", "inputs": "033F · 01 · S05! → M09", "stage": [1, 1, 1], "joint": [1, 1, 1], "cases": 1, "conflict": "none", "claim": "unconfirmed", "word": ["033F"], "construction": ["0330 ⊕ 000F"], "route": ["S05 → M09"]}, {"id": "T04", "en": "Trust a separate observation", "de": "Unabhängige Beobachtung verwenden", "note_en": "The trusted observation says S00. The declaration S05 disagrees. We report that conflict and retain the evidence-based result.", "note_de": "Der als zuverlässig vorausgesetzte Beleg nennt S00. Die Angabe S05 widerspricht ihm. Die Zuordnung folgt hier dem Beleg.", "inputs": "033F · 01 · S05? / S00! → M09", "stage": [1, 1, 1], "joint": [1, 1, 1], "cases": 1, "conflict": "none", "claim": "contradicted", "word": ["033F"], "construction": ["0330 ⊕ 000F"], "route": ["S00 → M09"]}, {"id": "T05", "en": "Require both statements to agree", "de": "Beide Angaben verbindlich machen", "note_en": "The two path claims cannot both hold. The word and construction were determined before this condition was applied.", "note_de": "Die geforderten Vorgänger S00 und S05 widersprechen einander. Vor dieser Bedingung waren Wort und Konstruktion eindeutig.", "inputs": "033F · 01 · S05! / S00! → M09", "stage": [1, 1, 0], "joint": [0, 0, 0], "cases": 0, "conflict": "route", "claim": "contradicted", "word": [], "construction": [], "route": []}, {"id": "T06", "en": "A missing history rank", "de": "Fehlender Rang der Konstruktion", "note_en": "Four shortest ordered pairs and two earlier readers give eight triples. Neither reader determines the original order.", "note_de": "Vier kürzeste geordnete Paare und zwei frühere Leser ergeben acht Tripel. Keiner der Leser bestimmt die ursprüngliche Reihenfolge.", "inputs": "033F · {00, 01, 10, 11} · {S00, S05} → M09", "stage": [1, 4, 2], "joint": [1, 4, 2], "cases": 8, "conflict": "none", "claim": "missing", "word": ["033F"], "construction": ["000F ⊕ 0330", "0330 ⊕ 000F"], "route": ["S00 → M09", "S05 → M09"]}, {"id": "T07", "en": "The rank contradicts the expression", "de": "Rang und Ausdruck widersprechen sich", "note_en": "Rank 00 reverses the printed order. Both orders give 033F. The conflict first appears in the construction.", "note_de": "Rang 00 kehrt die gedruckte Folge um. Beide Folgen ergeben 033F. Der erste Widerspruch liegt bei der Konstruktion.", "inputs": "033F · 00 · 0330 ⊕ 000F", "stage": [1, 0, 0], "joint": [0, 0, 0], "cases": 0, "conflict": "construction", "claim": "missing", "word": [], "construction": [], "route": []}, {"id": "T08", "en": "Conflicting readings", "de": "Widersprüchliche Ablesungen", "note_en": "The same reader and phase cannot have two required values. There is no admissible starting word.", "note_de": "Derselbe Leser kann in derselben Phase keine zwei verschiedenen Pflichtwerte liefern. Bereits die Wortmenge ist leer.", "inputs": "S00[0] = 033F ∧ S00[0] = 0000", "stage": [0, 0, 0], "joint": [0, 0, 0], "cases": 0, "conflict": "word", "claim": "missing", "word": [], "construction": [], "route": []}, {"id": "T09", "en": "The four-word class", "de": "Die Viererklasse", "note_en": "Four legal D4 words share both records. Each has twelve shortest ordered pairs. Two routes are allowed per pair.", "note_de": "Vier zulässige D4-Wörter teilen beide Reihen. Jedes hat zwölf kürzeste geordnete Paare. Pro Paar sind zwei Wege zugelassen.", "inputs": "S00[0…5] + M09[0…5] · {S00, S05} → M09", "stage": [4, 48, 2], "joint": [4, 48, 2], "cases": 96, "conflict": "none", "claim": "missing", "word": ["33A5", "35A3"], "construction": ["0069 ⊕ 33CC", "0069 ⊕ 35CA"], "route": ["S00 → M09", "S05 → M09"]}, {"id": "T10", "en": "Only the route is known", "de": "Nur der Weg steht fest", "note_en": "A verified earlier reader by itself need not identify the word or the construction.", "note_de": "Der bestätigte frühere Leser legt für sich weder das Wort noch die Konstruktion fest.", "inputs": "S00[0…5] + M09[0…5] · S00! → M09", "stage": [4, 48, 1], "joint": [4, 48, 1], "cases": 48, "conflict": "none", "claim": "missing", "word": ["33A5", "35A3"], "construction": ["0069 ⊕ 33CC", "0069 ⊕ 35CA"], "route": ["S00 → M09"]}, {"id": "T11", "en": "One more reading", "de": "Eine Ablesung mehr", "note_en": "The rotated XY reading identifies 53C5. The same word can be produced by twelve different ordered pairs.", "note_de": "Die gedrehte XY-Ablesung bestimmt 53C5. Zwölf verschiedene geordnete Paare erzeugen dasselbe Wort.", "inputs": "S00 + M09 · S14[0] = 53C5", "stage": [1, 12, 2], "joint": [1, 12, 2], "cases": 24, "conflict": "none", "claim": "missing", "word": ["53C5"], "construction": ["0069 ⊕ 53AC", "0096 ⊕ 5353"], "route": ["S00 → M09", "S05 → M09"]}, {"id": "T12", "en": "Read the local rank", "de": "Lokalen Rang auslesen", "note_en": "The four-bit rank selects the first construction of 53C5. It gives no evidence about the first reader.", "note_de": "Der vierstellige Rang wählt die erste Konstruktion von 53C5. Über den ersten Leser sagt er nichts aus.", "inputs": "S14[0] = 53C5 · 0000 · {S00, S05} → M09", "stage": [1, 1, 2], "joint": [1, 1, 2], "cases": 2, "conflict": "none", "claim": "missing", "word": ["53C5"], "construction": ["0069 ⊕ 53AC"], "route": ["S00 → M09", "S05 → M09"]}, {"id": "T13", "en": "All three levels agree", "de": "Alle drei Ebenen sind bestimmt", "note_en": "Here the word, the ordered pair and the earlier reader are fixed separately.", "note_de": "Hier sind das Wort, das geordnete Paar und der frühere Leser jeweils bestimmt.", "inputs": "S14[0] = 53C5 · 0000 · S00! → M09", "stage": [1, 1, 1], "joint": [1, 1, 1], "cases": 1, "conflict": "none", "claim": "missing", "word": ["53C5"], "construction": ["0069 ⊕ 53AC"], "route": ["S00 → M09"]}, {"id": "T14", "en": "A combined rank works backwards", "de": "Ein gemeinsamer Rang wirkt zurück", "note_en": "Two preceding words occupy ranks 0 to 23. Rank 24 is the first history of 53C5. No S14 reading is used.", "note_de": "Zwei frühere Wörter belegen die Ränge 0 bis 23. Rang 24 bezeichnet die erste Folge zu 53C5. Hier wird keine S14-Ablesung verwendet.", "inputs": "S00 + M09 · 011000 = 24 · S00! → M09", "stage": [4, 1, 1], "joint": [1, 1, 1], "cases": 1, "conflict": "none", "claim": "missing", "word": ["53C5"], "construction": ["0069 ⊕ 53AC"], "route": ["S00 → M09"]}, {"id": "T15", "en": "Another word of the class", "de": "Ein anderes Wort der Klasse", "note_en": "The expression yields 33A5, which fails the additional reading. The two full records alone could not have ruled it out.", "note_de": "Der Ausdruck liefert 33A5. Das widerspricht der Zusatzablesung. Die beiden vollständigen Reihen allein hätten ihn zugelassen.", "inputs": "S14[0] = 53C5 · 0069 ⊕ 33CC", "stage": [1, 0, 0], "joint": [0, 0, 0], "cases": 0, "conflict": "construction", "claim": "missing", "word": [], "construction": [], "route": []}, {"id": "T16", "en": "The convention is missing", "de": "Die Ordnungsregel fehlt", "note_en": "Rank 01 means different pairs under set-first and lexicographic ordering. Both pairs give 5005.", "note_de": "Rang 01 bezeichnet bei Gruppierung nach Mengen und bei lexikographischer Sortierung verschiedene Paare. Beide ergeben 5005.", "inputs": "5005 · 01 · {HRCQ-015.1, lex} · S00! → M09", "stage": [1, 2, 1], "joint": [1, 2, 1], "cases": 2, "conflict": "none", "claim": "missing", "word": ["5005"], "construction": ["0AA0 ⊕ 5AA5", "5555 ⊕ 0550"], "route": ["S00 → M09"]}, {"id": "T17", "en": "The catalogue order", "de": "Die Katalogreihenfolge", "note_en": "Version 015 lists both permutations of the first unordered set together. The same pair has rank 10 in lexicographic order.", "note_de": "Version 015 stellt beide Anordnungen der ersten Menge nebeneinander. Dasselbe Paar trägt in der lexikographischen Folge den Rang 10.", "inputs": "5005 · 01 · HRCQ-015.1 · S00! → M09", "stage": [1, 1, 1], "joint": [1, 1, 1], "cases": 1, "conflict": "none", "claim": "missing", "word": ["5005"], "construction": ["5555 ⊕ 0550"], "route": ["S00 → M09"]}, {"id": "T18", "en": "Copying the rank fails", "de": "Bloßes Kopieren des Rangs scheitert", "note_en": "Under lexicographic order rank 01 names 0AA0 ⊕ 5AA5. It cannot certify the prescribed expression.", "note_de": "Lexikographisch bezeichnet Rang 01 die Folge 0AA0 ⊕ 5AA5. Die festgelegte Folge ist damit unvereinbar.", "inputs": "5005 · 01 · lex · 5555 ⊕ 0550", "stage": [1, 0, 0], "joint": [0, 0, 0], "cases": 0, "conflict": "construction", "claim": "missing", "word": [], "construction": [], "route": []}, {"id": "T19", "en": "A conflict between levels", "de": "Widerspruch zwischen den Ebenen", "note_en": "In this illustrative register only rank 00 uses S05. Rank 01 and S05 both exist, but never together.", "note_de": "Im angenommenen Beispielregister verwendet nur Rang 00 den Leser S05. Rang 01 und S05 kommen beide vor, aber nie gemeinsam.", "inputs": "033F · 01 · S05! → M09 · {01↔S00, 00↔S05}", "stage": [1, 1, 0], "joint": [0, 0, 0], "cases": 0, "conflict": "link", "claim": "missing", "word": [], "construction": [], "route": []}, {"id": "T20", "en": "A route identifies the pair", "de": "Der Weg bestimmt das Paar", "note_en": "The same explicit register now resolves the missing rank to 00. This needs the stated link between pair and route.", "note_de": "Dieselbe feste Zuordnung bestimmt den fehlenden Rang als 00. Das folgt nur aus dieser ausdrücklich angenommenen Bindung.", "inputs": "033F · S05! → M09 · {01↔S00, 00↔S05}", "stage": [1, 4, 1], "joint": [1, 1, 1], "cases": 1, "conflict": "none", "claim": "missing", "word": ["033F"], "construction": ["000F ⊕ 0330"], "route": ["S05 → M09"]}, {"id": "T21", "en": "Same readers, different order", "de": "Gleiche Leser in anderer Reihenfolge", "note_en": "The last reader and even the set of preceding readers are fixed. The order of the first two is still unknown.", "note_de": "Sowohl der letzte Leser als auch die Menge der beiden früheren Leser stehen fest. Ihre Reihenfolge ist weiterhin offen.", "inputs": "033F · 01 · {S00 → S05, S05 → S00} → M09", "stage": [1, 1, 2], "joint": [1, 1, 2], "cases": 2, "conflict": "none", "claim": "missing", "word": ["033F"], "construction": ["0330 ⊕ 000F"], "route": ["S00 → S05 → M09", "S05 → S00 → M09"]}, {"id": "T22", "en": "A reliable position in the route", "de": "Eine belegte Stelle im Weg", "note_en": "Among the two permitted permutations only one starts with S00. The gap retains its position.", "note_de": "Von den zwei erlaubten Anordnungen beginnt nur eine mit S00. Die Lücke behält ihre Position.", "inputs": "033F · 01 · S00! → ? → M09", "stage": [1, 1, 1], "joint": [1, 1, 1], "cases": 1, "conflict": "none", "claim": "missing", "word": ["033F"], "construction": ["0330 ⊕ 000F"], "route": ["S00 → S05 → M09"]}, {"id": "T23", "en": "A deleted position changes the frame", "de": "Eine entfernte Position ändert den Rahmen", "note_en": "A two-position record does not fit the specified three-position frame. An explicit gap would have been accepted.", "note_de": "Zwei Einträge passen nicht zum festgelegten Dreierrahmen. Eine markierte Lücke hätte die Position erhalten.", "inputs": "033F · 01 · S00 → M09 · 2 ≠ 3", "stage": [1, 1, 0], "joint": [0, 0, 0], "cases": 0, "conflict": "route", "claim": "missing", "word": [], "construction": [], "route": []}, {"id": "T24", "en": "All 24 earlier readers", "de": "Alle 24 möglichen Vorgänger", "note_en": "For this fixed word and pair, all 24 permitted earlier readers can produce the same M09 packet after the prior route is removed.", "note_de": "Bei festem Wort und Paar können alle 24 zugelassenen Vorgänger nach Entfernen des Wegfelds dasselbe M09-Paket liefern.", "inputs": "033F · 01 · {S00 … S23} → M09", "stage": [1, 1, 24], "joint": [1, 1, 24], "cases": 24, "conflict": "none", "claim": "missing", "word": ["033F"], "construction": ["0330 ⊕ 000F"], "route": ["S00 → M09", "S01 → M09"]}, {"id": "T25", "en": "Outside the construction catalogue", "de": "Außerhalb des Konstruktionskatalogs", "note_en": "05A5 is a valid measurement word in the full block. Its D4 syndrome is nonzero, so there is no D4 construction.", "note_de": "05A5 ist im vollständigen Messraum ein zulässiges Wort. Der D4-Prüfwert ist ungleich null, deshalb gibt es hier keine D4-Konstruktion.", "inputs": "M01[0] = 05A5 · D4", "stage": [0, 0, 0], "joint": [0, 0, 0], "cases": 0, "conflict": "word", "claim": "missing", "word": [], "construction": [], "route": []}, {"id": "T26", "en": "Duplicates are harmless", "de": "Mehrfache Einträge zählen einmal", "note_en": "Three copies of the same route describe only one route. Its uniqueness is conditional on this restricted catalogue.", "note_de": "Drei Kopien desselben Weges bezeichnen einen einzigen Weg. Die Eindeutigkeit gilt innerhalb dieses eingeschränkten Katalogs.", "inputs": "033F · 01 · {S00 → M09} × 3", "stage": [1, 1, 1], "joint": [1, 1, 1], "cases": 1, "conflict": "none", "claim": "missing", "word": ["033F"], "construction": ["0330 ⊕ 000F"], "route": ["S00 → M09"]}];
+
+function labLinks(l){
+ const de=l==='de';
+ const anchors=['index','returns','measurements'];
+ const labels=de?['1 · Reihenfolge','2 · Drei Rückfragen','3 · Messstellen']:['1 · Order','2 · Three returns','3 · Measurements'];
+ document.getElementById('links').setAttribute('aria-label',de?'Übungen':'Activities');
+ anchors.forEach((slug,i)=>{
+  const a=document.getElementById('lab'+i);
+  a.textContent=labels[i];
+  a.setAttribute('href',slug+'.html'+(de?'?lang=de':''))
+ });
+}
+const startLanguage=typeof location!=='undefined'&&location.search==='?lang=de'?'de':'en';
+const $=id=>document.getElementById(id);
+let language='en',position=0;
+const t=(a,b)=>language==='en'?a:b;
+const text=(id,value)=>{$(id).textContent=value};
+const escapeText=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const number=n=>n.toLocaleString(t('en-GB','de-DE'));
+const names=()=>[t('Word','Wort'),t('Construction','Konstruktion'),t('Route','Weg')];
+const kinds=['word','construction','route'];
+function status(n){return n===0?t('incompatible','unvereinbar'):n===1?t('unique','eindeutig'):t('ambiguous','mehrdeutig')}
+function cell(n,cls=''){
+ return '<td class="'+cls+(n===0?' bad':'')+'"><span class="number">'+number(n)+'</span><span class="state">'+status(n)+'</span></td>'
+}
+function describe(x){
+ if(x.cases===0){
+  return ({
+   word:t('No word meets the measurement and domain conditions.','Kein Wort erfüllt die Vorgaben für die Messung und den zugelassenen Bereich.'),
+   construction:t('The construction conditions exclude every remaining word.','Die Vorgaben für die Konstruktion schließen alle verbliebenen Wörter aus.'),
+   route:t('No permitted route satisfies the remaining evidence.','Kein zugelassener Weg erfüllt die übrigen Angaben.'),
+   link:t('The conditions cannot be satisfied together by any permitted triple.','Kein zugelassenes Tripel erfüllt alle Bedingungen zugleich.')
+  })[x.conflict]||t('No triple satisfies all conditions.','Kein Tripel erfüllt alle Bedingungen.')
+ }
+ if(x.joint[0]>1)return t('Several starting words remain possible.','Mehrere Ausgangswörter bleiben möglich.');
+ if(x.joint[1]>1)return t('The word is determined. Several constructions still produce it.','Das Wort steht fest. Mehrere Konstruktionen führen zu diesem Wort.');
+ if(x.joint[2]>1)return t('The word and construction are determined. The original route remains ambiguous.','Wort und Konstruktion stehen fest. Der ursprüngliche Weg bleibt mehrdeutig.');
+ return t('These conditions identify one word, one construction and one route within the stated catalogue.','Unter diesen Bedingungen sind im festgelegten Katalog Wort, Konstruktion und Weg eindeutig.')
+}
+function overview(){
+ const labels=names();
+ const rows=examples.map((x,i)=>'<tr'+(i===position?' class="selected"':'')+'><th scope="row"><button type="button" data-choice="'+i+'" aria-label="'+escapeText(x.id+' '+x[language])+'"'+(i===position?' aria-current="true"':'')+'>'+escapeText(x.id)+'</button></th>'+x.joint.map(n=>'<td>'+number(n)+'</td>').join('')+'<td>'+number(x.cases)+'</td></tr>').join('');
+ $('all').innerHTML='<table class="overview"><caption>'+t('Joint counts. Choose a case number to read the calculation.','Gesamtprüfung. Die Fallnummer öffnet die zugehörige Auswertung.')+'</caption><thead><tr>'+[t('Case','Fall'),...labels,t('Triples','Tripel')].map(k=>'<th scope="col">'+k+'</th>').join('')+'</tr></thead><tbody>'+rows+'</tbody></table>';
+}
+function choose(i){
+ if(!Number.isInteger(i)||i<0||i>=examples.length)return;
+ position=i;
+ const x=examples[i],labels=names();
+ $('caseSelect').value=String(i);
+ $('prev').disabled=i===0;$('next').disabled=i===examples.length-1;
+ text('position',t('CASE ','FALL ')+x.id+'   ·   '+(i+1)+t(' OF ',' VON ')+examples.length);
+ text('caseTitle',x[language]);
+ text('inputs',x.inputs);
+ $('projection').innerHTML=labels.map((label,j)=>'<tr><th scope="row">'+label+'</th>'+cell(x.stage[j])+cell(x.joint[j],'joint')+'</tr>').join('');
+ const conclusion=x.cases===0?t('No compatible triple.','Kein vereinbares Tripel.'):x.cases===1?t('One compatible triple.','Ein vereinbares Tripel.'):number(x.cases)+t(' compatible triples.',' vereinbare Tripel.');
+ text('conclusion',conclusion);
+ $('conclusion').className=x.cases===0?'bad':'';
+ text('outcome',describe(x));
+ text('note',x['note_'+language]);
+ if(x.cases){
+  text('examplesTitle',t('Surviving values','Verbleibende Werte'));
+  $('examples').innerHTML='<dl>'+kinds.map((k,j)=>'<dt>'+labels[j]+'</dt>'+x[k].slice(0,2).map(s=>'<dd><code>'+escapeText(s)+'</code></dd>').join('')).join('')+'</dl>';
+  text('witnessNote',t('Up to two examples per level. Values shown separately need not belong to the same triple.','Bis zu zwei Beispiele pro Ebene. Die einzeln gezeigten Werte müssen nicht zum selben Tripel gehören.'))
+ }else{
+  text('examplesTitle',t('Where the match fails','Wo der Abgleich scheitert'));
+  $('examples').innerHTML='';
+  text('witnessNote',t('No joint value survives. Earlier counts show what was still possible before the conflicting condition was applied.','In der Gesamtprüfung bleibt kein Wert übrig. Frühere Anzahlen zeigen, was vor der widersprüchlichen Bedingung noch möglich war.'))
+ }
+ text('spoken',x.id+'. '+x[language]+'. '+conclusion+' '+labels.map((n,j)=>n+' '+number(x.joint[j])+', '+status(x.joint[j])).join('. ')+'.');
+ overview();
+}
+function render(l){
+ labLinks(l);language=l;document.documentElement.lang=l;
+ for(const id of ['en','de'])$(id).setAttribute('aria-pressed',String(id===l));
+ document.title=t('The Language Tree · Three return questions','Der Sprachbaum · Drei Fragen zum Rückweg');
+ text('running',t('HRC-Q · THE LANGUAGE TREE','HRC-Q · DER SPRACHBAUM'));
+ text('heading',t('Three return questions','Drei Fragen zum Rückweg'));
+ text('intro',t('Which word was read? How was it constructed? Which route did it take?','Welches Wort wurde gelesen? Wie entstand es? Welchen Weg nahm es?'));
+ text('skip',t('Skip to the result','Zur Auswertung springen'));
+ $('navigation').setAttribute('aria-label',t('Case selection','Fallauswahl'));
+ text('caseLabel',t('Choose a checked example','Geprüftes Beispiel wählen'));
+ $('caseSelect').innerHTML=examples.map((x,i)=>'<option value="'+i+'">'+escapeText(x.id+' · '+x[l])+'</option>').join('');
+ text('prev',t('← Previous','← Zurück'));text('next',t('Next →','Weiter →'));
+ text('caption',t('Number of distinct values','Anzahl verschiedener Werte'));
+ text('level',t('Level','Ebene'));text('local',t('At this step','An dieser Stelle'));text('joint',t('After all checks','Nach allen Prüfungen'));
+ text('countMeaning',t('The middle column applies the conditions in order. The last column counts values only in complete triples that meet all conditions.','Die mittlere Spalte berücksichtigt die Bedingungen Schritt für Schritt. Die letzte Spalte zählt nur Werte aus vollständigen Tripeln, die alle Bedingungen erfüllen.'));
+ text('helpTitle',t('How to read the two columns','So liest man beide Spalten'));
+ const gloss=[
+  t('In the route notation an exclamation mark fixes a reader as a requirement. A question mark flags an unverified claim or an open position. A plus joins simultaneous readers. An arrow marks successive reader groups.', 'In der Wegangabe kennzeichnet ein Ausrufezeichen eine Vorgabe. Ein Fragezeichen markiert eine unsichere Behauptung oder eine offene Stelle. Das Plus verbindet gleichzeitig verwendete Leser. Ein Pfeil markiert aufeinanderfolgende Lesergruppen.'),
+  t('A triple consists of one word, one construction and one ordered route. The route records the sequence of reader groups. Changing the display language leaves that route unchanged.','Ein Tripel besteht aus einem Wort, einer Konstruktion und einem geordneten Weg. Der Weg hält die Abfolge der Lesergruppen fest. Die Sprache der Anzeige ändert diesen Weg nicht.'),
+  t('First keep every D4 word consistent with the measurements. Next count the constructions that fit the words and the construction evidence. Finally keep only routes allowed by the remaining evidence. The middle column records each count at that point.','Zuerst bleiben alle D4-Wörter, die zur Messung passen. Dann werden die Konstruktionen gezählt, die mit diesen Wörtern und den Angaben zum Aufbau vereinbar sind. Zum Schluss bleiben nur die durch die übrigen Angaben zugelassenen Wege. Die mittlere Spalte zeigt jeweils den Zwischenstand.'),
+  t('For the last column, look at the surviving triples. Count different words, different constructions and different routes separately. Repeating the same value does not create ambiguity. There may be fewer triples than the product of those three counts.','Für die letzte Spalte betrachtet man die verbliebenen Tripel. Verschiedene Wörter, Konstruktionen und Wege werden getrennt gezählt. Wiederholungen eines Wertes erzeugen keine Mehrdeutigkeit. Es kann weniger Tripel geben als das Produkt der drei Anzahlen.'),
+  t('Zero means incompatible with the conditions. One means unique within the permitted choices. Two or more means ambiguous. When a later condition rules out every triple, a positive earlier count still describes the evidence at that step.','Null bedeutet unvereinbar mit den Bedingungen. Eins bedeutet eindeutig unter den zugelassenen Möglichkeiten. Ab zwei ist das Ergebnis mehrdeutig. Schließt eine spätere Bedingung alle Tripel aus, gilt ein früherer positiver Befund weiterhin für den jeweiligen Zwischenschritt.'),
+  t('The page displays recorded examples. Run Cases.py to recompute the counts from cases.json and terms.txt. Move between cases with the selector or the Previous and Next buttons. Use Tab to move between controls.','Die Seite zeigt festgehaltene Beispiele. Cases.py berechnet die Anzahlen aus cases.json und terms.txt erneut. Die Auswahlliste und die Tasten Zurück und Weiter wechseln den Fall. Mit der Tabulatortaste wechselst du zwischen den Bedienelementen.')
+ ];
+ $('helpText').innerHTML=gloss.map(s=>'<p>'+s+'</p>').join('');
+ text('allTitle',t('Compare all cases','Alle Fälle vergleichen'));
+ text('edition',t('The Language Tree · 1.0.0-rc.1','Der Sprachbaum · 1.0.0-rc.1'));
+ choose(position)
+}
+$('caseSelect').onchange=()=>choose(Number($('caseSelect').value));
+$('prev').onclick=()=>choose(position-1);$('next').onclick=()=>choose(position+1);
+$('en').onclick=()=>render('en');$('de').onclick=()=>render('de');
+$('all').onclick=event=>{
+ const button=event.target.closest('button[data-choice]');
+ if(button){choose(Number(button.dataset.choice));$('caseTitle').focus()}
+};
+render(startLanguage);
+</script>
+</body>
+</html>

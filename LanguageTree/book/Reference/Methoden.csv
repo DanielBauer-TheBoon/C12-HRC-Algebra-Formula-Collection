@@ -1,0 +1,49 @@
+﻿ID;Familie;Titel;Title;Beobachtung;Observation;Klassen
+M01;Mengenlehre;Stützmenge;Support set;Alle belegten Ortsnummern als Menge.;Set of occupied site indices.;65536
+M02;Geometrie;Kartesische Punkte;Cartesian points;Geordnete Liste der belegten XYZ-Orte.;List of occupied XYZ sites in address order.;65536
+M03;Logik;Boolesche Normalform;Boolean normal form;Koeffizienten des multilinearen XOR-Polynoms auf vier Adressbits.;Multilinear Boolean polynomial on four address bits.;65536
+M04;Logik;Grad bis drei;Degree at most three;Wie M03, der Koeffizient des vierfachen Produkts entfällt.;Remove the highest degree term of M03.;32768
+M05;Arithmetik;Ziffern zur Basis zwölf;Base twelve digits;Alle Stellen der Zahl im Zwölfersystem, führende Nullen über die feste Wortlänge.;Base twelve digits with a fixed input width.;65536
+M06;Arithmetik;Eine Zwölferstelle;One base twelve digit;Nur die letzte Stelle der Wortzahl zur Basis zwölf.;Only the last base twelve digit of the input integer.;12
+M07;Kombinatorik;Belegungszahl;Population count;Summe der 16 Bits.;Sum of the sixteen bits.;17
+M08;Logik;Gesamtparität;Total parity;Parität der Belegungszahl.;Parity of the population count.;2
+M09;Ordnung;Abwärtshülle;Downward closure;Alle koordinatenweise kleineren oder gleichen Orte belegter Punkte.;All points dominated coordinatewise by occupied points.;105
+M10;Ordnung;Kumulative Tafel;Cumulative array;Für jeden Ort die Anzahl der koordinatenweise kleineren oder gleichen belegten Orte.;Occupied count in each lower coordinate box.;65536
+M11;Projektion;X-Linien;X lines;Vier Summen längs X, in YZ-Reihenfolge.;Four line sums along X in YZ order.;625
+M12;Projektion;Y-Linien;Y lines;Acht Summen längs Y, in XZ-Reihenfolge.;Eight line sums along Y in XZ order.;6561
+M13;Projektion;Z-Linien;Z lines;Acht Summen längs Z, in XY-Reihenfolge.;Eight line sums along Z in XY order.;6561
+M14;Projektion;Drei Ansichten;Three projections;Alle 20 adressierten Koordinatenliniensummen.;All twenty addressed coordinate line sums.;64125
+M15;Projektion;Drei Schatten;Three silhouettes;Nur die Positivität jeder der 20 Summen.;Whether each of the twenty lines is nonempty.;14770
+M16;Momentenrechnung;Zusatzmoment;Extra moment;M₁ + M₂ aus 006 allein. YZ-Wechsel je Schicht mit Gewichten 6, 0, 2, 12.;M₁ + M₂ from 006 alone. Slice contrasts with weights 6, 0, 2, 12.;41
+M17;Momentenrechnung;Masse und erste Momente;Mass and first moments;Belegungszahl sowie Summen der X-, Y- und Z-Koordinaten.;Population and three sums of coordinates.;3265
+M18;Tensorrechnung;Drei Matrixränge;Three matrix ranks;Ränge über den rationalen Zahlen der drei Achsenabwicklungen einer 4 × 2 × 2-Tafel.;Rational ranks of the three tensor unfoldings.;8
+M19;Geometrie;Randquader;Bounding box;Je Achse kleinste und größte belegte Koordinate, eigenes Leerzeichen.;Extreme occupied coordinates with a separate empty marker.;91
+M20;Geometrie;Schalen um die Mitte;Centred shells;Besetzung der inneren und äußeren Abstandsschale um die Blockmitte.;Counts in the inner and outer distance shells around the block centre.;81
+M21;Metrik;Paarabstände;Pair distances;Histogramm quadrierter euklidischer Distanzen aller ungeordneten belegten Paare.;Squared Euclidean distance counts for unordered occupied pairs.;3470
+M22;Symmetrie;Drehbahn;Rotation orbit;Kleinstes Wort unter den acht formatbewahrenden echten Drehungen.;Least word under eight proper rotations preserving the shape.;8356
+M23;Symmetrie;Translationsbahn;Translation orbit;Kleinstes Wort unter 16 periodischen Verschiebungen auf dem Block.;Least word over sixteen periodic translations.;4216
+M24;Spektren;Komplexe Fourierwerte;Complex Fourier data;Alle exakten Paare aus Real- und Imaginärteil auf dem periodischen 4 × 2 × 2-Raster.;Exact real and imaginary pairs on the periodic 4 × 2 × 2 array.;65536
+M25;Spektren;Fourierleistungen;Fourier powers;Ortsfrequenzen wie M24, nur Betragsquadrate.;Squared magnitudes from M24 in frequency order.;2206
+M26;Spektren;Walsh-Werte;Walsh data;Alle 16 vorzeichenbehafteten Walsh-Koeffizienten auf vier Bits.;All sixteen signed Walsh coefficients on four bits.;65536
+M27;Spektren;Walsh-Leistungen;Walsh powers;Nur die Quadrate der 16 Walsh-Koeffizienten.;Squares of the sixteen Walsh coefficients.;3967
+M28;Graphen;Gerichtete Differenzen;Directed differences;15 Differenzen Kind minus Elternort am festgelegten Baum.;Fifteen child minus parent differences on the fixed tree.;65535
+M29;Graphen;Kantenwechsel;Edge changes;15 ungerichtete Wechselbits am selben Baum.;Fifteen change bits on the same tree.;32768
+M30;Messung;Ortsanker;Site anchor;Belegungsbit von Ort 0.;Occupancy at site zero.;2
+M31;Messung;Dreierparität;Three-site parity;Parität der Stellen 0, 1, 2.;Parity at positions 0, 1, 2.;2
+M32;Operatoren;Graph-Laplace;Graph Laplacian;Je Ort Grad mal Bit minus Summe der Nachbarbits. Offener Gitterrand.;Degree times bit minus neighbour sum at every site, open boundary.;65535
+M33;Operatoren;Nachbarsummen;Neighbour sums;Summe der direkt achsenbenachbarten Werte an jedem Ort mit offenem Rand.;Sum over the immediate axis neighbours of each site, open boundary.;65536
+M34;Topologie;Komponenten und Zyklen;Components and cycles;Zusammenhangskomponenten und unabhängige Zyklen des belegten Graphen ohne gefüllte Flächen.;Components and independent cycles of the occupied graph without filled faces.;36
+M35;Topologie;Komponentengrößen;Component sizes;Sortierte Größen der belegten Zusammenhangskomponenten.;Sorted sizes of occupied connected components.;119
+M36;Mengenoperationen;Erweiterung um eine Kante;One-edge dilation;Vereinigung der besetzten Orte mit allen direkten Nachbarn.;Occupied sites and their immediate neighbours.;1530
+M37;Optimierung;Abstandsminimum;Distance minimum;Alle Gitterorte mit minimaler Summe der Manhattan-Distanzen und der Minimalwert.;All grid minimisers of the sum of Manhattan distances and the minimum.;1383
+M38;Folgen;Lauflängen;Run lengths;Längen aufeinanderfolgender gleicher Bits ohne Startwert, offene Folge.;Successive run lengths without the starting bit, open sequence.;32768
+M39;Folgen;Präfixsummen;Prefix sums;Alle 16 kumulierten Belegungszahlen in Adressreihenfolge.;All sixteen cumulative counts in address order.;65536
+M40;Folgen;Ring-Nachbarsummen;Cyclic adjacent sums;Je Position die Summe aus aktuellem und folgendem Bit, einschließlich Ringschluss.;Sum of each bit and its successor including the closing edge.;65535
+M41;Statistik;Übergangshäufigkeiten;Transition counts;Anzahl der benachbarten Paare 00, 01, 10, 11 der offenen Folge.;Counts of adjacent pairs 00, 01, 10 and 11 in the open sequence.;186
+M42;Wahrscheinlichkeit;Bedingte Häufigkeiten;Conditional frequencies;Zeilenanteile der Übergangstafel als gekürzte Brüche mit eigener Leermarke.;Reduced row proportions from the transition table with an empty marker.;183
+M43;Differenzen;Zweite Differenzen;Second differences;14 zweite Vorwärtsdifferenzen der offenen Folge.;Fourteen second forward differences of the open word.;65535
+M44;Verzweigung;Erster Zweig;First branch;Erstes Bit jedes der acht Z-Paare.;First bit of each ordered Z pair.;256
+M45;Verzweigung;Zweiter Zweig;Second branch;Zweites Bit jedes der acht Z-Paare.;Second bit of each ordered Z pair.;256
+M46;Verzweigung;Paarhäufigkeiten;Pair histogram;Wie oft kommen die vier Zeichen an acht disjunkten Paarorten vor?;Frequencies of the four symbols over eight disjoint pairs.;165
+M47;Takt;Zwölf Taktklassen;Twelve phase classes;Besetzungen an Adressen gleichen Rests bei Teilung durch zwölf addieren.;Counts of occupied addresses in each of twelve phase classes.;20736
+M48;Dynamik;Erste Zustandsänderung;First state change;Gleichzeitig pro Ort die Parität der direkten Nachbarn bilden, Ausgangswort weglassen.;Simultaneously take the parity of the axis neighbours and discard the initial word.;65536

@@ -1,0 +1,3 @@
+15b2651a56cff0d21c0cb6bad0d774158f82b9e9fc1767db4222da0fd2fe7fcc  The_Language_Tree.pdf
+f061c4f6dcc5af82bd6c554fe142fcc6a390462b721104d25f7463b2b3510d2c  The_Language_Tree.txt
+9a3549cca3f4a259f2a0e316028e9283438b4eabc5a880e549d59bdd42489cf6  The_Language_Tree_1.0.0-rc.1.zip

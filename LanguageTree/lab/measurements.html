@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Four phases and two bits · The Language Tree</title>
+<style>
+:root{--ink:#142832;--dim:#3f535d;--blue:#174e68;--soft:#eaf1f3;--line:#acbcc1;--rust:#8b371b}
+*{box-sizing:border-box}
+body{max-width:970px;margin:auto;background:#fffef9;color:var(--ink);font:1.13rem/1.49 Georgia,serif;padding:20px 34px 32px}
+h1,h2{font-weight:400;line-height:1.16;color:#143d53}
+h1{font-size:clamp(2rem,4vw,2.7rem);margin:.75em 0 .4em}
+h2{font-size:1.46rem;margin:1.3em 0 .5em}
+header,footer,.row{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+header,footer{justify-content:space-between;border-bottom:1px solid;padding:7px 0}
+header span,footer,.small,button,input,label,th,.notice{font:normal .91rem/1.45 system-ui,sans-serif}
+header span{font-weight:700;letter-spacing:.07em;color:var(--blue)}
+footer{margin-top:24px;border:0;border-top:1px solid}
+p{margin:.5em 0 .8em;max-width:77ch}
+.small{color:var(--dim)}
+button,input{color:var(--blue);background:#fff;border:1px solid #76929d;border-radius:2px;min-height:37px;padding:5px 11px}
+input{width:7.3em;text-transform:uppercase;letter-spacing:.1em}
+button{cursor:pointer}
+button:hover{background:var(--soft)}
+button[aria-pressed=true],button[type=submit]{background:var(--blue);color:white}
+button:focus-visible,input:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:10px 0}
+td,th{padding:.49em .63em;text-align:left;overflow-wrap:anywhere;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--blue);font-weight:600}
+thead th{border-top:1px solid var(--blue);background:var(--soft)}
+tbody tr:last-child>*{border-bottom-color:var(--blue)}
+code,input,.mono td,.mono tbody th{font-family:Consolas,'DejaVu Sans Mono',monospace;font-size:.96em}
+strong,b{color:var(--blue)}
+.notice{border-left:3px solid var(--rust);background:#f9f3ea;padding:11px 15px;margin-top:12px}
+#examples{margin-top:10px}
+#examples button{font:1rem Consolas,monospace}
+#problem{color:var(--rust)}
+#answer{font-size:1.14rem}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.columns h2{margin-top:1em}
+#hits code{white-space:nowrap;display:inline-block;margin:2px 6px 2px 0}
+#hits code.chosen{color:var(--rust);font-weight:bold;text-decoration:underline}
+ul{padding-left:1.2em;margin:.45em 0}
+.plate{border-block:1px solid var(--line);padding:.8rem 0;margin-top:1.1rem}
+@media(max-width:700px){body{padding:10px 14px 20px;font-size:1.045rem}.columns{display:block}td,th{padding:.39em .29em;font-size:.91rem}thead th{font-size:.82rem}button{padding:6px 8px}#summary{table-layout:fixed}#summary th:first-child{width:41%}}
+@page{size:A4;margin:16mm}
+@media print{body{padding:0;background:#fff;font-size:10.4pt}button,form,#examples,.screen{display:none!important}.columns{display:grid}h1{font-size:20pt}h2{font-size:14pt;break-after:avoid}.small,.notice,th,header span,footer{font-size:9pt}table,tr,.notice,.plate,.columns{break-inside:avoid}td,th{padding:.32em .45em}.plate{margin:0;padding:0;border:none}p{margin:.35em 0}.notice{padding:6px}footer{margin-top:10px}}
+
+:root{--ink:#172731;--blue:#18374a;--quiet:#475665;--muted:#475665;--rust:#8f442b;--warn:#8f442b;--paper:#fdfbf5;--shade:#eaf0f0}
+body{max-width:1000px;padding:24px 42px 36px;background:var(--paper);color:var(--ink)}
+button{cursor:pointer}
+a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:.2em}
+a:focus-visible,button:focus-visible{outline:2px solid var(--rust);outline-offset:3px}
+header{color:var(--blue);border-bottom-color:var(--blue);padding:0 0 11px}
+.lab-links{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 26px;padding:12px 0 10px;border:0;font:normal .88rem/1.5 system-ui,sans-serif}
+.lab-links a{padding:.15em 0;white-space:nowrap}
+.lab-links [aria-current=page]{font-weight:650;text-decoration:none;color:var(--rust)}
+.lab-links [aria-current=page]:hover{text-decoration:underline}
+.lab-scope{font:normal .93rem/1.5 system-ui,sans-serif;color:var(--muted);max-width:79ch;margin:1.15em auto;padding:.4em 0 .4em 1em;border-left:2px solid var(--rust)}
+.lab-scope p{margin:0}
+.skip-link:not(:focus){position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.scope-tags{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:.85em}
+.scope-tags select{font:1rem/1.4 monospace;color:var(--blue);background:var(--paper);min-height:36px;border:1px solid #76929d;padding:.24em .44em}
+@media(max-width:700px){body{padding:14px}.lab-links{gap:4px 15px}.lab-links a{font-size:.82rem}}
+@media print{body{padding:0;background:white;max-width:none}.lab-links,.skip-link{display:none}.lab-scope{font-size:9pt;break-inside:avoid}}
+</style></head>
+<body>
+<header><span>HRC-Q · THE LANGUAGE TREE</span><div class="row"><button id="en" lang="en">English</button><button id="de" lang="de">Deutsch</button><button id="print">Print</button></div></header>
+<nav id="links" class="lab-links" aria-label="Activities"><a id="lab0" href="index.html">1 · Order</a><a id="lab1" href="returns.html">2 · Three returns</a><a id="lab2" href="measurements.html" aria-current="page">3 · Measurements</a></nav>
+<main>
+<noscript>This offline activity needs JavaScript. Diese lokale Übung benötigt JavaScript.</noscript><h1 id="title"></h1>
+<p id="lead"></p>
+<p class="lab-scope" id="distinction"></p>
+<div class="plate">
+<form class="row" id="form" novalidate><label id="label" for="entry"></label><input id="entry" autocomplete="off" spellcheck="false" value="033F" aria-describedby="problem" size="6"><button type="submit" id="run"></button></form>
+<div id="problem" role="alert"></div>
+<div class="row" id="examples"></div>
+<p class="small screen" id="hint"></p>
+<div class="row" id="modes"><button id="joint"></button><button id="three"></button><button id="four"></button><button id="compact"></button><button id="seven"></button><button id="six"></button></div>
+<div class="notice" role="status" id="answer"></div>
+</div>
+<div class="columns"><section>
+<h2 id="observations"></h2>
+<table class="mono"><thead><tr><th id="step"></th><th>S00</th><th>M09</th></tr></thead><tbody id="readings"></tbody></table>
+<p class="small" id="what"></p>
+</section><section>
+<h2 id="selection"></h2>
+<div id="tagtext"></div>
+<p class="small" id="notation"></p>
+</section></div>
+<h2 id="reverse"></h2>
+<div id="hits"></div>
+<p id="count" class="small"></p>
+<div class="scope-tags"><label id="tryTag" for="tagChoice"></label>
+<select id="tagChoice"><option value="0">00</option><option value="1">01</option><option value="2">10</option><option value="3">11</option></select></div>
+<p class="notice" role="status" id="tagAnswer"></p>
+<p class="small" id="tagRule"></p>
+<h2 id="why"></h2>
+<p id="reason"></p>
+<h2 id="when"></h2>
+<table id="summary"><thead id="boundHead"></thead><tbody id="bounds"></tbody></table>
+<p class="small" id="scope"></p>
+<p class="small" id="sources"></p>
+</main><footer><span>Daniel Bauer · 1.0.0-rc.1</span><span id="foot"></span></footer>
+<script>
+'use strict';
+const digit=[0,1,2,3,2,3,6,7,2,9,3,11,3,13,14,15];
+function s00(w){return digit[w&15]|(digit[(w>>4)&15]<<4)|(digit[(w>>8)&15]<<8)|(digit[w>>12]<<12)}
+function m09(w){const x=(w<<4|w<<8|w<<12)&65535,y=((w|x)&0x3333)<<2,z=((w|x|y)&0x5555)<<1;return w&~(x|y|z)}
+function move(w){return (w>>4)^((w&4095)<<4)^((w&0xCCCC)>>2)^((w&0x3333)<<2)^((w&0xAAAA)>>1)^((w&0x5555)<<1)}
+const bit=(w,j)=>(w>>j)&1;
+const index=(w,j)=>bit(w,j)!==bit(w,j+1)?j:j+8;
+const tag=w=>bit(w,index(w,1))+2*bit(w,index(w,5));
+const basis=(w,m)=>m===9?move(move(w)):w;
+const selector=(w,m)=>tag(basis(w,m));
+const bits=x=>x.toString(2).padStart(2,'0');
+const hex=(x,n=4)=>x.toString(16).toUpperCase().padStart(n,'0');
+const modes=[['joint',9],['three',3],['four',4],['compact',8],['seven',7],['six',6]];
+const names=Object.fromEntries(modes.map(([label,n])=>[n,label]));
+// A mask of zero is an omitted field. Its stored value is null, distinct from an observed zero.
+const full=[65535,65535],both=[65535,15],low=[15,15],last=[0,15],skip=[0,0];
+const windows={
+ 9:[last,last,both,both],3:[full,full,full],4:[full,full,full,full],
+ 8:[both,both,low,low],7:[both,both,last,low],6:[both,both,skip,skip,last,last]
+};
+function read(w,m){
+ const r=[];for(const [a,b] of windows[m]){
+ r.push([a?s00(w)&a:null,b?m09(w)&b:null]);w=move(w)
+ }return r
+}
+function match(r,m){
+ const out=[],spec=windows[m];
+ for(let x=0;x<65536;x++){
+ let w=x,i=0;
+ for(;i<r.length;i++){
+ const a=spec[i][0],b=spec[i][1];
+ if((a&&(s00(w)&a)!==r[i][0])||(b&&(m09(w)&b)!==r[i][1]))break;
+ w=move(w)
+ }
+ if(i===r.length)out.push(x)
+ }return out
+}
+
+function labLinks(l){
+ const de=l==='de';
+ const anchors=['index','returns','measurements'];
+ const labels=de?['1 · Reihenfolge','2 · Drei Rückfragen','3 · Messstellen']:['1 · Order','2 · Three returns','3 · Measurements'];
+ document.getElementById('links').setAttribute('aria-label',de?'Übungen':'Activities');
+ anchors.forEach((slug,i)=>{
+  const a=document.getElementById('lab'+i);
+  a.textContent=labels[i];
+  a.setAttribute('href',slug+'.html'+(de?'?lang=de':''))
+ });
+}
+const startLanguage=typeof location!=='undefined'&&location.search==='?lang=de'?'de':'en';
+const $=id=>document.getElementById(id);
+let language='en',word=0x033F,mode=9;
+const tr=(a,b)=>language==='en'?a:b;
+const txt=(id,a,b)=>$(id).textContent=tr(a,b);
+function update(){
+ const m=mode,w=word,u=basis(w,m),r=read(w,m),t=tag(u),all=match(r,m),kept=all.filter(x=>selector(x,m)===t);
+ for(const [name,n] of modes)$(name).setAttribute('aria-pressed',String(m===n));
+ for(const b of $('examples').children)b.setAttribute('aria-pressed',String(b.textContent===hex(w)));
+ const title=tr('Word ','Wort ')+hex(w)+' · '+$(names[m]).textContent+' · '+tr('Selector ','Auswahlbits ')+bits(t);
+ $('answer').innerHTML=title+'<br><strong>'+tr(kept.length===1?'Unique return':'Ambiguous return',kept.length===1?'Eindeutige Rückgabe':'Mehrdeutige Rückgabe')+' ⟶ '+kept.map(x=>hex(x)).join(' / ')+'</strong>';
+ $('tagChoice').value=String(t);
+ function tryTag(){
+  const choice=Number($('tagChoice').value);
+  const candidates=all.filter(x=>selector(x,m)===choice);
+  const outcome=candidates.length===0?tr('No compatible word','Kein passendes Wort'):candidates.length>1?tr('Ambiguous','Mehrdeutig'):candidates[0]===w?tr('Original word','Ausgangswort'):tr('Different valid word','Anderes gültiges Wort');
+  $('tagAnswer').textContent=bits(choice)+' · '+outcome+(candidates.length?' → '+candidates.map(x=>hex(x)).join(' / '):'');
+ }
+ $('tagChoice').onchange=tryTag;
+ tryTag();
+ const field=(v,mask)=>mask?hex(v,mask===15?1:4):'—';
+ $('readings').innerHTML=r.map(([a,b],i)=>'<tr><th scope="row">'+i+'</th><td>'+field(a,windows[m][i][0])+'</td><td>'+field(b,windows[m][i][1])+'</td></tr>').join('');
+ const captions={
+ 9:tr('Keep S00 in full at steps 2 and 3. Keep only the last digit of M09 at steps 0 through 3. This gives six fields in four consecutive steps. Dashes mark omitted values.','Behalte S00 in den Schritten 2 und 3 vollständig. Bei M09 genügt in Schritt 0 bis 3 jeweils die letzte Ziffer. Das ergibt sechs Felder in vier aufeinanderfolgenden Schritten. Striche markieren ausgelassene Werte.'),
+ 8:tr('Keep both complete S00 values at steps 0 and 1. In all other cells keep only the last hexadecimal digit. This gives eight fields by step 3.','Behalte S00 in den Schritten 0 und 1 vollständig. In allen anderen Zellen genügt die letzte Hexadezimalziffer. So stehen bis Schritt 3 acht Felder bereit.'),
+ 7:tr('Omit S00 at step 2. Keep S00 in full at steps 0 and 1 and only the last digit at step 3. Keep the last digit of M09 at all four steps. The dash means no reading.','Lass S00 in Schritt 2 weg. Behalte S00 in den Schritten 0 und 1 vollständig und in Schritt 3 nur die letzte Ziffer. Bei M09 genügt jeweils die letzte Ziffer. Der Strich bedeutet, dass keine Ablesung verwendet wird.'),
+ 6:tr('Take full S00 at steps 0 and 1 and the last digit of M09 at steps 0, 1, 4 and 5. The dashes mark omitted values. This uses six fields and requires access through step 5.','Nimm S00 in den Schritten 0 und 1 vollständig und jeweils die letzte Ziffer von M09 in den Schritten 0, 1, 4 und 5. Striche markieren ausgelassene Werte. Diese Variante nutzt sechs Felder und erfordert Zugriff bis Schritt 5.')
+ };
+ $('what').textContent=captions[m]||tr('Each cell contains a full reading. Step 0 observes the original word, before the first change.','Jede Zelle enthält die volle Ablesung. Schritt 0 erfasst das Ausgangswort vor der ersten Änderung.');
+ txt('selection','2. Select two bits','2. Zwei Bits auswählen');
+ $('tagtext').innerHTML='<p class="small">'+(m===9?tr('Use the state after two steps for the selector. Both indices refer to this state.','Verwende für die Auswahl den Zustand nach zwei Schritten. Beide Indizes beziehen sich auf diesen Zustand.')+'<br><code>'+hex(w)+' → '+hex(move(w))+' → '+hex(u)+'</code>':tr('Use the original word for the selector.','Verwende das Startwort für die Auswahl.'))+'</p><code>'+hex(u)+' = '+u.toString(2).padStart(16,'0').match(/..../g).join(' ')+'</code><ul>'+[1,5].map((j,i)=>'<li>'+tr('Bit ','Bit ')+i+' · <code>w['+j+'] '+(bit(u,j)===bit(u,j+1)?'=':'≠')+' w['+(j+1)+']</code><br>⟶ <code>w['+index(u,j)+'] = '+bit(u,index(u,j))+'</code></li>').join('')+'</ul>';
+ const cell=x=>'<code class="'+(selector(x,m)===t?'chosen':'')+'">'+hex(x)+' · '+bits(selector(x,m))+'</code>';
+ $('hits').innerHTML=all.map(cell).join(' ');
+ txt('count','Before selection, '+all.length+' match. After selection, '+kept.length+' remain. The underlined entries carry the selected bits.','Vor der Auswahl passen '+all.length+' Wörter. Nach der Auswahl verbleiben '+kept.length+'. Die unterstrichenen Einträge tragen die passenden Auswahlbits.');
+}
+function choose(x){word=x;$('entry').value=hex(x);$('problem').textContent='';update()}
+function render(lang){
+ labLinks(lang);language=lang;document.documentElement.lang=lang;
+ for(const k of ['en','de'])$(k).setAttribute('aria-pressed',String(lang===k));
+ txt('print','Print','Drucken');
+ txt('title','Four phases and two bits','Vier Phasen und zwei Bits');document.title=$('title').textContent+' · The Language Tree';
+ txt('lead','Take a 16-bit word in the open 4 × 2 × 2 block. At each step, S00 describes the four slices and M09 records the maximal occupied sites in coordinate order. Given a common start, four consecutive pairs and two extra bits recover every word.','Wir betrachten ein 16-Bit-Wort im offenen 4 × 2 × 2-Block. S00 beschreibt bei jedem Schritt die vier Schichten. M09 erfasst die bezüglich der Koordinatenordnung maximalen belegten Orte. Bei gemeinsamem Beginn bestimmen vier aufeinanderfolgende Messpaare und zwei Zusatzbits jedes Wort eindeutig.');
+ txt('distinction','For 033F the construction rank is 01 for the ordered pair in the book. Six in four uses the word selector 10 from phase 2. Its six measurements and two selector bits occupy 50 bits in the field widths shown. They recover a word, leaving the choice of construction and route open.','Für 033F hat das geordnete Paar aus dem Buch den Konstruktionsrang 01. „Sechs in vier“ verwendet die Wortauswahl 10 aus Phase 2. In den gezeigten Feldbreiten belegen sechs Messwerte und zwei Auswahlbits 50 Bits. Sie bestimmen das Wort. Konstruktion und Weg bleiben offen.');
+ txt('tryTag','Try a different selector on the same record','Andere Auswahlbits beim selben Messprotokoll prüfen');
+ txt('tagRule','Try 033F in Six in four. Change 10 to 00 to obtain 035F. Across all words, 15,120 of 196,608 deliberate substitutions select another word in this format. With complete rows and the phase-0 selector the corresponding count is 3,600.','Wähle 033F in „Sechs in vier“. Der Wechsel von 10 zu 00 liefert 035F. In diesem Format ergeben über alle Wörter 15.120 von 196.608 absichtlichen Änderungen ein anderes Wort. Bei vollständigen Reihen und Auswahl in Phase 0 sind es 3.600.');
+ txt('label','Start word · four hexadecimal digits','Startwort · vier Hexadezimalziffern');
+ txt('run','Calculate','Berechnen');
+ txt('hint','Try 3003 with three pairs, then switch to four. Compare 03A3 with the other three words in its group.','Wähle 3003 mit drei Paaren und wechsle dann auf vier. Vergleiche 03A3 mit den drei weiteren Wörtern seiner Gruppe.');
+ txt('joint','Six in four','Sechs in vier');txt('three','Three pairs','Drei Paare');txt('four','Four pairs','Vier Paare');txt('compact','Eight fields','Acht Felder');txt('seven','Seven fields','Sieben Felder');txt('six','Six through step 5','Sechs bis Schritt 5');
+ txt('observations','1. Read both rows','1. Beide Messreihen ablesen');txt('step','Step','Schritt');
+ txt('notation','Count from bit 0 at the right. When the compared bits differ, take the first. Otherwise take the bit eight places higher. Write bit 1 followed by bit 0.','Die Zählung beginnt rechts mit Bit 0. Bei ungleichen Bits nimm das erste. Bei gleichen Bits nimm das Bit acht Stellen weiter links. Schreibe Bit 1 vor Bit 0.');
+ txt('reverse','3. Compare the candidates','3. Kandidaten vergleichen');
+ txt('why','Why the first four pairs suffice','Warum die ersten vier Paare genügen');
+ txt('reason','In this model, with at most two selector bits, every fixed choice of S00 and M09 readings that works for all words needs at least six slots. Six in four reaches this bound. The first three complete pairs for 3003 match eight words. Two bits can distinguish only four. The first four pairs are the shortest consecutive prefix that works for every word with two bits. The seven-field version ends at step 3. Six in four also finishes at step 3 by taking the selector from the second updated state. The other six-field version uses the original selector and finishes at step 5. A changed selector may return another valid word, so the two bits alone cannot detect every error.','Bei höchstens zwei Auswahlbits benötigt jede feste Auswahl von S00- und M09-Messstellen für alle Wörter dieses Modells mindestens sechs Stellen. „Sechs in vier“ erreicht diese Grenze. Zu den ersten drei vollständigen Paaren von 3003 passen acht Wörter. Zwei Bits können höchstens vier unterscheiden. Mit zwei Bits sind die ersten vier Paare die kürzeste durchgehende Anfangsfolge, die alle Wörter unterscheidet. Die Variante mit sieben Feldern endet in Schritt 3. „Sechs in vier“ verwendet den Zustand nach zwei Schritten zur Auswahl und endet ebenfalls in Schritt 3. Die andere Variante mit sechs Feldern nutzt das Startwort zur Auswahl und endet in Schritt 5. Geänderte Bits können ein anderes gültiges Wort ergeben. Darum erkennen sie allein nicht jeden Fehler.');
+ txt('when','If the origin is uncertain','Bei unklarem Beginn');
+ $('boundHead').innerHTML='<tr>'+[tr('Information available','Bekannter Bezug'),tr('Largest group','Größte Gruppe'),tr('Minimum extra bits','Mindestzahl Zusatzbits')].map(x=>'<th scope="col">'+x+'</th>').join('')+'</tr>';
+ $('bounds').innerHTML=[[tr('Aligned','Beginn bekannt'),4,2],[tr('End station only','Nur Endstation'),12,4],[tr('Free entry','Freier Einstieg'),24,5]].map(([label,g,b])=>'<tr><th scope="row">'+label+'</th><td>'+g+'</td><td>'+b+'</td></tr>').join('');
+ txt('scope','The example above uses aligned measurements. The table uses two complete rows of six readings each. When their common rotation is uncertain, realign them before shortening. With a calibrated start and one phase step per station change, the final station permits three offsets. Free entry permits six. The widths include the phase information and apply to word recovery alone in the worst case.','Das Beispiel oben verwendet ausgerichtete Messungen. Für die Tabelle gelten zwei vollständige Reihen mit je sechs Ablesungen. Bei ungewisser gemeinsamer Drehung richte zuerst die Reihen aus und kürze erst dann. Mit kalibriertem Start und einem Phasenschritt je Stationswechsel lässt die Endstation drei Versätze zu. Bei freiem Einstieg sind es sechs. Die Bitbreiten enthalten die Phasenangabe und gelten im ungünstigsten Fall für die Rückgabe des Wortes allein.');
+ txt('sources','This page checks each example against all 65,536 inputs. Lean references include Adaptive.exactPrefix, Adaptive.exactWidths, Seven.seven, Window.six and Joint.both.','Diese Seite prüft jedes Beispiel gegen alle 65.536 Eingaben. Die Lean-Belege stehen unter Adaptive.exactPrefix, Adaptive.exactWidths, Seven.seven, Window.six und Joint.both.');
+ txt('foot','The Language Tree · Worked example','Der Sprachbaum · Rechenbeispiel');
+ $('problem').textContent='';update()
+}
+for(const x of [0x03A3,0x03C3,0x05A5,0x05C5,0x033F,0x3F0C,0x3003]){
+ const b=document.createElement('button');b.textContent=hex(x);b.onclick=()=>choose(x);$('examples').appendChild(b)
+}
+$('form').onsubmit=e=>{e.preventDefault();const s=$('entry').value.trim();if(!/^[a-f0-9]{4}$/i.test(s)){txt('problem','Enter exactly four hexadecimal digits from 0–9 and A–F. The previous result remains displayed.','Gib genau vier Hexadezimalziffern von 0–9 und A–F ein. Das bisherige Ergebnis bleibt sichtbar.');return}choose(parseInt(s,16))};
+for(const [k,n] of modes)$(k).onclick=()=>{mode=n;update()};
+$('en').onclick=()=>render('en');$('de').onclick=()=>render('de');$('print').onclick=()=>window.print();render(startLanguage);
+</script>
+</body></html>

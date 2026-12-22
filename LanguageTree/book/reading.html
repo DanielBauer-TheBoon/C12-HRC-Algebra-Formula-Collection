@@ -1,0 +1,846 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The Language Tree · Reading edition</title><style>*{box-sizing:border-box}html{font:118%/1.53 Georgia,serif;color:#172734;background:#fffef9}body{max-width:48rem;padding:1.6rem 1.15rem;margin:auto}
+a{color:#174c62;text-underline-offset:.2em}a:focus-visible,div:focus-visible{outline:3px solid #923e23}
+nav,small,summary,.top{font:normal .83rem/1.5 system-ui,sans-serif}
+nav{display:flex;flex-wrap:wrap;gap:.45rem 1.4rem;padding:.7rem 0;border-block:1px solid #aeb8b7}
+section{margin:2.4rem 0;padding-top:1.15rem;border-top:1px solid #849394;scroll-margin:.75rem}
+h1,h2,h3{font-weight:400;line-height:1.15;color:#18374a;margin:.6rem 0 1.1rem}h1{font-size:clamp(2rem,7vw,3rem)}h2{font-size:1.82rem}h3{font-size:1.24rem;font-weight:bold;margin:1.65rem 0 .45rem}
+small{font-weight:600;letter-spacing:.08em;color:#8f442b}p{margin:.5rem 0 1rem;overflow-wrap:anywhere}pre,.formula{font:normal .9rem/1.5 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;padding:.6rem 0;color:#163f58}pre{padding-left:1rem;border-left:2px solid #8f442b}
+.wrap{overflow-x:auto;margin:1rem 0}table{width:100%;border-collapse:collapse;font-size:.94rem;font-variant-numeric:tabular-nums}th,td{font-weight:normal;text-align:left;padding:.32rem .55rem;border-bottom:1px solid #d5d7d4;white-space:pre-line}thead th{border-block:1px solid #677b87;font:bold .82rem/1.5 system-ui,sans-serif;color:#18374a}
+.linkline{display:flex;justify-content:space-between;margin:1rem 0}.branch{font-weight:bold;margin:1.45rem 0 .2rem}ul{margin:0;padding:0;list-style:none}li{margin:.2rem 0}
+@media print{html{font-size:11pt}nav,.linkline{display:none}section{break-before:page;border:0}a{color:inherit;text-decoration:none}.wrap{overflow:visible}table{font-size:10pt}tr{break-inside:avoid}}</style><body><nav aria-label="Companion"><a href="../index.html">Companion</a><a href="#p2">Contents</a><a href="The_Language_Tree.pdf">PDF</a><a href="The_Language_Tree.txt">Text</a><a href="../lab/index.html">Exercises</a><a href="../catalogue/index.html">Catalogue</a></nav><main>
+<section id="p1" aria-labelledby="heading1"><small>PAGE 1 &nbsp; / &nbsp; ENGLISH EDITION</small><h1 id="heading1">The Language Tree</h1>
+<p>HRC-Q · Mathematics</p>
+<p>Recovering Words, Constructions and Routes</p>
+<p>Daniel Bauer</p>
+<p>Cover diagram. Four square slices in each row. Occupied cells in the two top rows combine by exclusive or in the bottom row.</p>
+<p>0330 ⊕ 000F = 033F</p>
+<p>How much of a construction must we keep</p>
+<p>to read it back in its original order?</p>
+<p class="formula">English edition     ·     22 December 2026</p>
+<p class="formula">Version 1.0.0-rc.1     /     CC BY-SA 4.0</p>
+<nav class="linkline" aria-label="Page 1 navigation"><a href="#p2">Contents</a><a href="#p2">Next</a></nav></section>
+<section id="p2" aria-labelledby="heading2"><small>PAGE 2 &nbsp; / &nbsp; GUIDE</small><h2 id="heading2">Contents</h2>
+<p>Begin on <a href="#p6">page 6</a> for the calculation. To work backwards, cover the inputs on the title page. Use the three readings on <a href="#p12">page 12</a> and the damaged message on <a href="#p14">page 14</a>.</p>
+<p class="branch">I     Reading the tree</p>
+<div><a href="#p3">The three questions · 3</a></div>
+<div><a href="#p4">Symbols, digits and records · 4</a></div>
+<p class="branch">II    A calculation from end to end</p>
+<div><a href="#p6">Combining words and ranking their constructions · 6</a></div>
+<div><a href="#p8">The open block and its update · 8</a></div>
+<div><a href="#p10">Two readers and three decisive observations · 10</a></div>
+<div><a href="#p13">Protection and repair · 13</a></div>
+<div><a href="#p15">From a sentence to a Lean proof · 15</a></div>
+<p class="branch">III   A change of target</p>
+<div><a href="#p18">Four words with one profile · 18</a></div>
+<div><a href="#p19">Exercises and worked answers · 19</a></div>
+<p class="branch">IV   What came back?</p>
+<div><a href="#p21">Seven possible outcomes · 21</a></div>
+<div><a href="#p22">A quartet inside the catalogue · 22</a></div>
+<div><a href="#p23">Two orders and a missing route · 23</a></div>
+<div><a href="#p25">Six updates and an unknown starting phase · 25</a></div>
+<p class="branch">V    A fixed rule for every word</p>
+<div><a href="#p27">The cost of losing the origin · 27</a></div>
+<div><a href="#p28">Six observations in four phases · 28</a></div>
+<div><a href="#p30">Proof of both lower bounds · 30</a></div>
+<div><a href="#p31">Changing the selector · 31</a></div>
+<div><a href="#p32">Exercises and worked answers · 32</a></div>
+<p class="branch">VI   Tables and verification</p>
+<div><a href="#p34">Readers, methods, histories and writing templates · 34</a></div>
+<div><a href="#p38">The mathematical catalogue and a worked comparison · 38</a></div>
+<div><a href="#p40">D4 membership, survey and proof register · 40</a></div>
+<div><a href="#p42">Reproduction, scope and index · 42</a></div>
+<nav class="linkline" aria-label="Page 2 navigation"><a href="#p1">Previous</a><a href="#p2">Contents</a><a href="#p3">Next</a></nav></section>
+<section id="p3" aria-labelledby="heading3"><small>PAGE 3 &nbsp; / &nbsp; GUIDE</small><h2 id="heading3">Five branches of the language tree</h2>
+<p>Draw a square twice, first from the left and then from the right. The finished drawing hides which edge came first. Before translating, decide what the reader must recover. A set of terms, their order and their grouping carry different information.</p>
+<p class="formula">S   Readers   24 ways to read a block</p>
+<p class="formula">M   Mathematical methods   48 methods in 25 families</p>
+<p class="formula">D4   History   6 choices of what to retain</p>
+<p class="formula">L   Writing templates   10 controlled notations</p>
+<p class="formula">A   Implementation   3 programs and 1 format</p>
+<p>Figure 1. The five branches of the 123-entry inventory. The count includes the root, the five branch headings and the 25 family headings.</p>
+<h3>Three questions about the same record</h3>
+<p>Which word was observed? Choose a reader and a method. In this example S00 forgets some slice details. M09 forgets points hidden below others. Together, at selected phases, they single out one start.</p>
+<p>How was the word made? Among shortest D4 constructions, that start admits four ordered pairs. A small number stored alongside it selects the pair. We call this separate field the side arm.</p>
+<p>Which route did it take? A different reader could have sent the same result. A separate field can name a predecessor. The name still needs evidence.</p>
+<p>The inventory starts on <a href="#p34">page 34</a>. D4 names the construction catalogue in this book. Its 185 terms generate 2,048 words. The observation model admits all 65,536 words.</p>
+<nav class="linkline" aria-label="Page 3 navigation"><a href="#p2">Previous</a><a href="#p2">Contents</a><a href="#p4">Next</a></nav></section>
+<section id="p4" aria-labelledby="heading4"><small>PAGE 4 &nbsp; / &nbsp; NOTATION</small><h2 id="heading4">Symbols, digits and addresses</h2>
+<p>Words always have four hexadecimal digits. A rank has two binary digits in this example. Leading zeroes are part of both formats. Thus 0010 in a word means sixteen, while 10 in a rank means two.</p>
+<div class="wrap" role="region" aria-label="Table on page 4" tabindex="0"><table><thead><tr><th scope="col">Mark</th><th scope="col">How to read it</th><th scope="col">See page</th></tr></thead><tbody>
+<tr><th scope="row">0 … F</th><td>One hexadecimal digit represents four bits.</td><td>6</td></tr>
+<tr><th scope="row">a, b</th><td>Two unknown digits, or two bits in a rank.</td><td>12, 13</td></tr>
+<tr><th scope="row">⊕</th><td>Exclusive or, applied separately at every bit.</td><td>6</td></tr>
+<tr><th scope="row">=</th><td>Equality of the two sides.</td><td>6</td></tr>
+<tr><th scope="row">0x033F</th><td>The word 033F written as a Lean numeral.</td><td>17</td></tr>
+<tr><th scope="row">rank</th><td>Row number in a fixed list, starting at zero.</td><td>7</td></tr>
+<tr><th scope="row">(x,y,z)</th><td>Coordinates in the open block.</td><td>8</td></tr>
+<tr><th scope="row">i</th><td>Site number, from 0 to 15.</td><td>8</td></tr>
+<tr><th scope="row">J</th><td>Within-slice neighbour parity.</td><td>9</td></tr>
+<tr><th scope="row">t</th><td>Phase index. Phase 0 is the initial state.</td><td>9</td></tr>
+<tr><th scope="row">S00[t]</th><td>Slice reading at the indicated phase.</td><td>10</td></tr>
+<tr><th scope="row">M09[t]</th><td>Mask of maximal occupied sites at that phase.</td><td>10</td></tr>
+<tr><th scope="row">M48</th><td>One simultaneous neighbour update.</td><td>9</td></tr>
+<tr><th scope="row">e, s</th><td>Wrong visible bits and known gaps.</td><td>13</td></tr>
+<tr><th scope="row">?, ≤, &lt;</th><td>Unknown bit, at most, strictly less than.</td><td>14, 13</td></tr>
+</tbody></table></div>
+<h3>Hexadecimal key</h3>
+<div class="wrap" role="region" aria-label="Table on page 4" tabindex="0"><table><thead><tr><th scope="col">Digit</th><th scope="col">Binary</th><th scope="col">Digit</th><th scope="col">Binary</th><th scope="col">Digit</th><th scope="col">Binary</th><th scope="col">Digit</th><th scope="col">Binary</th></tr></thead><tbody>
+<tr><th scope="row">0</th><td>0000</td><td>4</td><td>0100</td><td>8</td><td>1000</td><td>C</td><td>1100</td></tr>
+<tr><th scope="row">1</th><td>0001</td><td>5</td><td>0101</td><td>9</td><td>1001</td><td>D</td><td>1101</td></tr>
+<tr><th scope="row">2</th><td>0010</td><td>6</td><td>0110</td><td>A</td><td>1010</td><td>E</td><td>1110</td></tr>
+<tr><th scope="row">3</th><td>0011</td><td>7</td><td>0111</td><td>B</td><td>1011</td><td>F</td><td>1111</td></tr>
+</tbody></table></div>
+<p>Read a group from left to right with weights 8, 4, 2 and 1. The digit C means 8 + 4 = 12.</p>
+<nav class="linkline" aria-label="Page 4 navigation"><a href="#p3">Previous</a><a href="#p2">Contents</a><a href="#p5">Next</a></nav></section>
+<section id="p5" aria-labelledby="heading5"><small>PAGE 5 &nbsp; / &nbsp; NOTATION</small><h2 id="heading5">How to read a record</h2>
+<p>A record has a version, a mode, an end word and a side field. The version fixes the catalogue and its ordering rule. Here is the full machine record for the running example.</p>
+<p class="formula">{"v":"HRCQ-015.1","mode":"order","end":"033F","side":"01"}</p>
+<div class="wrap" role="region" aria-label="Table on page 5" tabindex="0"><table><thead><tr><th scope="col">Mark or field</th><th scope="col">Meaning in this edition</th></tr></thead><tbody>
+<tr><th scope="row">v</th><td>Version of the record and its decoding rule.</td></tr>
+<tr><th scope="row">mode</th><td>Which distinctions must survive translation.</td></tr>
+<tr><th scope="row">end</th><td>Four hexadecimal digits, including leading zeroes.</td></tr>
+<tr><th scope="row">side</th><td>The rank within the class for that end and mode.</td></tr>
+<tr><th scope="row">{ }   " "   :   ,</th><td>Object, quoted strings, key separator, field separator.</td></tr>
+<tr><th scope="row">·</th><td>Separator between fields of a controlled sentence.</td></tr>
+<tr><th scope="row">core.en@1</th><td>English template, revision 1. German uses core.de@1.</td></tr>
+<tr><th scope="row">=</th><td>Binds a field label to its displayed value.</td></tr>
+<tr><th scope="row">( )   [ ]</th><td>Grouping or coordinates, and an indexed reading.</td></tr>
+<tr><th scope="row">→</th><td>A change of representation or one update.</td></tr>
+<tr><th scope="row">0x   ^^^</th><td>Lean hexadecimal prefix and bitwise exclusive or.</td></tr>
+<tr><th scope="row">some   none</th><td>A successful return, or absence of a decoded value.</td></tr>
+<tr><th scope="row">∅, –, slash</th><td>Empty history, zero side bits, name separator.</td></tr>
+</tbody></table></div>
+<h3>What actually reaches the decoder?</h3>
+<p>For the exercise we withhold this record. The receiver knows the model, the phase labels and the mode. It is given three observation values and a six-place message. It must rebuild both end and side before writing the sentence.</p>
+<p>The complete record fixes the word and construction. It contains no reader route. Write S00 + M09 for simultaneous readings and S00 → M09 for a switch of reader.</p>
+<p>An en dash means no side bits. JSON uses an empty string. A slash separates family and term, or register and key. In measurement tables the longer dash marks an omitted slot.</p>
+<nav class="linkline" aria-label="Page 5 navigation"><a href="#p4">Previous</a><a href="#p2">Contents</a><a href="#p6">Next</a></nav></section>
+<section id="p6" aria-labelledby="heading6"><small>PAGE 6 &nbsp; / &nbsp; THE WORKED EXAMPLE</small><h2 id="heading6">Combining two words</h2>
+<p>Lay two transparencies on top of each other. Keep a square dark if it is dark on exactly one sheet. Where both sheets are dark, clear the square. This is the bit operation called exclusive or, written ⊕.</p>
+<div class="wrap" role="region" aria-label="Table on page 6" tabindex="0"><table><thead><tr><th scope="col">First bit</th><th scope="col">Second bit</th><th scope="col">Kept bit</th><th scope="col">Reading</th></tr></thead><tbody>
+<tr><th scope="row">0</th><td>0</td><td>0</td><td>Both clear</td></tr>
+<tr><th scope="row">0</th><td>1</td><td>1</td><td>Second only</td></tr>
+<tr><th scope="row">1</th><td>0</td><td>1</td><td>First only</td></tr>
+<tr><th scope="row">1</th><td>1</td><td>0</td><td>Both dark, so they cancel</td></tr>
+</tbody></table></div>
+<h3>The forward calculation</h3>
+<p>Take the two terms in the stated order. Expand each hexadecimal digit with the key on <a href="#p4">page 4</a>, then work down each column.</p>
+<div class="wrap" role="region" aria-label="Table on page 6" tabindex="0"><table><thead><tr><th scope="col">Role</th><th scope="col">Word</th><th scope="col">x = 0</th><th scope="col">x = 1</th><th scope="col">x = 2</th><th scope="col">x = 3</th></tr></thead><tbody>
+<tr><th scope="row">First</th><td>0330</td><td>0000</td><td>0011</td><td>0011</td><td>0000</td></tr>
+<tr><th scope="row">Second</th><td>000F</td><td>0000</td><td>0000</td><td>0000</td><td>1111</td></tr>
+<tr><th scope="row">Result</th><td>033F</td><td>0000</td><td>0011</td><td>0011</td><td>1111</td></tr>
+</tbody></table></div>
+<p class="formula">0330  ⊕  000F  =  033F</p>
+<p>Here the occupied squares do not overlap. The result has eight dark squares. Ordinary addition happens to give the same digits on this line.</p>
+<h3>Where ordinary addition fails</h3>
+<p>Try 0CC0 and 0FFF. In each middle group, 1100 ⊕ 1111 leaves 0011. The last group stays 1111. The same result, 033F, now comes from two different terms.</p>
+<p>Lean reference   <a href="../proofs/Trace.lean">Trace.example033F</a> checks the sample. The general cancellation step in <a href="../proofs/Trace.lean">Trace.cancel</a> works at every bit position.</p>
+<nav class="linkline" aria-label="Page 6 navigation"><a href="#p5">Previous</a><a href="#p2">Contents</a><a href="#p7">Next</a></nav></section>
+<section id="p7" aria-labelledby="heading7"><small>PAGE 7 &nbsp; / &nbsp; THE WORKED EXAMPLE</small><h2 id="heading7">Finding every shortest sequence</h2>
+<p>The D4 catalogue allows 185 distinct nonzero terms. It omits 033F. An empty sequence gives zero and a single term gives itself. The pair on <a href="#p6">page 6</a> therefore has the shortest possible length.</p>
+<h3>A complete search with one free choice</h3>
+<p>Choose a first term a. To reach 033F, the second term must be a ⊕ 033F. Applying the same exclusive or twice restores every bit. This leaves one possible partner per first term. Look it up in the same list of 185 terms.</p>
+<p class="formula">0330  ⊕  033F  =  000F</p>
+<div class="wrap" role="region" aria-label="Table on page 7" tabindex="0"><table><thead><tr><th scope="col">Row</th><th scope="col">Rank</th><th scope="col">First term</th><th scope="col">Forced partner</th><th scope="col">Result</th></tr></thead><tbody>
+<tr><th scope="row">0</th><td>00</td><td>000F</td><td>0330</td><td>033F</td></tr>
+<tr><th scope="row">1</th><td>01</td><td>0330</td><td>000F</td><td>033F</td></tr>
+<tr><th scope="row">2</th><td>10</td><td>0CC0</td><td>0FFF</td><td>033F</td></tr>
+<tr><th scope="row">3</th><td>11</td><td>0FFF</td><td>0CC0</td><td>033F</td></tr>
+</tbody></table></div>
+<p>Table 1. The four successful rows, in the order used by version HRCQ-015.1. The second row is numbered 1. Its binary rank is 01.</p>
+<h3>Why the rank needs two bits</h3>
+<p>All four rows give the same result. A single bit has two possible readings, so at least two rows would have to share one. Two bits give four different readings. The table assigns one to each row.</p>
+<p>Thus two extra bits are necessary and sufficient for a fixed-width field in this example. If the order can be discarded, the first two rows merge, as do the last two. One bit then suffices.</p>
+<p>Lean reference   <a href="../proofs/Trace.lean">Trace.exhaustive</a>, <a href="../proofs/Trace.lean">Trace.exactFour</a>, <a href="../proofs/Trace.lean">Trace.shortest</a> and <a href="../proofs/Trace.lean">Trace.minimumBits</a>. The complete vocabulary is in <a href="../proofs/Trace.lean">Trace.lean</a>. <a href="#p40">Page 40</a> proves a membership test.</p>
+<nav class="linkline" aria-label="Page 7 navigation"><a href="#p6">Previous</a><a href="#p2">Contents</a><a href="#p8">Next</a></nav></section>
+<section id="p8" aria-labelledby="heading8"><small>PAGE 8 &nbsp; / &nbsp; THE WORKED EXAMPLE</small><h2 id="heading8">Putting the word in a block</h2>
+<p>The result of the construction now becomes the start of an observation. Place its sixteen bits in a block of four slices. Keep the four digits in their written order along the x-axis.</p>
+<p>Slices from left to right, each read by rows. x = 0, 0 = 0000, x = 1, 3 = 0011, x = 2, 3 = 0011, x = 3, F = 1111.</p>
+<p>Figure 2. The word 033F. The upper and lower rows have y = 0 and y = 1. The left and right columns have z = 0 and z = 1. Dark squares carry 1.</p>
+<h3>Addresses and weights</h3>
+<p>Number the sites in reading order. Moving one slice to the right adds four to the address. Moving down one row adds two. Moving across a column adds one. Address 0 holds the most significant bit.</p>
+<p>i = 4x + 2y + z</p>
+<div class="wrap" role="region" aria-label="Table on page 8" tabindex="0"><table><thead><tr><th scope="col">Site</th><th scope="col">Address calculation</th><th scope="col">Bit position</th><th scope="col">Hex weight</th></tr></thead><tbody>
+<tr><th scope="row">(0,0,0)</th><td>0 + 0 + 0 = 0</td><td>15 − 0 = 15</td><td>8000</td></tr>
+<tr><th scope="row">(1,1,1)</th><td>4 + 2 + 1 = 7</td><td>15 − 7 = 8</td><td>0100</td></tr>
+<tr><th scope="row">(3,0,1)</th><td>12 + 0 + 1 = 13</td><td>15 − 13 = 2</td><td>0004</td></tr>
+<tr><th scope="row">(3,1,1)</th><td>12 + 2 + 1 = 15</td><td>15 − 15 = 0</td><td>0001</td></tr>
+</tbody></table></div>
+<p>For instance, the last square of the second slice is occupied. Its address is 7, so its contribution is 2 to the power 8, or 256. In four hexadecimal places this is 0100.</p>
+<p>The block is open. A neighbour beyond a face contributes zero. The same convention is used by the independent coordinate calculation in scan.py.</p>
+<nav class="linkline" aria-label="Page 8 navigation"><a href="#p7">Previous</a><a href="#p2">Contents</a><a href="#p9">Next</a></nav></section>
+<section id="p9" aria-labelledby="heading9"><small>PAGE 9 &nbsp; / &nbsp; THE WORKED EXAMPLE</small><h2 id="heading9">Changing all sites together</h2>
+<p>At each site, count occupied neighbours one step away along a coordinate axis. Write 1 if that count is odd and 0 if it is even. Read every input from the old block before writing the new block. This is the update M48.</p>
+<h3>A shortcut for working on paper</h3>
+<p>Within a slice, every square has two neighbours, one across and one vertically. Write J for their parity pattern. In a slice 3 the lower row is dark. Each square has one dark neighbour, so J(3) = F. In a full slice every square has two, giving J(F) = 0. Also J(0) = 0.</p>
+<p>Combine the left slice, the within-slice pattern and the right slice by exclusive or. At an end use zero for the missing slice.</p>
+<div class="wrap" role="region" aria-label="Table on page 9" tabindex="0"><table><thead><tr><th scope="col">x</th><th scope="col">Old</th><th scope="col">Left</th><th scope="col">Within J</th><th scope="col">Right</th><th scope="col">New</th></tr></thead><tbody>
+<tr><th scope="row">0</th><td>0</td><td>0</td><td>0</td><td>3</td><td>3</td></tr>
+<tr><th scope="row">1</th><td>3</td><td>0</td><td>F</td><td>3</td><td>C</td></tr>
+<tr><th scope="row">2</th><td>3</td><td>3</td><td>F</td><td>F</td><td>3</td></tr>
+<tr><th scope="row">3</th><td>F</td><td>3</td><td>0</td><td>0</td><td>3</td></tr>
+</tbody></table></div>
+<p class="formula">033F  →  3C33  →  3F0C  →  033F</p>
+<p>At (1,0,0), only (1,1,0) is occupied among the four neighbours. The new bit is 1, the leading bit of C.</p>
+<p>The third update returns to the start. Six observations, including the initial state, therefore show the same three states twice.</p>
+<p><a href="../proofs/Observation.lean">Observation.orbit</a> checks the six states. The companion scan compares the shift rule with explicit neighbours at all 65,536 starts.</p>
+<nav class="linkline" aria-label="Page 9 navigation"><a href="#p8">Previous</a><a href="#p2">Contents</a><a href="#p10">Next</a></nav></section>
+<section id="p10" aria-labelledby="heading10"><small>PAGE 10 &nbsp; / &nbsp; THE WORKED EXAMPLE</small><h2 id="heading10">Reading slices and maximal sites</h2>
+<h3>S00   A symbol for each slice</h3>
+<p>Substitute a symbol for each digit. Use the same column in the two rows below and keep the positions of all four slices. For example, C becomes 3. Seeing the symbol 3 leaves four possible original digits.</p>
+<div class="wrap" role="region" aria-label="Table on page 10" tabindex="0"><table><thead><tr><th scope="col">Digit</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th><th scope="col">E</th><th scope="col">F</th></tr></thead><tbody>
+<tr><th scope="row">S00</th><td>0</td><td>1</td><td>2</td><td>3</td><td>2</td><td>3</td><td>6</td><td>7</td><td>2</td><td>9</td><td>3</td><td>B</td><td>3</td><td>D</td><td>E</td><td>F</td></tr>
+</tbody></table></div>
+<p class="formula">3F0C  →  3F03</p>
+<h3>M09   The maximal occupied sites</h3>
+<p>A site lies below another if no coordinate is larger and at least one is smaller. Drop every occupied site below another occupied site. The survivors and all sites below them form the downward closure.</p>
+<p>Slices from left to right, each read by rows. x = 0, 3 = 0011, x = 1, F = 1111, x = 2, 0 = 0000, x = 3, C = 1100.</p>
+<p>Figure 3. At phase 2 the last slice occupies only the upper row. It cannot cover the bottom right square of slice 1 in the coordinate order.</p>
+<p>Two maximal sites remain. The full second slice contributes (1,1,1), of weight 0100. The last slice contributes (3,0,1), of weight 0004. Mark just these two sites in the output mask.</p>
+<p class="formula">0100  ⊕  0004  =  0104</p>
+<p>For 033F, the single maximal site (3,1,1) gives 0001.</p>
+<p>Lean reference   Observation.s00 and Observation.m09 define the readers. The profile is checked by <a href="../proofs/Observation.lean">Observation.readings</a>.</p>
+<nav class="linkline" aria-label="Page 10 navigation"><a href="#p9">Previous</a><a href="#p2">Contents</a><a href="#p11">Next</a></nav></section>
+<section id="p11" aria-labelledby="heading11"><small>PAGE 11 &nbsp; / &nbsp; THE WORKED EXAMPLE</small><h2 id="heading11">Following two possible starts</h2>
+<p>Suppose that only the readings reach us. For each phase, keep every initial word that agrees with all the readings received so far. The pool begins with all 65,536 words, including words outside the D4 catalogue.</p>
+<div class="wrap" role="region" aria-label="Table on page 11" tabindex="0"><table><thead><tr><th scope="col">Phase</th><th scope="col">State</th><th scope="col">S00</th><th scope="col">M09</th><th scope="col">S00 only</th><th scope="col">M09 only</th><th scope="col">Both</th></tr></thead><tbody>
+<tr><th scope="row">0</th><td>033F</td><td>033F</td><td>0001</td><td>16</td><td>32,768</td><td>16</td></tr>
+<tr><th scope="row">1</th><td>3C33</td><td>3333</td><td>0001</td><td>16</td><td>16,384</td><td>8</td></tr>
+<tr><th scope="row">2</th><td>3F0C</td><td>3F03</td><td>0104</td><td>16</td><td>512</td><td>2</td></tr>
+<tr><th scope="row">3</th><td>033F</td><td>033F</td><td>0001</td><td>16</td><td>512</td><td>2</td></tr>
+<tr><th scope="row">4</th><td>3C33</td><td>3333</td><td>0001</td><td>16</td><td>512</td><td>2</td></tr>
+<tr><th scope="row">5</th><td>3F0C</td><td>3F03</td><td>0104</td><td>16</td><td>64</td><td>1</td></tr>
+</tbody></table></div>
+<p>Table 2. The three right-hand columns count surviving starts after reading through the indicated phase. The State column is shown for checking only.</p>
+<h3>Why a repeated reading can matter</h3>
+<p>After phase 4 there are two candidates. Follow their actual states for one more step. The S00 readings agree. The two masks at phase 5 share 0100. Their other marked sites have weights 0004 and 0002 respectively.</p>
+<div class="wrap" role="region" aria-label="Table on page 11" tabindex="0"><table><thead><tr><th scope="col">Start</th><th scope="col">State at 4</th><th scope="col">State at 5</th><th scope="col">S00[5]</th><th scope="col">M09[5]</th></tr></thead><tbody>
+<tr><th scope="row">033F</th><td>3C33</td><td>3F0C</td><td>3F03</td><td>0104</td></tr>
+<tr><th scope="row">035F</th><td>5C53</td><td>3F0A</td><td>3F03</td><td>0102</td></tr>
+</tbody></table></div>
+<p>The observed value is 0104. That rules out 035F. A repeat in the true sequence can still tell us something new about a rival. The receiver had no right to assume that every candidate would repeat after three steps.</p>
+<p>Lean reference   <a href="../proofs/Observation.lean">Observation.prefixSizes</a> and <a href="../proofs/Observation.lean">Observation.finalPair</a>. The independent enumeration in Example.py also checks the two individual columns.</p>
+<nav class="linkline" aria-label="Page 11 navigation"><a href="#p10">Previous</a><a href="#p2">Contents</a><a href="#p12">Next</a></nav></section>
+<section id="p12" aria-labelledby="heading12"><small>PAGE 12 &nbsp; / &nbsp; THE WORKED EXAMPLE</small><h2 id="heading12">Why exactly three readings suffice</h2>
+<p>We can now shorten the record. A slot identifies a reader and its phase. Select three of the twelve slots and keep their values. Begin with the slice reading at phase 0.</p>
+<div class="wrap" role="region" aria-label="Table on page 12" tabindex="0"><table><thead><tr><th scope="col">Given in order</th><th scope="col">Remaining possible starts</th><th scope="col">Count</th></tr></thead><tbody>
+<tr><th scope="row">S00[0] = 033F</th><td>0abF with a, b each in {3, 5, A, C}</td><td>16</td></tr>
+<tr><th scope="row">M09[2] = 0104</th><td>033F   035F   03AF   03CF</td><td>4</td></tr>
+<tr><th scope="row">M09[5] = 0104</th><td>033F</td><td>1</td></tr>
+</tbody></table></div>
+<p>As a check, apply M09[5] immediately after S00[0]. The four survivors are 033F, 053F, 0A3F and 0C3F. Only 033F occurs in both four-word lists.</p>
+<h3>Proof that two slots cannot do the job</h3>
+<p>Compare the intended start with the following three rivals. Each row gives the entire list of slots at which its values differ from the intended record.</p>
+<div class="wrap" role="region" aria-label="Table on page 12" tabindex="0"><table><thead><tr><th scope="col">Rival</th><th scope="col">Slots of disagreement</th><th scope="col">What must be included</th></tr></thead><tbody>
+<tr><th scope="row">0337</th><td>S00 at phases 0 to 5</td><td>At least one S00 reading</td></tr>
+<tr><th scope="row">053F</th><td>M09 at phase 2 alone</td><td>M09[2]</td></tr>
+<tr><th scope="row">035F</th><td>M09 at phase 5 alone</td><td>M09[5]</td></tr>
+</tbody></table></div>
+<p>These three lists share no slots. To exclude every rival we must touch all three lists. Hence at least three slots are necessary. The first table shows that three suffice.</p>
+<p>The unit here is a labelled observation. A slot can carry a four-digit mask. This minimum applies to the target 033F among all words with no selector. <a href="#p28">Page 28</a> asks for one schedule that works for every target with two selector bits.</p>
+<p><a href="../proofs/Observation.lean">Observation.atLeastThree</a> and <a href="../proofs/Observation.lean">Observation.threeSuffice</a> prove the minimum. The scan tests all 220 triples. Any S00 slot works with the two required M09 slots.</p>
+<nav class="linkline" aria-label="Page 12 navigation"><a href="#p11">Previous</a><a href="#p2">Contents</a><a href="#p13">Next</a></nav></section>
+<section id="p13" aria-labelledby="heading13"><small>PAGE 13 &nbsp; / &nbsp; THE WORKED EXAMPLE</small><h2 id="heading13">Protecting the two history bits</h2>
+<p>The receiver has recovered 033F. There are still four possible sequences on <a href="#p7">page 7</a>. We need the rank 01, and we want to be able to read it even if one bit disappears and another is wrong.</p>
+<h3>Writing the six positions</h3>
+<p>Call the two rank bits a and b in that order. Write them in positions 3 and 5. Copy a into position 2 and b into position 4. In positions 1 and 6 put their exclusive or. Number the positions from 1, left to right.</p>
+<div class="wrap" role="region" aria-label="Table on page 13" tabindex="0"><table><thead><tr><th scope="col">Position</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th></tr></thead><tbody>
+<tr><th scope="row">Rule</th><td>a ⊕ b</td><td>a</td><td>a</td><td>b</td><td>b</td><td>a ⊕ b</td></tr>
+<tr><th scope="row">For 01</th><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td></tr>
+</tbody></table></div>
+<div class="wrap" role="region" aria-label="Table on page 13" tabindex="0"><table><thead><tr><th scope="col">Rank</th><th scope="col">Protected word</th><th scope="col">Positions carrying 1</th></tr></thead><tbody>
+<tr><th scope="row">00</th><td>000000</td><td>None</td></tr>
+<tr><th scope="row">01</th><td>100111</td><td>1, 4, 5, 6</td></tr>
+<tr><th scope="row">10</th><td>111001</td><td>1, 2, 3, 6</td></tr>
+<tr><th scope="row">11</th><td>011110</td><td>2, 3, 4, 5</td></tr>
+</tbody></table></div>
+<h3>Why the damage can be repaired</h3>
+<p>Every two distinct rows differ in exactly four places. One known gap can hide at most one difference. Three or more visible differences remain. A received message with one wrong visible bit cannot be within one difference of both rows.</p>
+<p>2e + s = 2 × 1 + 1 = 3 &lt; 4</p>
+<p>Here e counts wrong visible bits and s counts known gaps. The two-bit rank determines the history. The four extra positions protect that rank.</p>
+<p>Lean reference   <a href="../proofs/Side.lean">Side.codebook</a>, <a href="../proofs/Side.lean">Side.checkBits</a>, <a href="../proofs/Side.lean">Side.distanceFour</a> and <a href="../proofs/Side.lean">Side.budget</a>. This is the two-data-bit instance of the shortened extended Hamming code used in 017.</p>
+<nav class="linkline" aria-label="Page 13 navigation"><a href="#p12">Previous</a><a href="#p2">Contents</a><a href="#p14">Next</a></nav></section>
+<section id="p14" aria-labelledby="heading14"><small>PAGE 14 &nbsp; / &nbsp; THE WORKED EXAMPLE</small><h2 id="heading14">Repairing a missing bit and a wrong bit</h2>
+<p>The sender wrote 100111. Erase position 1 without shifting the other positions, then change position 6. The receiver knows where the gap is. It does not know which of the remaining bits is wrong.</p>
+<p class="formula">100111  →  ?00111  →  ?00110</p>
+<p>Ignore the question mark and compare the five visible bits against each protected word. Keep a row only when it disagrees at most once.</p>
+<div class="wrap" role="region" aria-label="Table on page 14" tabindex="0"><table><thead><tr><th scope="col">Rank</th><th scope="col">Word</th><th scope="col">Disagreeing positions</th><th scope="col">Distance</th></tr></thead><tbody>
+<tr><th scope="row">00</th><td>000000</td><td>4, 5</td><td>2</td></tr>
+<tr><th scope="row">01</th><td>100111</td><td>6</td><td>1</td></tr>
+<tr><th scope="row">10</th><td>111001</td><td>2, 3, 4, 5, 6</td><td>5</td></tr>
+<tr><th scope="row">11</th><td>011110</td><td>2, 3</td><td>2</td></tr>
+</tbody></table></div>
+<p>Only the second row qualifies. Restore position 1 to 1 and correct position 6 to 1. Now read positions 3 and 5. They contain 0 and 1, respectively. The original rank is 01.</p>
+<h3>Where this promise ends</h3>
+<p>Starting with 000000, two flips can produce 100100. No row lies within one error and the decoder rejects it. A third flip can produce 100110, just one position away from 100111. The decoder then returns 01, although the original rank was 00.</p>
+<p>This decoder rejects all messages with two gaps. With no visible errors, two gaps are always repairable. Exercise 4 adds one visible error and shows where recovery fails.</p>
+<p>Lean reference   <a href="../proofs/Side.lean">Side.bookDistances</a>, <a href="../proofs/Side.lean">Side.bookReturn</a>, <a href="../proofs/Side.lean">Side.doubleFlip</a> and <a href="../proofs/Side.lean">Side.tripleFlip</a>. The exercise lets the reader edit all six positions.</p>
+<nav class="linkline" aria-label="Page 14 navigation"><a href="#p13">Previous</a><a href="#p2">Contents</a><a href="#p15">Next</a></nav></section>
+<section id="p15" aria-labelledby="heading15"><small>PAGE 15 &nbsp; / &nbsp; THE WORKED EXAMPLE</small><h2 id="heading15">Recovering the English sentence</h2>
+<p>Combine the recovered word 033F and rank 01 in sequence mode. Read row 1 of Table 1, counting from zero. It gives the terms 0330 and 000F, in precisely that order. A last exclusive or checks their value.</p>
+<p class="formula">(033F, 01)  →  (0330, 000F)</p>
+<p>The two fields on the left are the word and the rank, in that order.</p>
+<h3>English   ·   recovered record</h3>
+<p class="formula">HRCQ-015.1 · core.en@1 · Sequence = 0330 ⊕ 000F · Result = 033F · Side bits = 01</p>
+<h3>German   ·   change of template</h3>
+<p class="formula">HRCQ-015.1 · core.de@1 · Folge = 0330 ⊕ 000F · Ergebnis = 033F · Seitenbits = 01</p>
+<h3>English   ·   back-translation</h3>
+<p class="formula">HRCQ-015.1 · core.en@1 · Sequence = 0330 ⊕ 000F · Result = 033F · Side bits = 01</p>
+<p>Each sentence occupies one line in the file. At the printed line break, use one ordinary space after the middle dot.</p>
+<h3>What has been preserved?</h3>
+<p>The first and last strings agree character for character. Reading the last line returns the same ordered pair. The labels change with the template. The terms, their order, the result and the two side bits remain fixed.</p>
+<p>Try changing only Side bits = 01 to Side bits = 00. The result is still plausible but the order now contradicts the rank. The English parser rejects the altered sentence.</p>
+<p><a href="../proofs/RoundTrip.lean">RoundTrip.printed</a>, backTranslation and noSilentRelabel check these templates. Translation of free prose is outside their scope.</p>
+<nav class="linkline" aria-label="Page 15 navigation"><a href="#p14">Previous</a><a href="#p2">Contents</a><a href="#p16">Next</a></nav></section>
+<section id="p16" aria-labelledby="heading16"><small>PAGE 16 &nbsp; / &nbsp; THE WORKED EXAMPLE</small><h2 id="heading16">What the return theorem guarantees</h2>
+<p>Return theorem. Choose any of the four shortest ordered pairs for 033F. Supply its three intact, correctly labelled observation values and the protected rank with at most one known gap and one wrong visible bit. The return procedure recovers the original pair. It also recovers the pair after writing an English record, translating it into German and translating it back.</p>
+<h3>Proof</h3>
+<p>1. Determine the word. Each legal pair gives 033F. The three readings select precisely this word among all 65,536 possible starts by the argument on <a href="#p12">page 12</a>.</p>
+<p>2. Determine the row. The legal pair occurs in exactly one row of Table 1. Its rank lies between zero and three. By the distance argument on <a href="#p13">page 13</a> the damaged side word selects only that rank.</p>
+<p>3. Recover the ordered pair. Reading the recovered row returns its first and second terms in order. Interchanging them would select a different row.</p>
+<p>4. Recover the writing. For each of the four ranks both template parsers return the rank with which the record was written. Applying the English parser and then writing German, and doing the reverse, therefore preserves the rank. Reading the final English line returns the same pair. This proves the claim.</p>
+<h3>What the receiver is allowed to know</h3>
+<p>Both ends use the same catalogue, word layout, open boundary, start phase, update rule, code and order convention. The receiver gets no copy of either term. A changed phase label or a damaged observation falls outside this theorem.</p>
+<p><a href="../proofs/RoundTrip.lean">RoundTrip.complete</a> covers every admissible received message for every valid ordered pair in this class. The next page gives the proof for the printed example.</p>
+<nav class="linkline" aria-label="Page 16 navigation"><a href="#p15">Previous</a><a href="#p2">Contents</a><a href="#p17">Next</a></nav></section>
+<section id="p17" aria-labelledby="heading17"><small>PAGE 17 &nbsp; / &nbsp; THE WORKED EXAMPLE</small><h2 id="heading17">Reading the Lean proof</h2>
+<p>The following two extracts are taken directly from <a href="../proofs/RoundTrip.lean">RoundTrip.lean</a>. The prefix 0x declares hexadecimal notation. A line ending in := by states the claim. The indented lines below it are the proof.</p>
+<h3>The receiver returns the ordered pair</h3>
+<pre><code>theorem recovered :
+    restore (0x033F,0x0104,0x0104) Side.received = some (0x0330,0x000F) := by
+  unfold restore
+  rw [Side.bookReturn]
+  change ((Observation.recover 0x033F 0x0104 0x0104).bind _) = _
+  rw [Observation.return033F]
+  rfl</code></pre>
+<p>The proof unfolds the decoder, replaces the damaged word by its proved rank and replaces the three readings by their proved start. The last line checks equality by definition.</p>
+<h3>The final English line also comes back</h3>
+<pre><code>theorem finalLine :
+    ((restore (0x033F,0x0104,0x0104) Side.received).bind writeEnglish).bind back =
+    some english := by
+  rw [recovered]
+  change back english = _
+  unfold back
+  rw [printed.1]
+  exact printed.2.1</code></pre>
+<p>The first rewrite uses the ordered pair just obtained. The next line evaluates the writer. The two parts of printed establish the exact German and English strings. A failed operation would return none and stop this chain.</p>
+<p>To locate the general theorem, open <a href="../proofs/RoundTrip.lean">RoundTrip.lean</a> and look for theorem complete. The proof register links each named result to its source.</p>
+<p>In Lean, rw rewrites using an equality and rfl checks equality by reduction. The function bind passes a successful result to the next operation and propagates a failure unchanged.</p>
+<nav class="linkline" aria-label="Page 17 navigation"><a href="#p16">Previous</a><a href="#p2">Contents</a><a href="#p18">Next</a></nav></section>
+<section id="p18" aria-labelledby="heading18"><small>PAGE 18 &nbsp; / &nbsp; PRACTICE</small><h2 id="heading18">A case that stays ambiguous</h2>
+<p>Keep both readers and all six phases. Change the start to 05A5. This word is outside D4. It is a legal input in the full observation model.</p>
+<div class="wrap" role="region" aria-label="Table on page 18" tabindex="0"><table><thead><tr><th scope="col">Readers</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th></tr></thead><tbody>
+<tr><th scope="row">S00 and M09</th><td>32</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td></tr>
+<tr><th scope="row">Both plus S14</th><td>4</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+</tbody></table></div>
+<p>Table 3. Counts of remaining starts after each phase, with the same initial pool of 65,536 words.</p>
+<p>These four starts agree forever under S00 and M09. Every state returns after six updates, as proved on <a href="#p25">page 25</a>.</p>
+<p class="formula">03A3     03C3     05A5     05C5</p>
+<p>There are two ways forward. An independently supplied two-bit index can identify the third word, 10 in increasing order. Alternatively, S14 records multiplicities in a rotated XY view and drops the Z position. With S14 available from the source, only 05A5 survives after phase 1.</p>
+<h3>Which ambiguity are we resolving?</h3>
+<p>The extra index in this example selects a starting word. The rank on <a href="#p7">page 7</a> selects a history for a known word. The two indices can both have width two while answering different questions.</p>
+<div class="wrap" role="region" aria-label="Table on page 18" tabindex="0"><table><thead><tr><th scope="col">Starts per record</th><th scope="col">Records</th><th scope="col">Starts accounted for</th></tr></thead><tbody>
+<tr><th scope="row">1</th><td>62,224</td><td>62,224</td></tr>
+<tr><th scope="row">2</th><td>1,584</td><td>3,168</td></tr>
+<tr><th scope="row">4</th><td>36</td><td>144</td></tr>
+<tr><th scope="row">Total</th><td>63,844</td><td>65,536</td></tr>
+</tbody></table></div>
+<p>Table 4. All six-phase S00 and M09 records, counted by the number of possible starts. The counts are exhaustive. The upper bound of four also has a general proof for this block.</p>
+<nav class="linkline" aria-label="Page 18 navigation"><a href="#p17">Previous</a><a href="#p2">Contents</a><a href="#p19">Next</a></nav></section>
+<section id="p19" aria-labelledby="heading19"><small>PAGE 19 &nbsp; / &nbsp; PRACTICE</small><h2 id="heading19">Exercises</h2>
+<p>The four questions use the same conventions as the worked example. All the information needed is on pages 4 to 15. Worked answers are on <a href="#p20">page 20</a>.</p>
+<h3>1    Change the order</h3>
+<p>Take the sequence 0FFF ⊕ 0CC0. Compute the result in binary groups, look up its rank and construct the protected six-position word. Which part of the record changes if the two terms exchange places?</p>
+<h3>2    Test the shorter record</h3>
+<p>The only readings supplied are S00[0] = 033F and M09[5] = 0104. List the possible starts. Select one additional slot that resolves the example. Give a rival showing why another S00 reading alone will fail.</p>
+<h3>3    Read a damaged message</h3>
+<p>The result word is known to be 033F. Receive the message below. Write the four visible distances in rank order. Recover the sequence and give the final English side field.</p>
+<p>1?1000</p>
+<h3>4    Change the rule for missing positions</h3>
+<p>A proposed receiver will accept two gaps as well as one visible error. Compare the next message with the protected words for 00 and 01. Can a deterministic receiver always choose the right rank under that proposal?</p>
+<p>?00?10</p>
+<p>The interactive exercise uses the original one-gap rule throughout. For question 4, use the distance table directly. The counterexample asks about a proposed extension.</p>
+<nav class="linkline" aria-label="Page 19 navigation"><a href="#p18">Previous</a><a href="#p2">Contents</a><a href="#p20">Next</a></nav></section>
+<section id="p20" aria-labelledby="heading20"><small>PAGE 20 &nbsp; / &nbsp; PRACTICE</small><h2 id="heading20">Worked answers</h2>
+<h3>1    Row numbers retain the order</h3>
+<p>The middle groups give 1111 ⊕ 1100 = 0011. The outside groups give 0000 and 1111. Thus the result is 033F. Row 3 has rank 11, and its protected word is 011110. Reversal selects row 2, rank 10, with protected word 111001. The two terms exchange places in the sentence. The result stays fixed.</p>
+<h3>2    A missing phase</h3>
+<p>The survivors are 033F, 053F, 0A3F and 0C3F. Reading M09[2] = 0104 leaves 033F. The rival 053F agrees at every S00 phase. Its only disagreement over the twelve slots is at M09[2], where it gives 0102.</p>
+<h3>3    Repair and read</h3>
+<p>Ignore position 2. Compare positions 1, 3, 4, 5 and 6 in that order.</p>
+<div class="wrap" role="region" aria-label="Table on page 20" tabindex="0"><table><thead><tr><th scope="col">Rank</th><th scope="col">Protected word</th><th scope="col">Visible digits</th><th scope="col">Distance to 11000</th></tr></thead><tbody>
+<tr><th scope="row">00</th><td>000000</td><td>00000</td><td>2</td></tr>
+<tr><th scope="row">01</th><td>100111</td><td>10111</td><td>4</td></tr>
+<tr><th scope="row">10</th><td>111001</td><td>11001</td><td>1</td></tr>
+<tr><th scope="row">11</th><td>011110</td><td>01110</td><td>3</td></tr>
+</tbody></table></div>
+<p>The third row is the only one within one error. Read 0CC0 ⊕ 0FFF and write Side bits = 10.</p>
+<h3>4    Two possible originals</h3>
+<p>The visible digits of ?00?10 disagree with 000000 only at position 5 and with 100111 only at position 6. Either starting rank is possible. No decoder using only those digits can guarantee which was sent.</p>
+<nav class="linkline" aria-label="Page 20 navigation"><a href="#p19">Previous</a><a href="#p2">Contents</a><a href="#p21">Next</a></nav></section>
+<section id="p21" aria-labelledby="heading21"><small>PAGE 21 &nbsp; / &nbsp; JOINT RETURN</small><h2 id="heading21">Seven possible outcomes</h2>
+<p>Suppose two messengers arrive with the same correctly reconstructed sentence. Can we tell which reader passed it on? The answer depends on what the final record retains about its route.</p>
+<h3>One set of candidates</h3>
+<p>Write down every permitted triple of word, construction and route. Delete a row if it conflicts with any evidence accepted as binding. Call the remaining set R. Count distinct values in each column of this same set. A count of zero means incompatible, one means unique and two or more mean ambiguous.</p>
+<div class="wrap" role="region" aria-label="Table on page 21" tabindex="0"><table><thead><tr><th scope="col">Word</th><th scope="col">Construction</th><th scope="col">Route</th><th scope="col">Example</th></tr></thead><tbody>
+<tr><th scope="row">Unique</th><td>Unique</td><td>Unique</td><td>T13</td></tr>
+<tr><th scope="row">Unique</th><td>Unique</td><td>Ambiguous</td><td>T01</td></tr>
+<tr><th scope="row">Unique</th><td>Ambiguous</td><td>Unique</td><td>T16</td></tr>
+<tr><th scope="row">Unique</th><td>Ambiguous</td><td>Ambiguous</td><td>T06</td></tr>
+<tr><th scope="row">Ambiguous</th><td>Ambiguous</td><td>Unique</td><td>T10</td></tr>
+<tr><th scope="row">Ambiguous</th><td>Ambiguous</td><td>Ambiguous</td><td>T09</td></tr>
+<tr><th scope="row">Incompatible</th><td>Incompatible</td><td>Incompatible</td><td>T05</td></tr>
+</tbody></table></div>
+<p>The examples are indexed under CASE1. Changing a label’s language leaves the route unchanged.</p>
+<h3>Why the list stops here</h3>
+<p>If R is empty, every column is empty. Otherwise each column has two possible verdicts. That gives eight combinations. Each construction evaluates to one word, so a unique construction rules out an ambiguous word for either verdict on the route. Six possibilities remain, plus the empty case.</p>
+<p>One value per column gives a single triple. It recovers the actual history if that history was listed and all binding evidence was correct.</p>
+<p>Lean proves the classification and supplies witnesses in <a href="../proofs/JointReturn.lean">JointReturn.exactlySeven</a>. See also <a href="../proofs/JointReturn.lean">JointReturn.uniqueTriple</a> and <a href="../proofs/JointReturn.lean">JointReturn.reliable</a>.</p>
+<nav class="linkline" aria-label="Page 21 navigation"><a href="#p20">Previous</a><a href="#p2">Contents</a><a href="#p22">Next</a></nav></section>
+<section id="p22" aria-labelledby="heading22"><small>PAGE 22 &nbsp; / &nbsp; JOINT RETURN</small><h2 id="heading22">A quartet inside the catalogue</h2>
+<p>Begin with the six aligned pairs of S00 and M09 readings for 53C5. Four possible starting words remain. Unlike the example on <a href="#p18">page 18</a>, all four belong to D4. Each admits twelve shortest ordered constructions.</p>
+<p class="formula">33A5      35A3      53C5      55C3</p>
+<h3>One more view</h3>
+<p>S14 counts occupied sites along the z direction. Represent each row of two bits by the smallest pair with the same count. Thus 10 becomes 01 and the other three rows stay as they are.</p>
+<div class="wrap" role="region" aria-label="Table on page 22" tabindex="0"><table><thead><tr><th scope="col">Possible start</th><th scope="col">33A5</th><th scope="col">35A3</th><th scope="col">53C5</th><th scope="col">55C3</th></tr></thead><tbody>
+<tr><th scope="row">S14 at phase 0</th><td>3355</td><td>3553</td><td>53C5</td><td>55C3</td></tr>
+</tbody></table></div>
+<p>In this example every construction can come from either S00 or S05 before reaching M09. The extra view, then the rank, then the predecessor remove different uncertainties.</p>
+<div class="wrap" role="region" aria-label="Table on page 22" tabindex="0"><table><thead><tr><th scope="col">Evidence retained</th><th scope="col">Words</th><th scope="col">Constructions</th><th scope="col">Routes</th><th scope="col">Triples</th></tr></thead><tbody>
+<tr><th scope="row">Full paired profile</th><td>4</td><td>48</td><td>2</td><td>96</td></tr>
+<tr><th scope="row">Add S14[0] = 53C5</th><td>1</td><td>12</td><td>2</td><td>24</td></tr>
+<tr><th scope="row">Add local rank 0000</th><td>1</td><td>1</td><td>2</td><td>2</td></tr>
+<tr><th scope="row">Confirm S00</th><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+</tbody></table></div>
+<p class="formula">0069  ⊕  53AC  =  53C5</p>
+<p>There is a second way to identify this pair. Group the 48 constructions by increasing word. The first two groups occupy ranks 0 through 23. The global rank 011000 is 24, the first row for the third word. It supplies both the word and its local rank. Two routes still fit.</p>
+<p>If the catalogue links a rank to a particular route, do the filtering before multiplying counts. Cases T19 and T20 show the effect of this extra restriction.</p>
+<nav class="linkline" aria-label="Page 22 navigation"><a href="#p21">Previous</a><a href="#p2">Contents</a><a href="#p23">Next</a></nav></section>
+<section id="p23" aria-labelledby="heading23"><small>PAGE 23 &nbsp; / &nbsp; JOINT RETURN</small><h2 id="heading23">A rank changes its meaning</h2>
+<p>An editor decides to sort the list of constructions by first term. The row numbers look familiar. The second row still carries the rank 01. Read that row in each order.</p>
+<div class="wrap" role="region" aria-label="Table on page 23" tabindex="0"><table><thead><tr><th scope="col">Order</th><th scope="col">Rank</th><th scope="col">First</th><th scope="col">Second</th><th scope="col">Result</th></tr></thead><tbody>
+<tr><th scope="row">Grouped by set</th><td>01</td><td>5555</td><td>0550</td><td>5005</td></tr>
+<tr><th scope="row">Lexicographic</th><td>01</td><td>0AA0</td><td>5AA5</td><td>5005</td></tr>
+</tbody></table></div>
+<h3>Preserving the sequence</h3>
+<p>Decode the pair under the old convention. Find that exact ordered pair in the new list and write its new rank. The necessary conversion for 5005 is small enough to print in full.</p>
+<div class="wrap" role="region" aria-label="Table on page 23" tabindex="0"><table><thead><tr><th scope="col">Grouped rank</th><th scope="col">Pair in order</th><th scope="col">Lexical rank</th></tr></thead><tbody>
+<tr><th scope="row">00</th><td>0550 ⊕ 5555</td><td>00</td></tr>
+<tr><th scope="row">01</th><td>5555 ⊕ 0550</td><td>10</td></tr>
+<tr><th scope="row">10</th><td>0AA0 ⊕ 5AA5</td><td>01</td></tr>
+<tr><th scope="row">11</th><td>5AA5 ⊕ 0AA0</td><td>11</td></tr>
+</tbody></table></div>
+<p>The first and last ranks stay fixed. The two middle ranks change places. Applying this same conversion twice returns to the original rank. A different word can have an entirely different conversion table.</p>
+<h3>How often does this matter?</h3>
+<p>Across 356,138 shortest ordered constructions in D4, 5,301 kept their rank under the new ordering. For the other 350,837, copying the number would select the wrong sequence. Converting through the sequence restored every original record.</p>
+<p>The two orderings are compared in <a href="../proofs/RankEvidence.lean">RankEvidence.lean</a>. The full count is a separate enumeration in the examples directory.</p>
+<nav class="linkline" aria-label="Page 23 navigation"><a href="#p22">Previous</a><a href="#p2">Contents</a><a href="#p24">Next</a></nav></section>
+<section id="p24" aria-labelledby="heading24"><small>PAGE 24 &nbsp; / &nbsp; JOINT RETURN</small><h2 id="heading24">A route needs its own evidence</h2>
+<p>For 033F the recovered pair is 0330 ⊕ 000F. Now ask which reader preceded M09. Suppose the only choices are S00 and S05, and either may forward exactly the same payload.</p>
+<p>Either S00 or S05 can send the same record to M09. The record contains 033F and rank 01.</p>
+<p>Two predecessors reach the same final reader. Reading the payload again cannot distinguish them.</p>
+<div class="wrap" role="region" aria-label="Table on page 24" tabindex="0"><table><thead><tr><th scope="col">What counts as binding?</th><th scope="col">Possible predecessors</th></tr></thead><tbody>
+<tr><th scope="row">Neither claim</th><td>S00 or S05</td></tr>
+<tr><th scope="row">Require S05</th><td>S05</td></tr>
+<tr><th scope="row">Trust S00, treat S05 as a fallible claim</th><td>S00</td></tr>
+<tr><th scope="row">Require both S00 and S05</th><td>None</td></tr>
+</tbody></table></div>
+<h3>A fixed plan</h3>
+<p>If every step has an agreed inverse and the route is fixed in advance, follow those inverses in reverse order. No route field is needed to follow that plan. To establish that the sender actually followed it, the receiver needs separate evidence.</p>
+<h3>A free choice</h3>
+<p>One predecessor chosen freely among 24 needs five bits in a dedicated field of fixed width. Four bits allow only 16 labels. Five allow 32. The extra field identifies the reported predecessor, with the same need for reliable evidence.</p>
+<p><a href="../proofs/RouteEvidence.lean">RouteEvidence.noInverseWithClaim</a> gives a failure of recovery from a fallible claim. In this example a contradiction empties the entire joint set, even after a successful word return.</p>
+<nav class="linkline" aria-label="Page 24 navigation"><a href="#p23">Previous</a><a href="#p2">Contents</a><a href="#p25">Next</a></nav></section>
+<section id="p25" aria-labelledby="heading25"><small>PAGE 25 &nbsp; / &nbsp; JOINT RETURN</small><h2 id="heading25">Why six updates close the cycle</h2>
+<p>Write the four digits from left to right as A, B, C and D. The operation J from <a href="#p9">page 9</a> replaces each square by the parity of its two neighbours in the same slice. Applying J twice gives zero. There are two ways to return to a square and two to reach its diagonally opposite square.</p>
+<h3>Two steps at once</h3>
+<p>The first updated slice is J(A) ⊕ B. Its neighbour becomes A ⊕ J(B) ⊕ C. On the second update the two copies of J(B) cancel. The result is A ⊕ C. At the second slice the two copies of A’s within-slice contribution cancel, as do the two copies of B and the two copies of C’s contribution. Only D remains.</p>
+<div class="wrap" role="region" aria-label="Table on page 25" tabindex="0"><table><thead><tr><th scope="col">Updates</th><th scope="col">First</th><th scope="col">Second</th><th scope="col">Third</th><th scope="col">Fourth</th></tr></thead><tbody>
+<tr><th scope="row">0</th><td>A</td><td>B</td><td>C</td><td>D</td></tr>
+<tr><th scope="row">2</th><td>A ⊕ C</td><td>D</td><td>A</td><td>B ⊕ D</td></tr>
+<tr><th scope="row">4</th><td>C</td><td>B ⊕ D</td><td>A ⊕ C</td><td>B</td></tr>
+<tr><th scope="row">6</th><td>A</td><td>B</td><td>C</td><td>D</td></tr>
+</tbody></table></div>
+<p>Each row follows from the one above by the same two-step rule. This argument uses the open ends and the square cross-section.</p>
+<h3>Check it on the example</h3>
+<p class="formula">033F  →  3F0C  →  3C33  →  033F</p>
+<p>Each arrow on this line covers two updates. The orbit on <a href="#p9">page 9</a> takes three single updates to return. Every starting word returns after six updates, although a particular orbit can be shorter.</p>
+<p>This also gives the inverse of one update. Run five more. For two updates, run four more. The latter inverse is the last step of the decoder on <a href="#p29">page 29</a>.</p>
+<p><a href="../proofs/Period.lean">Period.channel</a> and <a href="../proofs/Period.lean">Period.loop</a> prove the identity for every 16-bit word. In the proof, slice 0 is the rightmost digit. It corresponds to the printed x = 3.</p>
+<nav class="linkline" aria-label="Page 25 navigation"><a href="#p24">Previous</a><a href="#p2">Contents</a><a href="#p26">Next</a></nav></section>
+<section id="p26" aria-labelledby="heading26"><small>PAGE 26 &nbsp; / &nbsp; JOINT RETURN</small><h2 id="heading26">Two starts for the same record</h2>
+<p>Write the two complete rows from <a href="#p11">page 11</a> on a strip. Move the first two columns to the far end, keeping the rows together. The strip now starts at the old phase 2.</p>
+<div class="wrap" role="region" aria-label="Table on page 26" tabindex="0"><table><thead><tr><th scope="col">Phase</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th></tr></thead><tbody>
+<tr><th scope="row">S00</th><td>033F</td><td>3333</td><td>3F03</td><td>033F</td><td>3333</td><td>3F03</td></tr>
+<tr><th scope="row">M09</th><td>0001</td><td>0001</td><td>0104</td><td>0001</td><td>0001</td><td>0104</td></tr>
+<tr><th scope="row">S00 shifted</th><td>3F03</td><td>033F</td><td>3333</td><td>3F03</td><td>033F</td><td>3333</td></tr>
+<tr><th scope="row">M09 shifted</th><td>0104</td><td>0001</td><td>0001</td><td>0104</td><td>0001</td><td>0001</td></tr>
+</tbody></table></div>
+<p>Now take a receiver that treats the first supplied position as phase 0. Use the complete D4 observation and construction record in order mode. Keep the same joint rank field 01 throughout.</p>
+<div class="wrap" role="region" aria-label="Table on page 26" tabindex="0"><table><thead><tr><th scope="col">Left shift</th><th scope="col">Returned word</th><th scope="col">Ordered construction</th></tr></thead><tbody>
+<tr><th scope="row">0 or 3</th><td>033F</td><td>0330 ⊕ 000F</td></tr>
+<tr><th scope="row">1 or 4</th><td>Rejected</td><td>3C33 needs five rank bits</td></tr>
+<tr><th scope="row">2 or 5</th><td>3F0C</td><td>3C3C ⊕ 0330</td></tr>
+</tbody></table></div>
+<h3>The missing datum</h3>
+<p>At shift 1 the word 3C33 has 32 ordered constructions. Rank one needs 00001. The supplied 01 is too short. At shift 2 a valid rank can still give the wrong origin. If the shift is known, undo it on both full rows. If it is unknown, try every permitted shift and keep every distinct compatible answer.</p>
+<p>These are full paired observations and a joint rank. The three-slot exercise on <a href="#p12">page 12</a> assumes the phase labels are already correct. Its guarantee remains conditional on that assumption.</p>
+<p>For an independent check, run the examples from <a href="#p42">page 42</a>. <a href="#p27">Page 27</a> separates the cost of locating a word from the cost of identifying its construction.</p>
+<nav class="linkline" aria-label="Page 26 navigation"><a href="#p25">Previous</a><a href="#p2">Contents</a><a href="#p27">Next</a></nav></section>
+<section id="p27" aria-labelledby="heading27"><small>PAGE 27 &nbsp; / &nbsp; UNIVERSAL RECOVERY</small><h2 id="heading27">The cost of losing the origin</h2>
+<p>Keep the complete six readings for each reader. Allow all 65,536 starts. The sender knows the original word and the common shift. How many extra bits must a field of fixed width have to identify the original word in the worst case?</p>
+<div class="wrap" role="region" aria-label="Table on page 27" tabindex="0"><table><thead><tr><th scope="col">Shared information</th><th scope="col">Allowed shifts</th><th scope="col">Largest group</th><th scope="col">Bits</th></tr></thead><tbody>
+<tr><th scope="row">Known phase origin</th><td>0</td><td>4</td><td>2</td></tr>
+<tr><th scope="row">End station only</th><td>0, 2, 4</td><td>12</td><td>4</td></tr>
+<tr><th scope="row">Free entry</th><td>0 through 5</td><td>24</td><td>5</td></tr>
+</tbody></table></div>
+<p>The middle row assumes a calibrated departure, four stations on a cycle and one phase step per station change. The final station determines shift parity. After removing the known parity, only three even offsets remain.</p>
+<h3>The same profile in six positions</h3>
+<p>Take the profile of 03A3. Each row lists four starts whose profiles become that target under the indicated left shift of both rows.</p>
+<div class="wrap" role="region" aria-label="Table on page 27" tabindex="0"><table><thead><tr><th scope="col">Shift</th><th scope="col">First</th><th scope="col">Second</th><th scope="col">Third</th><th scope="col">Fourth</th></tr></thead><tbody>
+<tr><th scope="row">0</th><td>03A3</td><td>03C3</td><td>05A5</td><td>05C5</td></tr>
+<tr><th scope="row">1</th><td>F0A3</td><td>F0A5</td><td>F0C3</td><td>F0C5</td></tr>
+<tr><th scope="row">2</th><td>A0A3</td><td>A0A5</td><td>C0C3</td><td>C0C5</td></tr>
+<tr><th scope="row">3</th><td>A350</td><td>A550</td><td>C330</td><td>C530</td></tr>
+<tr><th scope="row">4</th><td>A300</td><td>A500</td><td>C300</td><td>C500</td></tr>
+<tr><th scope="row">5</th><td>33F3</td><td>35F5</td><td>53F3</td><td>55F5</td></tr>
+</tbody></table></div>
+<p>Each aligned profile permits at most four words by the decoder on the next two pages. Three shifts give at most twelve words. Six give at most twenty-four. The table attains both bounds without a duplicate. Number the candidates from zero. The first powers of two large enough are 4, 16 and 32.</p>
+<p><a href="../proofs/Adaptive.lean">Adaptive.exactWidths</a> proves the three widths. Each includes the needed alignment information. It pays for word recovery alone. No construction rank is included.</p>
+<nav class="linkline" aria-label="Page 27 navigation"><a href="#p26">Previous</a><a href="#p2">Contents</a><a href="#p28">Next</a></nav></section>
+<section id="p28" aria-labelledby="heading28"><small>PAGE 28 &nbsp; / &nbsp; UNIVERSAL RECOVERY</small><h2 id="heading28">Six observations in four phases</h2>
+<p>The exercise on <a href="#p12">page 12</a> singles out one target. We now need one rule that works for every word. Choose the slots before seeing the input. Allow two additional bits from the sender. Assume a known phase origin and intact measurements.</p>
+<h3>Read four consecutive phases</h3>
+<p>Keep S00 in full at phases 2 and 3. At all four phases keep just the last hexadecimal digit of M09. The dashes mark slots we never need to read.</p>
+<div class="wrap" role="region" aria-label="Table on page 28" tabindex="0"><table><thead><tr><th scope="col">Phase</th><th scope="col">State for checking</th><th scope="col">S00</th><th scope="col">Last digit of M09</th></tr></thead><tbody>
+<tr><th scope="row">0</th><td>033F</td><td>—</td><td>1</td></tr>
+<tr><th scope="row">1</th><td>3C33</td><td>—</td><td>1</td></tr>
+<tr><th scope="row">2</th><td>3F0C</td><td>3F03</td><td>4</td></tr>
+<tr><th scope="row">3</th><td>033F</td><td>033F</td><td>1</td></tr>
+</tbody></table></div>
+<h3>The sender chooses two bits</h3>
+<p>Use the state after two updates. Number the bits from the right, starting at zero. For each comparison, take the first bit when they differ. If they agree, take the bit eight places farther to the left.</p>
+<p class="formula">3F0C  =  0011 1111 0000 1100</p>
+<div class="wrap" role="region" aria-label="Table on page 28" tabindex="0"><table><thead><tr><th scope="col">Selector bit</th><th scope="col">Compare</th><th scope="col">Decision</th><th scope="col">Value</th></tr></thead><tbody>
+<tr><th scope="row">Low</th><td>1 and 2</td><td>0 differs from 1. Take bit 1.</td><td>0</td></tr>
+<tr><th scope="row">High</th><td>5 and 6</td><td>Both zero. Take bit 13.</td><td>1</td></tr>
+</tbody></table></div>
+<p>Write the high bit first. The selector is 10. The same six readings admit exactly two starts, 033F and 035F. Their selectors are 10 and 00. The extra field chooses 033F.</p>
+<p><a href="../proofs/Joint.lean">Joint.both</a> proves the joint minimum of six fixed slots and four phases. The displayed packet uses 2 × 16 + 4 × 4 + 2 = 50 bits. This is a rule for reading measurements. The original word fits in 16 bits.</p>
+<nav class="linkline" aria-label="Page 28 navigation"><a href="#p27">Previous</a><a href="#p2">Contents</a><a href="#p29">Next</a></nav></section>
+<section id="p29" aria-labelledby="heading29"><small>PAGE 29 &nbsp; / &nbsp; UNIVERSAL RECOVERY</small><h2 id="heading29">How the decoder finds the word</h2>
+<p>There is a direct way to check a received record. Try every word from 0000 to FFFF. Keep the words that match the six values and selector on <a href="#p28">page 28</a>. Exactly one survives for a valid transmission. Why can two different starts never survive together?</p>
+<h3>1    Change the starting point</h3>
+<p>Call the phase-2 state U and its successor V. Read the M09 digits in the order 2, 3, 0, 1. By the six-step identity these are phases 0, 1, 4 and 5 relative to U. The two complete S00 readings now describe U and V.</p>
+<h3>2    Recover three quantities in each slice</h3>
+<p>For this proof count slices from the right. In a slice keep the two outside bits and the exclusive or of the two middle bits. For slice 0 these quantities follow from the S00 symbol and last M09 digit by a sixteen-row check. Four updates put slice 2 on the right, so the same test works for slice 2 of both U and V.</p>
+<p>These three quantities respect exclusive or and determine the effect of J. The right edge of V now gives slice 1 of U after cancelling the contribution of J. Slice 2 of V gives slice 3 of U after cancelling J and slice 1. All four triples are known.</p>
+<h3>3    Resolve two pairs of slices</h3>
+<p>Pair slice 0 with 2 and slice 1 with 3. Equal middle bits are determined by S00 and the triple. If just one slice has unequal middle bits the selector resolves it. If both do, the selector resolves the first. The intervening slice in V has equal middle bits, so its known update resolves the second.</p>
+<p>This recovers U. Four further updates recover the original word. For the example the return starts at 3F0C and ends at 033F.</p>
+<p>See <a href="../proofs/Low.lean">Low.base</a>, <a href="../proofs/Fourth.lean">Fourth.transfer</a>, <a href="../proofs/Adaptive.lean">Adaptive.pair</a>, <a href="../proofs/Window.lean">Window.restore</a> and <a href="../proofs/Joint.lean">Joint.roundtrip</a>. The program in lab/Joint.py reconstructs the slices directly.</p>
+<nav class="linkline" aria-label="Page 29 navigation"><a href="#p28">Previous</a><a href="#p2">Contents</a><a href="#p30">Next</a></nav></section>
+<section id="p30" aria-labelledby="heading30"><small>PAGE 30 &nbsp; / &nbsp; UNIVERSAL RECOVERY</small><h2 id="heading30">Why fewer readings cannot work</h2>
+<p>Two bits can select at most four alternatives. Even the first three complete pairs of observations agree on all eight words below.</p>
+<p class="formula">3003  3005  5003  5005  A003  A005  C003  C005</p>
+<p>No choice of two bits can repair that ambiguity. A fourth phase is necessary. To count the individual slots, allow a fixed selection anywhere in the six-phase cycle.</p>
+<h3>Eight tests for a proposed selection</h3>
+<p>In each row, the five distinct words agree at every slot outside the listed set. A working selection must therefore touch at least one slot in each row. This argument allows the receiver to keep the entire value at every selected slot.</p>
+<div class="wrap" role="region" aria-label="Table on page 30" tabindex="0"><table><thead><tr><th scope="col">Reader</th><th scope="col">Phases</th><th scope="col">Five witnesses</th></tr></thead><tbody>
+<tr><th scope="row">S00</th><td>0, 2, 4</td><td>3767  3B9B  3D9D  5767  5B9B</td></tr>
+<tr><th scope="row">S00</th><td>1, 3, 5</td><td>0325  0345  0385  0523  0543</td></tr>
+<tr><th scope="row">M09</th><td>0, 2</td><td>90A3  90A5  90AA  90AC  90C3</td></tr>
+<tr><th scope="row">M09</th><td>0, 4</td><td>3393  3595  3A9A  3C9C  5393</td></tr>
+<tr><th scope="row">M09</th><td>2, 4</td><td>A350  A550  AA50  AC50  C330</td></tr>
+<tr><th scope="row">M09</th><td>1, 3</td><td>30A3  30A5  50C3  50C5  A033</td></tr>
+<tr><th scope="row">M09</th><td>1, 5</td><td>0335  0355  03A5  03C5  0533</td></tr>
+<tr><th scope="row">M09</th><td>3, 5</td><td>3300  3500  5300  5500  A300</td></tr>
+</tbody></table></div>
+<p>S00 needs an even and an odd phase. For M09, any one even phase misses the pair of the other two. Thus at least two even phases are required. The same reasoning applies to the odd phases.</p>
+<p>1 + 1 + 2 + 2 = 6 slots</p>
+<p><a href="#p28">Page 28</a> attains both bounds. Adaptive queries are a separate problem.</p>
+<p><a href="../proofs/Prefix.lean">Prefix.minimum</a> and <a href="../proofs/SixMinimum.lean">SixMinimum.minimum</a> prove necessity. All eight lists of witnesses appear in <a href="../proofs/SixMinimum.lean">SixMinimum.lean</a>.</p>
+<nav class="linkline" aria-label="Page 30 navigation"><a href="#p29">Previous</a><a href="#p2">Contents</a><a href="#p31">Next</a></nav></section>
+<section id="p31" aria-labelledby="heading31"><small>PAGE 31 &nbsp; / &nbsp; UNIVERSAL RECOVERY</small><h2 id="heading31">When a changed bit still fits</h2>
+<p>The rank, the selector at the original state and the selector after two updates can all occupy two bits. For the example, each carries a different value. Record the convention before interpreting the bits.</p>
+<div class="wrap" role="region" aria-label="Table on page 31" tabindex="0"><table><thead><tr><th scope="col">Field for 033F</th><th scope="col">Bits</th><th scope="col">What the field selects</th></tr></thead><tbody>
+<tr><th scope="row">Order rank</th><td>01</td><td>The second pair on <a href="#p7">page 7</a></td></tr>
+<tr><th scope="row">Start selector</th><td>11</td><td>A word given the full rows</td></tr>
+<tr><th scope="row">Phase-2 selector</th><td>10</td><td>A word given the six slots</td></tr>
+</tbody></table></div>
+<h3>Try changing the selector</h3>
+<p>In the six-slot example change 10 to 00. The new choice is 035F. Its six observations agree with those of 033F. Repeating the checks on just these fields accepts the other word. An independent value such as M09 at phase 5 would expose this change.</p>
+<h3>A complete substitution test</h3>
+<p>For every word replace its correct two-bit selector by each of the other three values. Keep all measurements intact. This makes 65,536 × 3 = 196,608 deliberate substitutions per format.</p>
+<div class="wrap" role="region" aria-label="Table on page 31" tabindex="0"><table><thead><tr><th scope="col">Record and selector</th><th scope="col">Rejected</th><th scope="col">Other valid word</th></tr></thead><tbody>
+<tr><th scope="row">Full rows, start selector</th><td>193,008</td><td>3,600</td></tr>
+<tr><th scope="row">Six slots, phase-2 selector</th><td>181,488</td><td>15,120</td></tr>
+</tbody></table></div>
+<p>The shorter profile has 51,984 groups of one, 6,384 groups of two and 196 groups of four. Each group of size two admits two directed substitutions. A group of four admits twelve. The count is therefore 6,384 × 2 + 196 × 12 = 15,120.</p>
+<p>This counts possible changes. A real error rate would require a model of which changes occur and how often.</p>
+<p>The figures come from the exhaustive lab tests. <a href="../proofs/Seven.lean">Seven.changedTag</a> proves a specific failure for the start selector. The protected message on <a href="#p13">page 13</a> is a separate field.</p>
+<nav class="linkline" aria-label="Page 31 navigation"><a href="#p30">Previous</a><a href="#p2">Contents</a><a href="#p32">Next</a></nav></section>
+<section id="p32" aria-labelledby="heading32"><small>PAGE 32 &nbsp; / &nbsp; PRACTICE</small><h2 id="heading32">Exercises on the inverse problem</h2>
+<h3>5    Reverse two updates</h3>
+<p>You receive the intermediate state 3F0C at phase 2. Use the four-update row on <a href="#p25">page 25</a> to recover phase 0. Check by applying the two-update row to your result. Count how many distinct states appear over the six phases.</p>
+<h3>6    Pay for the right uncertainty</h3>
+<p>A calibrated departure and the final station permit the three even offsets. A colleague proposes using three bits because there are only three offsets. Use the profile on <a href="#p27">page 27</a> to test the proposal when the receiver must return the original word.</p>
+<h3>7    Change the sorting rule</h3>
+<p>Read 5005 with rank 01 in the grouped order. Under the lexical order, which rank must you send to retain the ordered pair? Show a pair that a receiver could return if you copied the old rank without translating it.</p>
+<h3>8    Find two different kinds of failure</h3>
+<p>Suppose only these two complete rows are admitted to a joint catalogue for the same word.</p>
+<div class="wrap" role="region" aria-label="Table on page 32" tabindex="0"><table><thead><tr><th scope="col">Word</th><th scope="col">Rank</th><th scope="col">Route</th></tr></thead><tbody>
+<tr><th scope="row">033F</th><td>01</td><td>S00 → M09</td></tr>
+<tr><th scope="row">033F</th><td>00</td><td>S05 → M09</td></tr>
+</tbody></table></div>
+<p>First require rank 01 and a predecessor of S05. Then remove the rank requirement while keeping S05. Give the three verdicts in each case. What changes if all four pairs of rank and route are allowed?</p>
+<p>For an interactive version, open cases T19 and T20 in lab/returns.html. The extra restriction is a condition imposed by this catalogue.</p>
+<nav class="linkline" aria-label="Page 32 navigation"><a href="#p31">Previous</a><a href="#p2">Contents</a><a href="#p33">Next</a></nav></section>
+<section id="p33" aria-labelledby="heading33"><small>PAGE 33 &nbsp; / &nbsp; PRACTICE</small><h2 id="heading33">Worked answers</h2>
+<h3>5    Run the remaining four updates</h3>
+<p>Substitute A = 3, B = F, C = 0 and D = C, where the final C is the hexadecimal digit twelve. Reading the four-update row gives the following digits.</p>
+<p class="formula">0     F ⊕ C     3 ⊕ 0     F    =    033F</p>
+<p>Two updates on 033F give 3F0C. The three distinct states are 033F, 3C33 and 3F0C. Each occurs twice in the six observations.</p>
+<h3>6    Count words, including aligned rivals</h3>
+<p>Each offset admits four words in the example, and the twelve words are distinct. Three bits distinguish only eight. Four suffice. A field for the offset alone could use two bits but would leave the word within that offset undetermined.</p>
+<h3>7    Translate the rank</h3>
+<p>The pair 5555 ⊕ 0550 has grouped rank 01 and lexical rank 10. Keeping 01 under the new rule would return 0AA0 ⊕ 5AA5. Both pairs evaluate to 5005. Checking the result alone cannot detect this change.</p>
+<h3>8    Filter the rows together</h3>
+<p>With both requirements the catalogue is empty after filtering. All three verdicts are incompatible. With only S05 the second row is the unique triple, so the construction is 000F ⊕ 0330.</p>
+<p>If each rank may use either route, both requirements select a unique triple. S05 alone then leaves a unique word, two possible constructions and one route. The set of allowed combinations is part of the mathematical problem.</p>
+<p>The worked answers assume the catalogue and observations stated on the preceding page. If a reader has other independent evidence, apply it as another filter.</p>
+<nav class="linkline" aria-label="Page 33 navigation"><a href="#p32">Previous</a><a href="#p2">Contents</a><a href="#p34">Next</a></nav></section>
+<section id="p34" aria-labelledby="heading34"><small>PAGE 34 &nbsp; / &nbsp; INVENTORY</small><h2 id="heading34">The 24 readers</h2>
+<p>Each column counts distinct records among 65,536 starts. First uses just the initial reading. Six uses the ordered readings from phases 0 to 5. A total of 65,536 means every start has a different record.</p>
+<div class="wrap" role="region" aria-label="Table on page 34" tabindex="0"><table><thead><tr><th scope="col">ID</th><th scope="col">Reader</th><th scope="col">First</th><th scope="col">Six</th></tr></thead><tbody>
+<tr><th scope="row">S00</th><td>Slice symbols</td><td>14,641</td><td>42,112</td></tr>
+<tr><th scope="row">S01</th><td>C12 port weights</td><td>65,280</td><td>65,536</td></tr>
+<tr><th scope="row">S02</th><td>YZ counts</td><td>625</td><td>30,592</td></tr>
+<tr><th scope="row">S03</th><td>Two silhouettes</td><td>10,000</td><td>58,969</td></tr>
+<tr><th scope="row">S04</th><td>Two count maps</td><td>50,625</td><td>64,804</td></tr>
+<tr><th scope="row">S05</th><td>All line sums</td><td>64,125</td><td>65,530</td></tr>
+<tr><th scope="row">S06</th><td>Envelope widths</td><td>10,000</td><td>65,536</td></tr>
+<tr><th scope="row">S07</th><td>Envelope centres</td><td>50,625</td><td>65,536</td></tr>
+<tr><th scope="row">S08</th><td>Work only</td><td>1</td><td>1</td></tr>
+<tr><th scope="row">S09</th><td>Section values</td><td>81</td><td>29,245</td></tr>
+<tr><th scope="row">S10</th><td>Extra sample sites</td><td>2,401</td><td>65,536</td></tr>
+<tr><th scope="row">S11</th><td>Direct readings</td><td>81</td><td>29,245</td></tr>
+<tr><th scope="row">S12</th><td>Two moments</td><td>697</td><td>63,143</td></tr>
+<tr><th scope="row">S13</th><td>Four table values</td><td>2,113</td><td>60,401</td></tr>
+<tr><th scope="row">S14</th><td>Rotated XY map</td><td>6,561</td><td>30,592</td></tr>
+<tr><th scope="row">S15</th><td>W16 radii</td><td>9,216</td><td>25,600</td></tr>
+<tr><th scope="row">S16</th><td>Trunk values</td><td>6,561</td><td>30,592</td></tr>
+<tr><th scope="row">S17</th><td>Weighted pairs</td><td>65,536</td><td>65,536</td></tr>
+<tr><th scope="row">S18</th><td>Channel 1</td><td>256</td><td>65,536</td></tr>
+<tr><th scope="row">S19</th><td>Second side arm</td><td>256</td><td>65,536</td></tr>
+<tr><th scope="row">S20</th><td>Final channel value</td><td>256</td><td>65,536</td></tr>
+<tr><th scope="row">S21</th><td>K by X slice</td><td>6,561</td><td>30,592</td></tr>
+<tr><th scope="row">S22</th><td>K by Y layer</td><td>625</td><td>30,592</td></tr>
+<tr><th scope="row">S23</th><td>Unordered K values</td><td>165</td><td>15,012</td></tr>
+</tbody></table></div>
+<p>For S00, eleven distinct symbols per slice give 11 × 11 × 11 × 11 = 14,641 records at the start. Six phases give 42,112. These are counts across all starts, distinct from the number of candidates for one record on <a href="#p11">page 11</a>.</p>
+<nav class="linkline" aria-label="Page 34 navigation"><a href="#p33">Previous</a><a href="#p2">Contents</a><a href="#p35">Next</a></nav></section>
+<section id="p35" aria-labelledby="heading35"><small>PAGE 35 &nbsp; / &nbsp; INVENTORY</small><h2 id="heading35">Mathematical methods, part one</h2>
+<p>Use the family column to look up related descriptions in the tree. A family groups methods by subject. It does not fix how much information each method preserves.</p>
+<div class="wrap" role="region" aria-label="Table on page 35" tabindex="0"><table><thead><tr><th scope="col">ID</th><th scope="col">Method</th><th scope="col">Family</th><th scope="col">First</th><th scope="col">Six</th></tr></thead><tbody>
+<tr><th scope="row">M01</th><td>Support set</td><td>Set theory</td><td>65,536</td><td>65,536</td></tr>
+<tr><th scope="row">M02</th><td>Cartesian points</td><td>Geometry</td><td>65,536</td><td>65,536</td></tr>
+<tr><th scope="row">M03</th><td>Boolean normal form</td><td>Logic</td><td>65,536</td><td>65,536</td></tr>
+<tr><th scope="row">M04</th><td>Degree at most three</td><td>Logic</td><td>32,768</td><td>65,536</td></tr>
+<tr><th scope="row">M05</th><td>Base twelve digits</td><td>Arithmetic</td><td>65,536</td><td>65,536</td></tr>
+<tr><th scope="row">M06</th><td>One base twelve digit</td><td>Arithmetic</td><td>12</td><td>36,548</td></tr>
+<tr><th scope="row">M07</th><td>Population count</td><td>Combinatorics</td><td>17</td><td>857</td></tr>
+<tr><th scope="row">M08</th><td>Total parity</td><td>Logic</td><td>2</td><td>4</td></tr>
+<tr><th scope="row">M09</th><td>Downward closure (maxima)</td><td>Order</td><td>105</td><td>2,641</td></tr>
+<tr><th scope="row">M10</th><td>Cumulative array</td><td>Order</td><td>65,536</td><td>65,536</td></tr>
+<tr><th scope="row">M11</th><td>X lines</td><td>Projection</td><td>625</td><td>30,592</td></tr>
+<tr><th scope="row">M12</th><td>Y lines</td><td>Projection</td><td>6,561</td><td>30,592</td></tr>
+<tr><th scope="row">M13</th><td>Z lines</td><td>Projection</td><td>6,561</td><td>30,592</td></tr>
+<tr><th scope="row">M14</th><td>Three projections</td><td>Projection</td><td>64,125</td><td>65,530</td></tr>
+<tr><th scope="row">M15</th><td>Three silhouettes</td><td>Projection</td><td>14,770</td><td>60,679</td></tr>
+<tr><th scope="row">M16</th><td>Extra moment</td><td>Moments</td><td>41</td><td>7,717</td></tr>
+<tr><th scope="row">M17</th><td>Mass and first moments</td><td>Moments</td><td>3,265</td><td>63,143</td></tr>
+<tr><th scope="row">M18</th><td>Three matrix ranks</td><td>Tensors</td><td>8</td><td>151</td></tr>
+<tr><th scope="row">M19</th><td>Bounding box</td><td>Geometry</td><td>91</td><td>437</td></tr>
+<tr><th scope="row">M20</th><td>Centred shells</td><td>Geometry</td><td>81</td><td>857</td></tr>
+<tr><th scope="row">M21</th><td>Pair distances</td><td>Metrics</td><td>3,470</td><td>4,756</td></tr>
+<tr><th scope="row">M22</th><td>Rotation orbit</td><td>Symmetry</td><td>8,356</td><td>8,356</td></tr>
+<tr><th scope="row">M23</th><td>Translation orbit</td><td>Symmetry</td><td>4,216</td><td>16,558</td></tr>
+<tr><th scope="row">M24</th><td>Complex Fourier data</td><td>Spectra</td><td>65,536</td><td>65,536</td></tr>
+</tbody></table></div>
+<p>Compare M03 with M04. M04 omits the highest-degree term of the Boolean normal form. Its first reading has half as many possible records. The last column shows what repeated readings recover.</p>
+<nav class="linkline" aria-label="Page 35 navigation"><a href="#p34">Previous</a><a href="#p2">Contents</a><a href="#p36">Next</a></nav></section>
+<section id="p36" aria-labelledby="heading36"><small>PAGE 36 &nbsp; / &nbsp; INVENTORY</small><h2 id="heading36">Mathematical methods, part two</h2>
+<p>M48 computes the next state. For 0001 the output is 0016. Its table identifier is 0001, the unique input producing it. Keep class identifiers distinct from output masks.</p>
+<div class="wrap" role="region" aria-label="Table on page 36" tabindex="0"><table><thead><tr><th scope="col">ID</th><th scope="col">Method</th><th scope="col">Family</th><th scope="col">First</th><th scope="col">Six</th></tr></thead><tbody>
+<tr><th scope="row">M25</th><td>Fourier powers</td><td>Spectra</td><td>2,206</td><td>8,416</td></tr>
+<tr><th scope="row">M26</th><td>Walsh data</td><td>Spectra</td><td>65,536</td><td>65,536</td></tr>
+<tr><th scope="row">M27</th><td>Walsh powers</td><td>Spectra</td><td>3,967</td><td>8,416</td></tr>
+<tr><th scope="row">M28</th><td>Directed differences</td><td>Graphs</td><td>65,535</td><td>65,536</td></tr>
+<tr><th scope="row">M29</th><td>Edge changes</td><td>Graphs</td><td>32,768</td><td>65,536</td></tr>
+<tr><th scope="row">M30</th><td>Site anchor</td><td>Measurement</td><td>2</td><td>16</td></tr>
+<tr><th scope="row">M31</th><td>Three-site parity</td><td>Measurement</td><td>2</td><td>16</td></tr>
+<tr><th scope="row">M32</th><td>Graph Laplacian</td><td>Operators</td><td>65,535</td><td>65,536</td></tr>
+<tr><th scope="row">M33</th><td>Neighbour sums</td><td>Operators</td><td>65,536</td><td>65,536</td></tr>
+<tr><th scope="row">M34</th><td>Components and cycles</td><td>Topology</td><td>36</td><td>3,533</td></tr>
+<tr><th scope="row">M35</th><td>Component sizes</td><td>Topology</td><td>119</td><td>4,689</td></tr>
+<tr><th scope="row">M36</th><td>One-edge dilation</td><td>Set operations</td><td>1,530</td><td>25,910</td></tr>
+<tr><th scope="row">M37</th><td>Distance minimum</td><td>Optimisation</td><td>1,383</td><td>62,999</td></tr>
+<tr><th scope="row">M38</th><td>Run lengths</td><td>Sequences</td><td>32,768</td><td>65,536</td></tr>
+<tr><th scope="row">M39</th><td>Prefix sums</td><td>Sequences</td><td>65,536</td><td>65,536</td></tr>
+<tr><th scope="row">M40</th><td>Cyclic adjacent sums</td><td>Sequences</td><td>65,535</td><td>65,536</td></tr>
+<tr><th scope="row">M41</th><td>Transition counts</td><td>Statistics</td><td>186</td><td>51,088</td></tr>
+<tr><th scope="row">M42</th><td>Conditional frequencies</td><td>Probability</td><td>183</td><td>51,088</td></tr>
+<tr><th scope="row">M43</th><td>Second differences</td><td>Differences</td><td>65,535</td><td>65,536</td></tr>
+<tr><th scope="row">M44</th><td>First branch</td><td>Branching</td><td>256</td><td>65,536</td></tr>
+<tr><th scope="row">M45</th><td>Second branch</td><td>Branching</td><td>256</td><td>65,536</td></tr>
+<tr><th scope="row">M46</th><td>Pair histogram</td><td>Branching</td><td>165</td><td>15,012</td></tr>
+<tr><th scope="row">M47</th><td>Twelve phase classes</td><td>Phase</td><td>20,736</td><td>65,536</td></tr>
+<tr><th scope="row">M48</th><td>First state change</td><td>Dynamics</td><td>65,536</td><td>65,536</td></tr>
+</tbody></table></div>
+<p>There are 24 × 48 = 1,152 reader–method pairs. 436 pairs separate all starts at phase 0, and 735 do so across six phases. Restricting the starts to D4 raises the latter count to 750.</p>
+<nav class="linkline" aria-label="Page 36 navigation"><a href="#p35">Previous</a><a href="#p2">Contents</a><a href="#p37">Next</a></nav></section>
+<section id="p37" aria-labelledby="heading37"><small>PAGE 37 &nbsp; / &nbsp; INVENTORY</small><h2 id="heading37">What a history remembers</h2>
+<p>Choose the mode before assigning a rank. The same end word can have different numbers of admissible histories. Each column below counts shortest constructions in the D4 catalogue.</p>
+<div class="wrap" role="region" aria-label="Table on page 37" tabindex="0"><table><thead><tr><th scope="col">Mode</th><th scope="col">Distinctions kept</th><th scope="col">033F</th><th scope="col">6090</th></tr></thead><tbody>
+<tr><th scope="row">set</th><td>Unordered terms</td><td>2</td><td>716</td></tr>
+<tr><th scope="row">order</th><td>Terms in order</td><td>4</td><td>4,296</td></tr>
+<tr><th scope="row">tree</th><td>Order and grouping</td><td>4</td><td>8,592</td></tr>
+<tr><th scope="row">set_id</th><td>Terms and names</td><td>6</td><td>1,730</td></tr>
+<tr><th scope="row">order_id</th><td>Order and names</td><td>12</td><td>10,380</td></tr>
+<tr><th scope="row">tree_id</th><td>Order, grouping and names</td><td>12</td><td>20,760</td></tr>
+</tbody></table></div>
+<p>For 033F, each ordered pair has only one bracketing. The term 000F has four possible names and 0FFF has two. Their partners each have one. This gives six named sets and twelve named orders. In 6090 each shortest sequence has three terms, so left and right grouping double the count.</p>
+<h3>The ten templates</h3>
+<p>The template key has the form core.en@1. Replace en by one of the following language codes. Revision 1 keeps the underlying record fixed.</p>
+<div class="wrap" role="region" aria-label="Table on page 37" tabindex="0"><table><thead><tr><th scope="col">Code</th><th scope="col">Language</th><th scope="col">Code</th><th scope="col">Language</th></tr></thead><tbody>
+<tr><th scope="row">en</th><td>English</td><td>zh</td><td>Chinese</td></tr>
+<tr><th scope="row">es</th><td>Spanish</td><td>ja</td><td>Japanese</td></tr>
+<tr><th scope="row">fr</th><td>French</td><td>ar</td><td>Arabic</td></tr>
+<tr><th scope="row">pt</th><td>Portuguese</td><td>hi</td><td>Hindi</td></tr>
+<tr><th scope="row">ru</th><td>Russian</td><td>de</td><td>German</td></tr>
+</tbody></table></div>
+<p>The Python and JavaScript examples support all six modes. The C11 example handles order. JSON carries the four fields on <a href="#p5">page 5</a>. The separate teaching exercise concentrates on the four ordered rows for 033F.</p>
+<nav class="linkline" aria-label="Page 37 navigation"><a href="#p36">Previous</a><a href="#p2">Contents</a><a href="#p38">Next</a></nav></section>
+<section id="p38" aria-labelledby="heading38"><small>PAGE 38 &nbsp; / &nbsp; CATALOGUE</small><h2 id="heading38">Reading a complete address</h2>
+<p>Enter M09 in the offline catalogue. The search returns a method for recovering a downward closure and a calculation with a characteristic polynomial. Both labels are correct. The missing part of the address is the collection name.</p>
+<div class="wrap" role="region" aria-label="Table on page 38" tabindex="0"><table><thead><tr><th scope="col">Address</th><th scope="col">What the reader will find</th></tr></thead><tbody>
+<tr><th scope="row"><a href="../catalogue/index.html#TREE1/M09">TREE1/M09</a></th><td>Maximal sites representing a downward closure</td></tr>
+<tr><th scope="row"><a href="../catalogue/index.html#LK1/M09">LK1/M09</a></th><td>Two roots of a characteristic polynomial</td></tr>
+<tr><th scope="row"><a href="../catalogue/index.html#CASE1/T01">CASE1/T01</a></th><td>The book example with two possible routes</td></tr>
+<tr><th scope="row"><a href="../catalogue/index.html#LK1/T01">LK1/T01</a></th><td>Degrees, radians and phase</td></tr>
+</tbody></table></div>
+<h3>The four collections</h3>
+<div class="wrap" role="region" aria-label="Table on page 38" tabindex="0"><table><thead><tr><th scope="col">Prefix</th><th scope="col">Records</th><th scope="col">Contents</th></tr></thead><tbody>
+<tr><th scope="row">TREE1</th><td>123</td><td>The tree, including its internal nodes</td></tr>
+<tr><th scope="row">LK1</th><td>200</td><td>Worked calculations and finite tests</td></tr>
+<tr><th scope="row">CASE1</th><td>26</td><td>Joint return examples</td></tr>
+<tr><th scope="row">FIELD8</th><td>63</td><td>Topics with space for further links</td></tr>
+<tr><th scope="row">Total</th><td>412</td><td>Distinct complete addresses</td></tr>
+</tbody></table></div>
+<p>Fifty-two short names occur twice. Forty are shared between the tree and the formula collection. Twelve are shared between the formula collection and the cases. A title can also change in translation. Use the complete address when joining two tables.</p>
+<h3>The same calculation under four titles</h3>
+<p>Each LK1 calculation has an English text and supplied lookup titles in English, German, Russian and Chinese. The example, its address and its formal declarations stay together. The writing templates on <a href="#p37">page 37</a> apply to controlled records. They do not translate a chapter of mathematics.</p>
+<p>Find the entire register in catalogue/index.html or catalogue/addresses.csv. The declaration <a href="../proofs/Registry.lean">Registry.m09</a> illustrates the distinction between the two M09 entries.</p>
+<nav class="linkline" aria-label="Page 38 navigation"><a href="#p37">Previous</a><a href="#p2">Contents</a><a href="#p39">Next</a></nav></section>
+<section id="p39" aria-labelledby="heading39"><small>PAGE 39 &nbsp; / &nbsp; CATALOGUE</small><h2 id="heading39">From a rectangle to a proof</h2>
+<p>Take the rectangle in <a href="../catalogue/index.html#LK1/G01.01">LK1/G01.01</a>. Its sides are 3/2 and 2. On a grid whose unit is one half, the rectangle is three cells wide and four cells high. What is the correct conversion back to the original units?</p>
+<p>Three columns and four rows. Area is 12 × (1/2)² = 3. Perimeter is 2 × (3 + 4) × 1/2 = 7.</p>
+<p>An area counts squares and a perimeter counts edges. Dividing both totals by two would give the wrong area. The companion square of side 2 has four rows of four cells, so its area is 16/4 = 4.</p>
+<div class="wrap" role="region" aria-label="Table on page 39" tabindex="0"><table><thead><tr><th scope="col">Declaration</th><th scope="col">Role</th></tr></thead><tbody>
+<tr><th scope="row"><a href="../proofs/Tafelproben.lean">Tafel.G01_01</a></th><td>The earlier numerical check</td></tr>
+<tr><th scope="row"><a href="../proofs/Replay.lean">Replay.G01_01</a></th><td>A second calculation of the same quantities</td></tr>
+<tr><th scope="row"><a href="../proofs/Statements.lean">Statement.G01_01</a></th><td>Equivalence of the two test statements</td></tr>
+</tbody></table></div>
+<h3>One precaution with subtraction</h3>
+<p>For <a href="../catalogue/index.html#LK1/M02">LK1/M02</a> the determinant is 2 × 4 − 3 × 1 = 5. Switching from integer to natural subtraction is safe because 8 is at least 3. In the reverse order, 3 − 8 gives −5 over the integers and 0 in natural subtraction. Record the inequality before changing types.</p>
+<p><a href="../proofs/Bridge.lean">Bridge.nonnegative</a> uses this condition at K03, M02, S09 and R10.01. The 200 equivalences in <a href="../proofs/Statements.lean">Statements.lean</a> compare specific tests, each within its stated domain.</p>
+<nav class="linkline" aria-label="Page 39 navigation"><a href="#p38">Previous</a><a href="#p2">Contents</a><a href="#p40">Next</a></nav></section>
+<section id="p40" aria-labelledby="heading40"><small>PAGE 40 &nbsp; / &nbsp; VERIFICATION</small><h2 id="heading40">Which starts are admissible?</h2>
+<p>The D4 terms printed in <a href="../proofs/Trace.lean">Trace.lean</a> generate 2,048 words by exclusive or. Here is a membership test using the site addresses on <a href="#p8">page 8</a>. Count the occupied sites. Then combine their addresses by exclusive or. Both the count parity and the address result must be zero.</p>
+<div class="wrap" role="region" aria-label="Table on page 40" tabindex="0"><table><thead><tr><th scope="col">Word</th><th scope="col">Occupied addresses</th><th scope="col">Count</th><th scope="col">Address XOR</th></tr></thead><tbody>
+<tr><th scope="row">033F</th><td>6, 7, 10, 11, 12, 13, 14, 15</td><td>8</td><td>0</td></tr>
+<tr><th scope="row">05A5</th><td>5, 7, 8, 10, 13, 15</td><td>6</td><td>2</td></tr>
+<tr><th scope="row">53C5</th><td>1, 3, 6, 7, 8, 9, 13, 15</td><td>8</td><td>0</td></tr>
+</tbody></table></div>
+<h3>Why this test is sufficient</h3>
+<p>All 185 terms pass the two checks by direct inspection of the list. Both checks are linear in the sixteen occupancy bits. Together they give five independent binary constraints. Indeed, the columns for sites 0, 1, 2, 4 and 8 have a leading 1 for count parity followed by the four bits of the address. Adding column 0 to each of the others exhibits four independent address columns.</p>
+<p>Thus at most 2¹¹ = 2,048 words pass. The following eleven legal terms have distinct highest set bits. In any nonempty sum the largest such bit survives, so all 2,048 sums are distinct.</p>
+<p class="formula">000F   0033   0055   0096   0330   0550</p>
+<p class="formula">0960   1111   2222   4444   8778</p>
+<p>This reaches the upper bound. Membership applies to the starting word. A later state need not belong to D4. For instance, the permitted start 0033 moves to 03CC in one update.</p>
+<p>This paper argument is accompanied by an exhaustive independent program in book/Membership.py. It is separate from the numbered Lean declarations.</p>
+<nav class="linkline" aria-label="Page 40 navigation"><a href="#p39">Previous</a><a href="#p2">Contents</a><a href="#p41">Next</a></nav></section>
+<section id="p41" aria-labelledby="heading41"><small>PAGE 41 &nbsp; / &nbsp; VERIFICATION</small><h2 id="heading41">What the survey counts</h2>
+<p>For each of 24 readers and 48 methods, ask whether the two records together identify every start in the specified set. A single collision disqualifies that pair. All phases in this table are aligned.</p>
+<div class="wrap" role="region" aria-label="Table on page 41" tabindex="0"><table><thead><tr><th scope="col">Starting set</th><th scope="col">Phases</th><th scope="col">Separating pairs</th><th scope="col">Total</th></tr></thead><tbody>
+<tr><th scope="row">All 65,536 words</th><td>0</td><td>436</td><td>1,152</td></tr>
+<tr><th scope="row">All 65,536 words</th><td>0 to 5</td><td>735</td><td>1,152</td></tr>
+<tr><th scope="row">2,048 D4 words</th><td>0 to 5</td><td>750</td><td>1,152</td></tr>
+</tbody></table></div>
+<p>Among D4 words, 1,758 have more than one shortest unordered decomposition. If order matters, the count becomes 1,862. A unique word can therefore leave its construction open.</p>
+<h3>The formal register</h3>
+<div class="wrap" role="region" aria-label="Table on page 41" tabindex="0"><table><thead><tr><th scope="col">Group of registered declarations</th><th scope="col">Count</th></tr></thead><tbody>
+<tr><th scope="row">Prerequisites and registers 015 to 017</th><td>268</td></tr>
+<tr><th scope="row">Worked example and additional readings</th><td>82</td></tr>
+<tr><th scope="row">Joint return and phase tests</th><td>76</td></tr>
+<tr><th scope="row">Formula replay and other appendix results</th><td>272</td></tr>
+<tr><th scope="row">Bounds and decoders</th><td>107</td></tr>
+<tr><th scope="row">Original Werk and Tafel declarations</th><td>286</td></tr>
+<tr><th scope="row">Comparison lemmas and equivalences</th><td>209</td></tr>
+<tr><th scope="row">Total distinct names</th><td>1,300</td></tr>
+</tbody></table></div>
+<p>Lean reports 632 names without axiom dependencies, 145 with propext alone, 4 with Quot.sound alone and 519 with both. None lists sorryAx or Classical.choice. The register includes earlier results, examples and auxiliary lemmas.</p>
+<p>The survey uses the stored observation classes. survey/check.py recomputes the pair counts. proofs/Register.csv links the selected Lean declarations to their source files and lines.</p>
+<nav class="linkline" aria-label="Page 41 navigation"><a href="#p40">Previous</a><a href="#p2">Contents</a><a href="#p42">Next</a></nav></section>
+<section id="p42" aria-labelledby="heading42"><small>PAGE 42 &nbsp; / &nbsp; VERIFICATION</small><h2 id="heading42">Repeat the calculations</h2>
+<p>Extract the companion archive. Open index.html at its top level or use the paths below directly. The examples, catalogue and exercises run offline once the required programs are installed.</p>
+<h3>With a browser</h3>
+<p>In lab/index.html change the order of the two terms. In lab/returns.html compare T19 and T20. In lab/measurements.html change the selector for 033F from 10 to 00. Check which of the three questions each change affects.</p>
+<h3>With Python</h3>
+<p>From the top directory run the following commands. Python 3.10 or later is sufficient. The second command checks the template round trips. The last two test D4 membership and the pair counts.</p>
+<pre><code>python3 -B examples/Example.py
+python3 -B examples/Example.py --check
+python3 -B book/Membership.py
+python3 -B survey/check.py</code></pre>
+<h3>With Lean and Lake</h3>
+<p>Use Lean 4.11.0 with its matching Lake. This command builds the proofs in a temporary directory, compares each registered axiom list and checks the 26 joint examples.</p>
+<pre><code>python3 -B proofs/check.py</code></pre>
+<p>For the combined check, including the browser logic and three implementations of ordered histories, install Node.js 18 or later and a C11 compiler as well. The command below uses the top directory as its starting point.</p>
+<pre><code>python3 -B verify.py --full</code></pre>
+<p>The Python and JavaScript tests check program behaviour. The Lean build checks formal statements about the specified models. The two forms of verification have different scopes.</p>
+<nav class="linkline" aria-label="Page 42 navigation"><a href="#p41">Previous</a><a href="#p2">Contents</a><a href="#p43">Next</a></nav></section>
+<section id="p43" aria-labelledby="heading43"><small>PAGE 43 &nbsp; / &nbsp; REFERENCE</small><h2 id="heading43">How far the results reach</h2>
+<h3>A precise return question</h3>
+<p>Specify the input set, the observations, their order, the admissible errors and the output you want to recover. If you change any of these, test the revised question. The difference between three slots on <a href="#p12">page 12</a> and six on <a href="#p28">page 28</a> is an example of what can change.</p>
+<h3>What remains open</h3>
+<p>The minimum on <a href="#p30">page 30</a> is for fixed S00 and M09 slots, at most two selector bits and the sixteen-site open block. An adaptive scheme, a different pair of readers, another geometry or a different error budget requires its own argument. The 1,152-pair survey counts distinctions under the stored definitions.</p>
+<p>Of the 63 subject headings, 35 have no assigned calculation or method yet. These headings reserve space for future work. The ten writing templates express structured records. The multilingual titles help locate the same calculation. Neither test establishes equivalence of arbitrary natural-language statements.</p>
+<h3>Source line</h3>
+<p>Daniel Bauer, Mathematical Formula Collection, 12 December 2026. The companion catalogue carries the earlier worked examples, source references and specific comparison notes. Read those notes when converting an expression or comparing a sign convention.</p>
+<p>The construction and observation material follows HRC-Q registers 015 to 017. The worked example, three return levels, phase analysis and selector bounds are collected here with their source files. The model describes a finite mathematical system. Physical interpretations require independent evidence.</p>
+<p>The proof project uses the Lean 4.11.0 standard library. The source register, program tests and accompanying text are supplied together for inspection and reuse.</p>
+<nav class="linkline" aria-label="Page 43 navigation"><a href="#p42">Previous</a><a href="#p2">Contents</a><a href="#p44">Next</a></nav></section>
+<section id="p44" aria-labelledby="heading44"><small>PAGE 44 &nbsp; / &nbsp; REFERENCE</small><h2 id="heading44">Index and edition</h2>
+<div class="wrap" role="region" aria-label="Table on page 44" tabindex="0"><table><thead><tr><th scope="col">Subject</th><th scope="col">Pages</th><th scope="col">Entry point</th></tr></thead><tbody>
+<tr><th scope="row">Addresses and weights</th><td>4, 8, 40</td><td>book/Membership.py</td></tr>
+<tr><th scope="row">Ambiguity</th><td>18, 21–22</td><td><a href="../proofs/JointReturn.lean">JointReturn.exactlySeven</a></td></tr>
+<tr><th scope="row">Construction rank</th><td>7, 23, 37</td><td><a href="../proofs/RankEvidence.lean">RankEvidence.lean</a></td></tr>
+<tr><th scope="row">Controlled translation</th><td>15–17</td><td><a href="../proofs/RoundTrip.lean">RoundTrip.complete</a></td></tr>
+<tr><th scope="row">Error budget</th><td>13–14</td><td><a href="../proofs/Side.lean">Side.distanceFour</a></td></tr>
+<tr><th scope="row">Fixed observations</th><td>28–30</td><td><a href="../proofs/Joint.lean">Joint.both</a></td></tr>
+<tr><th scope="row">Full rows and shifts</th><td>26–27</td><td><a href="../proofs/Adaptive.lean">Adaptive.exactWidths</a></td></tr>
+<tr><th scope="row">Mathematical table</th><td>38–39</td><td><a href="../proofs/Statements.lean">Statement.G01_01</a></td></tr>
+<tr><th scope="row">Reader inventory</th><td>34–36</td><td>catalogue/addresses.csv</td></tr>
+<tr><th scope="row">Readers in pairs</th><td>36, 41</td><td>survey/check.py</td></tr>
+<tr><th scope="row">Return after six steps</th><td>25</td><td><a href="../proofs/Period.lean">Period.loop</a></td></tr>
+<tr><th scope="row">Route evidence</th><td>21–24</td><td><a href="../proofs/RouteEvidence.lean">RouteEvidence.lean</a></td></tr>
+<tr><th scope="row">Selector changes</th><td>31</td><td>lab/measurements.html</td></tr>
+<tr><th scope="row">Symbols and fields</th><td>4–5</td><td>core.en@1</td></tr>
+</tbody></table></div>
+<h3>Suggested citation</h3>
+<p>Bauer, Daniel (2026). The Language Tree. Recovering Words, Constructions and Routes. English edition, version 1.0.0-rc.1. HRC-Q.</p>
+<p>© 2026 Daniel Bauer. Creative Commons Attribution-ShareAlike 4.0 International. The accompanying source includes the licence text. Editorial preparation, programming and checks used AI assistance. Daniel Bauer is the author of the work.</p>
+<p>English release candidate · 22 December 2026. The text edition follows this pagination. Use a complete register address whenever a short identifier is shared between collections.</p>
+<nav class="linkline" aria-label="Page 44 navigation"><a href="#p43">Previous</a><a href="#p2">Contents</a></nav></section>
+</main></body></html>

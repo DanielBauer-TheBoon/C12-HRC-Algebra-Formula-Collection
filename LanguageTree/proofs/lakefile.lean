@@ -1,0 +1,124 @@
+import Lake
+open Lake DSL
+package «LanguageTree»
+lean_lib B6b where
+  srcDir := "Kern"
+lean_lib Block5_0 where
+  srcDir := "Kern"
+lean_lib Block5_1 where
+  srcDir := "Kern"
+lean_lib Block5_2 where
+  srcDir := "Kern"
+lean_lib Block5_3 where
+  srcDir := "Kern"
+lean_lib Block5_5 where
+  srcDir := "Kern"
+lean_lib Block5_6 where
+  srcDir := "Kern"
+lean_lib Block5_7 where
+  srcDir := "Kern"
+lean_lib Block6_1 where
+  srcDir := "Kern"
+lean_lib DiscretePrelude where
+  srcDir := "Kern"
+lean_lib GEO_BaseBridge where
+  srcDir := "Kern"
+lean_lib GEO_CommonDenom where
+  srcDir := "Kern"
+lean_lib GEO_CubeScaleRecovery where
+  srcDir := "Kern"
+lean_lib GEO_DenominatorChar where
+  srcDir := "Kern"
+lean_lib GEO_ObserverClosure where
+  srcDir := "Kern"
+lean_lib GEO_QFracBridge where
+  srcDir := "Kern"
+lean_lib GEO_Quadraltrix16Map where
+  srcDir := "Kern"
+lean_lib block_2_1 where
+  srcDir := "Kern"
+lean_lib block_2_2 where
+  srcDir := "Kern"
+lean_lib block_2_3 where
+  srcDir := "Kern"
+lean_lib block_3_1 where
+  srcDir := "Kern"
+lean_lib block_3_2 where
+  srcDir := "Kern"
+lean_lib block_3_3 where
+  srcDir := "Kern"
+lean_lib block_3_4 where
+  srcDir := "Kern"
+lean_lib block_3_6 where
+  srcDir := "Kern"
+lean_lib block_3_7 where
+  srcDir := "Kern"
+lean_lib block_4_0 where
+  srcDir := "Kern"
+lean_lib block_4_1 where
+  srcDir := "Kern"
+lean_lib block_4_2 where
+  srcDir := "Kern"
+lean_lib block_4_3 where
+  srcDir := "Kern"
+lean_lib block_4_4 where
+  srcDir := "Kern"
+lean_lib block_4_5 where
+  srcDir := "Kern"
+@[default_target] lean_lib Formelwerk
+
+@[default_target] lean_lib Tafelproben
+@[default_target] lean_lib Abdeckung
+@[default_target] lean_lib Adaptive
+@[default_target] lean_lib All
+@[default_target] lean_lib BindOrigin
+@[default_target] lean_lib Bit
+@[default_target] lean_lib Bridge
+@[default_target] lean_lib Bruecke
+@[default_target] lean_lib Closure
+@[default_target] lean_lib Conclusion
+@[default_target] lean_lib CounterOrigin
+@[default_target] lean_lib Digits
+@[default_target] lean_lib Ends
+@[default_target] lean_lib Fenster
+@[default_target] lean_lib Fibres
+@[default_target] lean_lib Flaeche
+@[default_target] lean_lib Folge
+@[default_target] lean_lib Fourth
+@[default_target] lean_lib Joint
+@[default_target] lean_lib JointExamples
+@[default_target] lean_lib JointReturn
+@[default_target] lean_lib KSchutz
+@[default_target] lean_lib Konkret
+@[default_target] lean_lib Low
+@[default_target] lean_lib Mischtiefe
+@[default_target] lean_lib Nest
+@[default_target] lean_lib Observation
+@[default_target] lean_lib Pair
+@[default_target] lean_lib Period
+@[default_target] lean_lib PhaseCheck
+@[default_target] lean_lib Praefix
+@[default_target] lean_lib Prefix
+@[default_target] lean_lib Pruefbit
+@[default_target] lean_lib Quartet
+@[default_target] lean_lib Rang
+@[default_target] lean_lib RankEvidence
+@[default_target] lean_lib Registry
+@[default_target] lean_lib Replay
+@[default_target] lean_lib Rest
+@[default_target] lean_lib ReturnCore
+@[default_target] lean_lib RoundTrip
+@[default_target] lean_lib RouteEvidence
+@[default_target] lean_lib Schutz
+@[default_target] lean_lib Seven
+@[default_target] lean_lib Shape
+@[default_target] lean_lib Side
+@[default_target] lean_lib Signed
+@[default_target] lean_lib SixMinimum
+@[default_target] lean_lib Slice
+@[default_target] lean_lib Stabil
+@[default_target] lean_lib Statements
+@[default_target] lean_lib Trace
+@[default_target] lean_lib Wege
+@[default_target] lean_lib Window
+@[default_target] lean_lib Zaehlkreis

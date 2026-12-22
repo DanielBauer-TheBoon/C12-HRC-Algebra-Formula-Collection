@@ -1,0 +1,3 @@
+HRCQ-015.1 · core.en@1 · Sequence = 0330 ⊕ 000F · Result = 033F · Side bits = 01
+HRCQ-015.1 · core.de@1 · Folge = 0330 ⊕ 000F · Ergebnis = 033F · Seitenbits = 01
+HRCQ-015.1 · core.en@1 · Sequence = 0330 ⊕ 000F · Result = 033F · Side bits = 01

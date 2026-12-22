@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Language Tree · One calculation in both directions</title>
+<style>
+:root{--ink:#212326;--blue:#193c60;--quiet:#505960;--line:#b8bdc2;--paper:#fdfbf5;--pale:#e7edf1;--rust:#8b300e}
+*{box-sizing:border-box}
+body{margin:0 auto;background:var(--paper);color:var(--ink);font:19px/1.53 Georgia,"Times New Roman",serif;max-width:1020px;padding:24px 44px}
+main{width:100%}
+button,select{cursor:pointer;background:transparent;color:var(--blue);font:inherit;border:1px solid #8797a4;padding:.24em .55em;border-radius:0}
+button:hover,select:hover{background:var(--pale)}
+button:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid #ac5528;outline-offset:3px}
+button[aria-pressed=true]{color:white;background:var(--blue);border-color:var(--blue)}
+button,select,th,.cap,aside,figcaption,header,footer,.small,nav{font:normal .83rem/1.5 system-ui,sans-serif}
+.mono{overflow-wrap:anywhere}
+.mono,code,.num,td{font:normal .92em/1.45 "DejaVu Sans Mono",Consolas,monospace;font-variant-numeric:tabular-nums}
+header,.pair,.buttons,nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid var(--blue);padding-bottom:10px}
+header .cap,.cap,aside strong,th{font-weight:600;color:var(--blue);letter-spacing:.045em}
+nav{justify-content:center;gap:12px 24px;padding-top:12px}
+a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:4px}
+h1,h2{font-weight:400;color:var(--blue);line-height:1.13}
+h1{font-size:clamp(2rem,4.2vw,2.95rem);letter-spacing:-.025em;margin:.4em 0}
+h2{font-size:1.65rem;letter-spacing:-.01em;margin:.15em 0 .45em}
+h2 span{font-size:.77em;margin-right:.65em}
+.title{text-align:center;padding:24px 0 17px}
+.author{font-style:italic;font-size:1.05rem}
+.intro{max-width:64ch;margin:1.3em auto .6em;font-size:1.03em}
+section{display:grid;grid-template-columns: minmax(0,1fr) 185px;gap:0 40px;border-top:1px solid var(--blue);padding:24px 0 20px;scroll-margin-top:10px}
+section>div{min-width:0}
+aside{color:var(--quiet);padding-top:.6em}
+aside strong{display:block;color:var(--blue);margin-top:.1em}
+aside code{font-size:.91em;overflow-wrap:anywhere}
+aside hr{border:none;border-top:1px solid var(--line);margin:14px 0}
+p,figure{margin:.65em 0}
+figcaption,.small{color:var(--quiet)}
+.eq{font:normal clamp(1.05rem,3vw,1.4rem)/1.45 "DejaVu Sans Mono",Consolas,monospace;text-align:center;padding:.5em 0;color:var(--blue);overflow-wrap:anywhere}
+.eq .op{font-family:Georgia,"Times New Roman",serif}
+table{width:100%;border-collapse:collapse;text-align:center;margin:10px 0 8px}
+th,td{border-bottom:1px solid #c8c9c6;text-align:center;padding:6px 5px}
+th{letter-spacing:0;border-bottom:1px solid var(--blue)}
+tr:last-child td{border-bottom:1px solid var(--blue)}
+.chosen{background:var(--pale);color:var(--blue)}
+.chosen td{font-weight:bold}
+.dim{color:#62686b;background:transparent}
+.hot{color:var(--rust);font-weight:bold;text-decoration:underline double;text-underline-offset:.18em}
+.gone{color:var(--quiet);text-decoration:line-through}
+table button{font-family:"DejaVu Sans Mono",Consolas,monospace;font-size:.95rem;min-width:3.5em}
+.buttons{margin:12px 0}
+.inline{display:inline}
+.cap{font-size:.79rem}
+.formula{word-spacing:.2em;font-size:1.1em;text-align:center}
+.ans{border-top:1px solid var(--line);padding:.6em 0 0;margin-top:.7em}
+.ans code{color:var(--blue);white-space:normal;overflow-wrap:anywhere}
+.ans b{color:var(--blue)}
+.warn{color:var(--rust)}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.controls label{display:block;color:var(--quiet);font:normal .84rem/1.5 system-ui,sans-serif}
+.controls select{font-size:1rem;width:100%;max-width:100%;padding:.4em;margin-top:3px}
+details{margin:.8em 0}
+summary{cursor:pointer;color:var(--blue);font-size:.98em}
+details p{font-size:.94em}
+.arch{display:flex;gap:.45em;justify-content:center;align-items:center;margin-bottom:12px;color:var(--blue);flex-wrap:wrap}
+.arch span{padding:0 .25em;border-bottom:1px solid #8a9eaf}
+.chart{width:100%;display:block;max-height:134px}
+.packet{font-size:.86em;line-height:1.65;color:var(--blue);border-left:2px solid var(--blue);padding-left:12px;overflow-wrap:anywhere;white-space:pre-wrap}
+th button,td button{vertical-align:middle}
+.receipt td{padding:.32em 1px}
+.receipt th{padding:6px 1px;font-size:.8rem}
+.receipt select{font:normal 1rem/1.25 "DejaVu Sans Mono",monospace;background:var(--paper);min-width:2.4em;padding:3px 1px}
+.receipt tr.incoming{background:#f3f0e5}
+.receipt .label{text-align:left;font-size:.86rem}
+footer{padding:14px 0 32px;border-top:1px solid var(--blue);color:var(--quiet)}
+footer p{max-width:86ch}
+@media (max-width:760px){body{padding:14px 18px;font-size:18px}section{display:block}aside{border-left:1px solid var(--line);padding:0 0 0 12px;margin-top:20px}aside hr{margin:8px 0}header .cap{font-size:.72rem}nav{gap:7px 14px}.title{padding:18px 0 10px}}
+@media (max-width:510px){.controls{grid-template-columns:1fr}.receipt th,.receipt td,.receipt .label{font-size:.77rem}.receipt select{font-size:.89rem;min-width:0;width:100%;max-width:2.55em}.receipt{table-layout:fixed}.receipt th:first-child{width:3.5em}.receipt th:last-child{width:2.2em}.receipt th{text-align:center}td,th{font-size:.84rem;padding:5px 2px}.path button{min-width:2.6em}.intro{font-size:1em}.packet{font-size:.79em}}
+@page{size:A4;margin:16mm 18mm}
+@media print{body{padding:0;margin:0 auto;font-size:11pt;background:white}main{max-width:none}.title{padding:1em 0}h1{font-size:25pt}h2{font-size:17pt}.intro{max-width:none}section{display:block;padding:13px 0 8px}aside{padding-left:10px;margin-top:12px;border-left:1px solid var(--line)}aside hr{display:none}aside,th,figcaption,header,footer,.small,button,select,.controls label,.controls select,.receipt th{font-size:9pt}aside strong{display:inline;margin-right:.4em}.buttons,header .pair,nav,summary,.controls,details{display:none}header{justify-content:center}.eq{font-size:14pt}.chosen,.chosen td,button[aria-pressed=true]{font-weight:bold;color:black;background:white;text-decoration:underline}.receipt select,button{appearance:none;border:0;padding:0;color:black}.path td,.path th{padding:2pt}h2,h1{break-after:avoid}.packet,figure,table,.ans{break-inside:avoid}#read,#protect{break-before:page}.chart{max-height:95px}footer{padding:6pt 0 0}}
+
+:root{--ink:#172731;--blue:#18374a;--quiet:#475665;--muted:#475665;--rust:#8f442b;--warn:#8f442b;--paper:#fdfbf5;--shade:#eaf0f0}
+body{max-width:1000px;padding:24px 42px 36px;background:var(--paper);color:var(--ink)}
+button{cursor:pointer}
+a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:.2em}
+a:focus-visible,button:focus-visible{outline:2px solid var(--rust);outline-offset:3px}
+header{color:var(--blue);border-bottom-color:var(--blue);padding:0 0 11px}
+.lab-links{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 26px;padding:12px 0 10px;border:0;font:normal .88rem/1.5 system-ui,sans-serif}
+.lab-links a{padding:.15em 0;white-space:nowrap}
+.lab-links [aria-current=page]{font-weight:650;text-decoration:none;color:var(--rust)}
+.lab-links [aria-current=page]:hover{text-decoration:underline}
+.lab-scope{font:normal .93rem/1.5 system-ui,sans-serif;color:var(--muted);max-width:79ch;margin:1.15em auto;padding:.4em 0 .4em 1em;border-left:2px solid var(--rust)}
+.lab-scope p{margin:0}
+.skip-link:not(:focus){position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.scope-tags{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:.85em}
+.scope-tags select{font:1rem/1.4 monospace;color:var(--blue);background:var(--paper);min-height:36px;border:1px solid #76929d;padding:.24em .44em}
+@media(max-width:700px){body{padding:14px}.lab-links{gap:4px 15px}.lab-links a{font-size:.82rem}}
+@media print{body{padding:0;background:white;max-width:none}.lab-links,.skip-link{display:none}.lab-scope{font-size:9pt;break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><span class="cap" id="running"></span><div class="pair"><button id="en" lang="en">English</button><button id="de" lang="de">Deutsch</button></div></header>
+<nav id="links" class="lab-links" aria-label="Activities"><a id="lab0" href="index.html" aria-current="page">1 · Order</a><a id="lab1" href="returns.html">2 · Three returns</a><a id="lab2" href="measurements.html">3 · Measurements</a></nav>
+<main>
+<noscript>To run this exercise, open the file in a browser with JavaScript enabled. Für diese Übung muss JavaScript im Browser aktiv sein.</noscript>
+<div id="title" class="title"></div>
+<section id="order"><div><div id="orderText"></div><div id="paths"></div><div id="equation" aria-live="polite"></div></div><aside id="orderNote"></aside></section>
+<section id="read"><div><div id="readText"></div>
+<div class="controls"><label><span id="viewLabel"></span><select id="view"></select></label><label><span id="stepsLabel"></span><select id="steps"></select></label></div>
+<div id="trace"></div><div id="matches" aria-live="polite"></div><div id="readMore"></div>
+</div><aside id="readNote"></aside></section>
+<section id="protect"><div><div id="protectText"></div>
+<div id="protection"></div>
+<div class="buttons"><button id="sample"></button><button id="clean"></button><button id="tie"></button></div>
+<table class="receipt" id="distance"></table>
+<div id="judgement" class="small" aria-live="polite"></div>
+</div><aside id="protectNote"></aside></section>
+<section id="return"><div><div id="returnText"></div><div id="result" aria-live="polite"></div><div class="buttons"><button id="restore"></button></div></div><aside id="returnNote"></aside></section>
+</main><footer id="footer"></footer>
+<script>
+'use strict';
+
+function labLinks(l){
+ const de=l==='de';
+ const anchors=['index','returns','measurements'];
+ const labels=de?['1 · Reihenfolge','2 · Drei Rückfragen','3 · Messstellen']:['1 · Order','2 · Three returns','3 · Measurements'];
+ document.getElementById('links').setAttribute('aria-label',de?'Übungen':'Activities');
+ anchors.forEach((slug,i)=>{
+  const a=document.getElementById('lab'+i);
+  a.textContent=labels[i];
+  a.setAttribute('href',slug+'.html'+(de?'?lang=de':''))
+ });
+}
+const startLanguage=typeof location!=='undefined'&&location.search==='?lang=de'?'de':'en';
+const $=id=>document.getElementById(id);
+const show=(id,html)=>{$(id).innerHTML=html};
+let lang='en',index=1,received='?00110',mode='both',steps=6;
+const T=(en,de)=>lang==='en'?en:de;
+const F=x=>x.toLocaleString(T('en-US','de-DE'));
+const hex=w=>w.toString(16).toUpperCase().padStart(4,'0');
+const rank=i=>i.toString(2).padStart(2,'0');
+const paths=[[0x000F,0x0330],[0x0330,0x000F],[0x0CC0,0x0FFF],[0x0FFF,0x0CC0]];
+const word=0x033F;
+function encode(i){
+ const a=i>>1,b=i&1;
+ return [a^b,a,a,b,b,a^b].join('');
+}
+function packet(i,language){
+ const [x,y]=paths[i];
+ return ['HRCQ-015.1','core.'+language+'@1',(language==='de'?'Folge':'Sequence')+' = '+hex(x)+' ⊕ '+hex(y),(language==='de'?'Ergebnis':'Result')+' = '+hex(x^y),(language==='de'?'Seitenbits':'Side bits')+' = '+rank(i)].join(' · ');
+}
+function translate(line,source,dest){
+ const i=paths.findIndex((_,j)=>packet(j,source)===line);
+ if(i===-1)throw new Error('Unrecognised controlled statement');
+ return packet(i,dest)
+}
+const codes=paths.map((_,i)=>encode(i));
+function distances(message){
+ return codes.map(c=>[...c].reduce((d,bit,j)=>d+Number(message[j]!=='?'&&bit!==message[j]),0));
+}
+function analyse(message){
+ const ds=distances(message),gaps=message.split('?').length-1;
+ const fit=ds.map((d,i)=>d<=1?i:-1).filter(i=>i>=0);
+ return {ds,gaps,fit,idx:fit.length===1&&gaps<=1?fit[0]:-1};
+}
+function example(i,type='sample'){
+ const s=codes[i].split('');
+ if(type==='sample'){s[0]='?';s[5]=String(1-Number(s[5]))}
+ if(type==='tie'){s[0]='?';s[3]='?';s[5]=String(1-Number(s[5]))}
+ return s.join('');
+}
+const S00=new Uint16Array(65536),M09=new Uint16Array(65536),M48=new Uint16Array(65536);
+const symbols=[0,1,2,3,2,3,6,7,2,9,3,11,3,13,14,15];
+function buildTables(){
+ const lower=new Uint16Array(16),adj=new Uint16Array(16);
+ for(let i=0;i<16;++i)for(let j=0;j<16;++j){
+  const x=(i>>2)-(j>>2),y=(i>>1&1)-(j>>1&1),z=(i&1)-(j&1);
+  if(x>=0&&y>=0&&z>=0)lower[i]|=32768>>j;
+  if(Math.abs(x)+Math.abs(y)+Math.abs(z)===1)adj[i]|=32768>>j;
+ }
+ const representative=new Map();
+ for(let w=0;w<65536;w++){
+  let down=0,next=0;
+  for(let i=0;i<16;i++)if(w&(32768>>i)){down|=lower[i];next^=adj[i]}
+  if(!representative.has(down))representative.set(down,w);
+  M09[w]=representative.get(down);M48[w]=next;
+  for(let s=0;s<16;s+=4)S00[w]|=symbols[(w>>s)&15]<<s;
+ }
+}
+buildTables();
+function phases(start){
+ const a=[];
+ for(let i=0;i<6;i++){a.push([start,S00[start],M09[start]]);start=M48[start]}
+ return a;
+}
+function keep(view,i,reader){return view==='both'||view===reader||(view==='min'&&(reader==='s'?i===0:i===2||i===5))}
+function candidates(start,view){
+ const data=phases(start), lists=Array.from({length:6},()=>[]);
+ for(let w=0;w<65536;w++){
+  let v=w;
+  for(let i=0;i<6;i++){
+   if((keep(view,i,'s')&&S00[v]!==data[i][1])||(keep(view,i,'m')&&M09[v]!==data[i][2]))break;
+   lists[i].push(w);v=M48[v];
+  }
+ }
+ return lists;
+}
+const original=phases(word),alternative=phases(0x035F);
+const cache={min:candidates(word,'min'),both:candidates(word,'both'),s:candidates(word,'s'),m:candidates(word,'m')};
+const heading=(n,e,d)=>'<h2><span>'+n+'.</span>'+T(e,d)+'</h2>';
+const table=(header,rows,extra='')=>'<table class="'+extra+'"><thead><tr>'+header.map(k=>'<th scope="col">'+k+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr class="'+r[0]+'">'+r.slice(1).map(z=>'<td>'+z+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+const options=(items,value)=>items.map(([v,t])=>'<option value="'+v+'"'+(String(v)===String(value)?' selected':'')+'>'+t+'</option>').join('');
+function figure(w){
+ let g='<svg viewBox="0 0 360 96" class="chart" role="img" aria-label="'+T('Four YZ slices, read from X zero to three. Filled squares indicate one.','Vier YZ-Schichten von X null bis drei. Dunkle Felder stehen für eins.')+'">';
+ for(let x=0;x<4;x++){
+  const n=w>>(12-4*x)&15;
+  for(let i=0;i<4;i++){
+   const filled=(n&(8>>i))!==0;
+   g+='<rect stroke="#193c60" stroke-width=".8" fill="'+(filled?'#193c60':'#fdfbf5')+'" x="'+(18+90*x+28*(i&1))+'" y="'+(5+28*(i>>1))+'" height="26" width="26"/>';
+   g+='<text x="'+(31+90*x+28*(i&1))+'" y="'+(22+28*(i>>1))+'" font-size="12" font-family="monospace" text-anchor="middle" fill="'+(filled?'#fff':'#193c60')+'">'+Number(filled)+'</text>';
+  }
+  g+='<text x="'+(45+90*x)+'" y="81" font-size="13" fill="#193c60" text-anchor="middle" font-family="Georgia,serif">X = '+x+' · '+hex(n).slice(-1)+'</text>';
+ }
+ return g+'</svg>';
+}
+function drawPaths(){
+ show('paths',table([T('Rank','Rang'),T('First','Zuerst'),T('Second','Danach'),T('Result','Ergebnis')],paths.map(([x,y],i)=>[i===index?'chosen':'','<button data-index="'+i+'" aria-pressed="'+(i===index)+'">'+rank(i)+'</button>',hex(x),hex(y),hex(x^y)]),'path'));
+ show('equation','<div class="eq">'+hex(paths[index][0])+' ⊕ '+hex(paths[index][1])+' = '+hex(paths[index][0]^paths[index][1])+'</div><p class="small">'+T('Retain rank ','Sichere Rang ')+'<code>'+rank(index)+'</code>'+T(' at the moment of combination. The first bit selects the pair and the second selects its order.',' beim Zusammenführen. Das erste Bit wählt das Paar, das zweite die Reihenfolge.')+'</p>');
+}
+function drawTrace(){
+ const rows=original.map((q,j)=>[j>=steps?'dim':j===steps-1?'chosen':'',j,hex(q[0]),keep(mode,j,'s')?hex(q[1]):'—',keep(mode,j,'m')?hex(q[2]):'—',j>=steps?'—':F(cache[mode][j].length)]);
+ show('trace',table(['t',T('State','Zustand'),'S00','M09',T('Matches','Treffer')],rows));
+ const fits=cache[mode][steps-1];
+ show('matches','<p class="ans"><b>'+F(fits.length)+' '+(fits.length===1?T('possible start','möglicher Start'):T('possible starts','mögliche Starts'))+'</b></p><p class="mono">'+fits.slice(0,16).map(hex).join(' · ')+(fits.length>16?' …':'')+'</p>');
+}
+function drawInput(){
+ const a=T('Received bit ','Empfangsstelle ');
+ const rows=[...received].map((q,i)=>'<td><select id="bit'+i+'" aria-label="'+a+(i+1)+'">'+options([['0',0],['1',1],['?','?']],q)+'</select></td>').join('');
+ show('distance','<thead><tr><th scope="col">'+T('Rank','Rang')+'</th>'+[1,2,3,4,5,6].map(k=>'<th scope="col">'+k+'</th>').join('')+'<th scope="col">d</th></tr></thead><tbody><tr class="incoming"><th scope="row" class="label">'+T('Input','Eingabe')+'</th>'+rows+'<td>—</td></tr></tbody><tbody id="codes"></tbody>');
+ for(let i=0;i<6;i++)$('bit'+i).onchange=()=>{
+  const s=received.split('');s[i]=$('bit'+i).value;received=s.join('');drawResult()
+ };
+}
+function drawResult(){
+ const report=analyse(received),{ds,fit,gaps,idx}=report,match=cache[mode][steps-1];
+ show('codes',codes.map((c,r)=>'<tr class="'+(fit.includes(r)?'chosen':'')+'"><th scope="row" class="mono">'+rank(r)+'</th>'+[...c].map((b,j)=>'<td class="'+(received[j]==='?'?'gone':received[j]===b?'':'hot')+'">'+b+'</td>').join('')+'<td>'+ds[r]+'</td></tr>').join(''));
+ let detail=T('Received ','Empfang ')+'<code>'+received+'</code> · '+T('gaps ','Lücken ')+gaps+' · '+T('ranks within distance one ','Ränge bis Abstand eins ')+(fit.length?fit.map(rank).join(', '):'∅')+'.';
+ show('judgement',detail);
+ const actual=ds[index];
+ let response='';
+ if(match.length!==1)response+='<p class="warn">'+T('The readings still admit several starting words. Use both readers and six observations.','Die Ablesungen lassen noch mehrere Startwörter zu. Wähle beide Leser und sechs Ablesungen.')+'</p>';
+ if(gaps>1||actual>1)response+='<p class="warn">'+T('The exercise records ','Im Versuch sind ')+actual+T(' wrong visible bits and ',' sichtbare Bits falsch und ')+gaps+T(' gaps. This exceeds the agreed budget. A decoder might even return a different valid rank.',' Stellen offen. Das überschreitet die Vereinbarung. Ein Decoder kann dann sogar einen anderen gültigen Rang liefern.')+'</p>';
+ if(fit.length===0)response+='<p>'+T('No rank agrees within one visible error.','Kein Rang passt bei höchstens einem sichtbaren Fehler.')+'</p>';
+ if(fit.length>1)response+='<p>'+T('Several ranks are possible. The original order remains open.','Mehrere Ränge passen. Die ursprüngliche Reihenfolge bleibt offen.')+'</p>';
+ if(idx>=0&&match.length===1&&actual<=1){
+  const [x,y]=paths[idx];
+  response+='<p>'+T('The selected observations identify ','Die gewählten Angaben bestimmen ')+hex(match[0])+T('. Repair the side field to ','. Der reparierte Seitenarm lautet ')+codes[idx]+T('. Read positions 3 and 5 to obtain rank ','. Die Stellen 3 und 5 ergeben Rang ')+rank(idx)+'.</p><p class="eq">'+hex(match[0])+' ⟶ '+hex(x)+' ⊕ '+hex(y)+'</p>';
+  const en=packet(idx,'en'),de=translate(en,'en','de'),back=translate(de,'de','en');
+  response+='<p class="small">'+T('First render the recovered sequence in English.','Schreibe die zurückgewonnene Folge zunächst auf Englisch.')+'</p><p class="packet">'+en+'</p><p class="small">'+T('Read the packet and write it in German.','Lies das Paket und schreibe es auf Deutsch.')+'</p><p class="packet">'+de+'</p><p class="small">'+T('Translate back to English and compare every character.','Übersetze zurück ins Englische und vergleiche jedes Zeichen.')+'</p><p class="packet">'+back+'</p><p><b>'+(back===en?T('Exact match.','Zeichengleich.'):T('Mismatch.','Abweichung.'))+'</b></p>';
+ }
+ show('result',response)
+}
+function changeInput(kind){received=example(index,kind);drawInput();drawResult()}
+function setRank(i){
+ index=i;drawPaths();show('protection','<div class="eq">'+rank(index)+' ⟶ '+codes[index]+'</div>');
+ changeInput('sample')
+}
+function reset(){
+ mode='both';steps=6;$('view').value=mode;$('steps').value='6';drawTrace();setRank(1)
+}
+function language(l){
+ labLinks(l);lang=l;document.documentElement.lang=l;
+ $('en').setAttribute('aria-pressed',String(l==='en'));$('de').setAttribute('aria-pressed',String(l==='de'));
+ document.title=T('The Language Tree · One calculation in both directions','Der Sprachbaum · Eine Rechnung in beide Richtungen');
+ show('running',T('THE LANGUAGE TREE　·　EXERCISE','DER SPRACHBAUM　·　ÜBUNG'));
+ show('title','<div class="cap">HRC-Q　/　01</div><h1>'+T('One calculation in both directions','Eine Rechnung in beide Richtungen')+'</h1><div class="author">Daniel Bauer</div><p class="intro">'+T('Four ordered pairs give the same word. What must we keep to recover the pair we used? Work forward from two terms, damage one small part of the record, then read the calculation backwards.','Vier geordnete Paare ergeben dasselbe Wort. Was müssen wir aufheben, um das verwendete Paar zurückzugewinnen? Rechne mit zwei Termen vorwärts, störe einen Teil der Aufzeichnung und lies die Rechnung rückwärts.')+'</p><nav>'+['order','read','protect','return'].map((k,i)=>'<a href="#'+k+'">'+(i+1)+'. '+T(['Order','Observations','Repair','Return'][i],['Reihenfolge','Beobachtung','Reparatur','Rückweg'][i])+'</a>').join('')+'</nav>');
+ show('orderText',heading(1,'Keep the order','Die Reihenfolge bewahren')+'<p>'+T('Each hexadecimal digit represents four bits. The operation ⊕ gives 1 exactly where the input bits differ. In the first pair, the two 3s and F occupy separate places. In the second, C ⊕ F gives 3 because 1100 ⊕ 1111 gives 0011.','Jede Hexziffer steht für vier Bits. Die Operation ⊕ ergibt genau an den Stellen eine 1, an denen sich die Eingaben unterscheiden. Im ersten Paar stehen die beiden Dreien und das F an verschiedenen Stellen. Im zweiten ergibt C ⊕ F die Ziffer 3, denn 1100 ⊕ 1111 ergibt 0011.')+'</p><p class="small">'+T('Select a rank to change the construction. This resets the side field to one gap and one error.','Wähle einen Rang, um die Konstruktion zu wechseln. Der Seitenarm wird auf eine Lücke und einen Fehler zurückgesetzt.')+'</p>');
+ show('orderNote','<strong>'+T('Four constructions','Vier Konstruktionen')+'</strong>'+T('The 015 catalogue contains 185 terms. No one term equals 033F. The table gives all shortest ordered pairs for this result. Two bits distinguish four choices.','Der Katalog 015 umfasst 185 Terme. Kein einzelner Term ist 033F. Die Tabelle enthält alle kürzesten geordneten Paare für dieses Ergebnis. Zwei Bits unterscheiden vier Möglichkeiten.')+'<hr><strong>Lean</strong><code>Trace.exactFour<br>Trace.minimumBits</code>');
+ show('readText',heading(2,'Find the starting word','Das Ausgangswort ermitteln')+'<p>'+T('Use 033F as the initial state of a 4 × 2 × 2 block. The four digits describe four YZ slices. Read each square from left to right, then top to bottom. At each M48 update every site takes the XOR of its neighbours along the axes. Outside the block the bits are zero.','Nimm 033F als Anfangszustand eines Blocks von 4 × 2 × 2 Stellen. Die vier Ziffern bezeichnen vier YZ-Schichten. Lies jedes Quadrat zeilenweise von links oben. Bei jedem M48-Schritt übernimmt jede Stelle das XOR ihrer direkten Achsennachbarn. Außerhalb des Blocks stehen Nullen.')+'</p><figure>'+figure(word)+'<figcaption>'+T('Figure 1. Starting field. The fourth slice is full.','Abb. 1. Ausgangsfeld. Die vierte Schicht ist vollständig belegt.')+'</figcaption></figure><p>'+T('The state column is shown for comparison. The search uses only the chosen class identifiers. It checks every one of the 65,536 possible starting words. Try the first five phases and then include the sixth.','Die Zustandsspalte dient zum Vergleich. Die Suche wertet nur die gewählten Klassenkennungen aus und prüft alle 65.536 möglichen Anfangswörter. Wähle zuerst fünf Phasen und nimm dann die sechste hinzu.')+'</p>');
+ $('viewLabel').textContent=T('Retained observations','Gespeicherte Angaben');
+ show('view',options([['both',T('Both readers','Beide Leser')],['min',T('Three selected values','Drei ausgewählte Werte')],['s',T('S00 only','Nur S00')],['m',T('M09 only','Nur M09')]],mode));
+ $('stepsLabel').textContent=T('Number of phases used','Verwendete Phasen');
+ show('steps',options(Array.from({length:6},(_,i)=>[i+1,(i+1)+'　(t = '+(i===0?'0':'0 … '+i)+')']),steps));
+ show('readMore','<details><summary>'+T('Why does the sixth phase matter?','Warum ist die sechste Phase wichtig?')+'</summary><p>'+T('Both 033F and 035F fit the first five phases. At t = 5 the M09 identifier is 0104 for 033F and 0102 for 035F. Three entries suffice here. Keep S00 at t = 0 and M09 at t = 2 and 5. Removing any one allows a rival.','033F und 035F passen beide zu den ersten fünf Phasen. Bei t = 5 ist die M09-Kennung für 033F gleich 0104, für 035F gleich 0102. Drei Angaben reichen hier aus. Sichere S00 bei t = 0 und M09 bei t = 2 und 5. Fehlt eine davon, ist eine andere Belegung möglich.')+'</p><p>'+T('This is a property of 033F. For example, even with both full readings 03A3, 03C3, 05A5 and 05C5 cannot be distinguished from each other.','Diese Aussage gilt für 033F. So bleiben 03A3, 03C3, 05A5 und 05C5 selbst mit beiden vollständigen Lesungen untereinander ununterscheidbar.')+'</p></details>');
+ show('readNote','<strong>S00</strong>'+T('Each slice gives a symbol. For example, 3, 5, A and C share the symbol 3.','Jede Schicht liefert ein Zeichen. Beispielsweise teilen 3, 5, A und C das Zeichen 3.')+'<hr><strong>M09</strong>'+T('Include every site whose three coordinates are each at most those of some occupied site. Mark just the maximal occupied sites to obtain the class label.','Nimm zu jedem belegten Ort alle Orte mit jeweils kleineren oder gleichen Koordinaten hinzu. Die Kennung markiert nur die maximalen belegten Orte.')+'<hr><strong>Lean</strong><code>Observation.prefixSizes<br>Observation.threeSuffice<br>Observation.atLeastThree</code>');
+ show('protectText',heading(3,'Repair the side field','Den Seitenarm reparieren')+'<p>'+T('Write the two rank bits a and b at positions 3 and 5. Check bits fill the remaining positions. Every pair of codewords differs at exactly four places.','Schreibe die Rangbits a und b an die Stellen 3 und 5. Prüfbits füllen die übrigen Positionen. Je zwei Codewörter unterscheiden sich an genau vier Stellen.')+'</p><p class="formula">(<i>a</i> ⊕ <i>b</i>,　<i>a</i>,　<i>a</i>,　<i>b</i>,　<i>b</i>,　<i>a</i> ⊕ <i>b</i>)</p><p class="small">'+T('Change the six input symbols below. A question mark erases a known place. The exercise initially erases position 1 and flips position 6.','Ändere die sechs Empfangszeichen unten. Ein Fragezeichen markiert eine bekannte Lücke. Zu Beginn fehlt Stelle 1 und Stelle 6 ist vertauscht.')+'</p>');
+ show('protection','<div class="eq">'+rank(index)+' ⟶ '+codes[index]+'</div>');
+ $('sample').textContent=T('One gap and one error','Eine Lücke und ein Fehler');$('clean').textContent=T('Undamaged','Unverändert');$('tie').textContent=T('Show a tie','Gleichstand zeigen');
+ show('protectNote','<strong>'+T('Visible distance d','Sichtbarer Abstand d')+'</strong>'+T('Count only the mismatching positions you can see. They are underlined. Crossed-out symbols are erased.','Zähle nur die sichtbaren Abweichungen. Sie sind unterstrichen. Durchgestrichene Zeichen fehlen.')+'<hr><strong>'+T('The agreement','Die Vereinbarung')+'</strong>'+T('At most one visible bit may be wrong and at most one position missing. Two candidates could explain at most three differences, fewer than four.','Höchstens ein sichtbares Bit darf falsch sein und höchstens eine Stelle fehlen. Zwei Kandidaten könnten höchstens drei Unterschiede erklären. Das liegt unter vier.')+'<hr><strong>Lean</strong><code>Side.distanceFour<br>Side.recover<br>Side.bookReturn</code>');
+ show('returnText',heading(4,'Read the sequence back','Die Folge zurücklesen'));
+ $('restore').textContent=T('Restore the original exercise','Ausgangsbeispiel wiederherstellen');
+ show('returnNote','<strong>'+T('Two questions','Zwei Fragen')+'</strong>'+T('For this example the three selected readings identify 033F. The rank identifies its construction. Neither tells us the earlier reader. The language changes only the template key and fixed labels.','Hier bestimmen die drei ausgewählten Ablesungen 033F. Der Rang bestimmt die Konstruktion. Der frühere Leser bleibt offen. Die Sprache ändert nur die Vorlagenkennung und die festen Bezeichnungen.')+'<hr><strong>Lean</strong><code>RoundTrip.wholeRoute<br>RoundTrip.backTranslation<br>RoundTrip.finalLine<br>RoundTrip.complete</code>');
+ show('footer','Daniel Bauer　·　'+T('The Language Tree　·　1.0.0-rc.1','Der Sprachbaum　·　1.0.0-rc.1')+'<p>'+T('The exercise assumes reliable observations, phase order and catalogue. The two controlled templates cover four ordered pairs giving 033F. An incorrect common input remains outside the correction guarantee.','Die Übung setzt fehlerfreie Beobachtungen, Phasenfolge und Katalogdaten voraus. Die zwei festen Vorlagen behandeln vier geordnete Paare mit Ergebnis 033F. Eine falsche gemeinsame Ausgangsbasis liegt außerhalb der Korrekturgarantie.')+'</p>');
+ drawPaths();drawTrace();drawInput();drawResult()
+}
+$('en').onclick=()=>language('en');$('de').onclick=()=>language('de');
+$('view').onchange=()=>{mode=$('view').value;drawTrace();drawResult()};
+$('steps').onchange=()=>{steps=Number($('steps').value);drawTrace();drawResult()};
+$('paths').onclick=e=>{const b=e.target.closest('button[data-index]');if(b){const i=Number(b.dataset.index);setRank(i);$('paths').querySelector('[data-index="'+i+'"]').focus()}};
+for(const id of ['sample','clean','tie'])$(id).onclick=()=>changeInput(id);
+$('restore').onclick=reset;
+language(startLanguage);
+</script>
+</body></html>

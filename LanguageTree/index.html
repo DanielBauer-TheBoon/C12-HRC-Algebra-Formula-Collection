@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Language Tree · Daniel Bauer</title>
+<meta name="author" content="Daniel Bauer">
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1070px;padding:2.5rem 5%;font:1.18rem/1.52 Georgia,'Times New Roman',serif;color:#192831;background:#fffef9}
+header,footer,.small,nav,.kicker,dt{font:normal .91rem/1.5 system-ui,sans-serif}header,footer,nav{display:flex;justify-content:space-between;align-items:baseline;gap:.7rem 1.2rem;flex-wrap:wrap}
+header{border-top:3px solid #18374a;border-bottom:1px solid #18374a;padding:.7rem 0}
+.kicker{letter-spacing:.14em;text-transform:uppercase;font-weight:bold;color:#8f442b;font-size:.78rem}
+h1,h2{color:#18374a;font-weight:400;line-height:1.07;margin:.6em 0 .4em}h1{font-size:clamp(2.8rem,6.1vw,4.35rem);letter-spacing:-.04em;margin:.27em 0}
+h2{font-size:1.75rem}p{max-width:64ch;margin:.55em 0 .9em}a{color:#174863;text-underline-offset:.22em;text-decoration-thickness:1px}a:hover{color:#8f442b}a:focus-visible{outline:3px solid #ae5831;outline-offset:3px}
+.opening{display:grid;grid-template-columns:1.4fr 1fr;align-items:center;gap:4%;padding:2rem 0 1.6rem}.subtitle{font-size:1.46rem;font-style:italic;line-height:1.24;margin:.3em 0 1.15em}
+svg{display:block;width:100%;max-width:370px;margin:auto}nav{justify-content:flex-start;border-block:1px solid #9faeb5;padding:.75rem 0}
+dl{margin:1.3rem 0 2rem}dt,dd{margin:0}dt{font-size:.92rem;font-weight:600;color:#8f442b}dd{line-height:1.36}dd a{font-size:1.38rem}dd p{font-size:1.07rem;margin:.5rem 0 0}.row{display:grid;grid-template-columns:7rem 1fr;align-items:baseline;gap:.8rem;border-top:1px solid #ccd3d5;padding:1.1rem 0}
+footer{padding-top:.75rem;border-top:1px solid #18374a;margin-top:1.9rem}code{font:normal .91em ui-monospace,monospace}
+@media(max-width:680px){body{padding:1.5rem 5%}.opening{grid-template-columns:1fr;padding:1rem 0 2rem;gap:.4rem}svg{max-width:260px}.row{grid-template-columns:1fr;gap:.25rem}}
+</style></head>
+<body><header><span class="kicker">HRC-Q &nbsp; / &nbsp; Mathematics</span><span>Daniel Bauer · 22 December 2026</span></header>
+<main><div class="opening"><div><h1>The Language Tree</h1><p class="subtitle">Recovering Words, Constructions and Routes</p><p>Four ordered pairs give the same result. How can we tell which pair was sent? Follow one word through a change of notation, a missing bit and a shift in the starting point.</p></div>
+<svg viewBox="0 0 299 188" role="img" aria-labelledby="diagram"><title id="diagram">0330 combined by exclusive or with 000F gives 033F. The four slices of each word are drawn as two-by-two grids.</title>
+<defs><g id="grid" stroke="currentColor" fill="none" stroke-width="1"><rect x="0" y="0" width="36" height="36"/><path d="M18 0v36M0 18h36"/></g>
+<g id="row"><use href="#grid"/><use href="#grid" x="46"/><use href="#grid" x="92"/><use href="#grid" x="138"/></g></defs>
+<g color="#18374a" fill="currentColor" font-family="monospace" font-size="16"><g transform="translate(30 12)"><path d="M46 18h36v18H46zM92 18h36v18H92z"/><use href="#row"/><text x="192" y="23">0330</text></g>
+<g transform="translate(30 69)" color="#8f442b" fill="currentColor"><rect x="138" width="36" height="36"/><use href="#row"/><text x="192" y="23">000F</text><text x="-26" y="23" font-size="21">⊕</text></g>
+<path d="M4 123H277" stroke="currentColor"/>
+<g transform="translate(30 140)"><path d="M46 18h36v18H46zM92 18h36v18H92zM138 0h36v36h-36z"/><use href="#row"/><text x="192" y="23">033F</text></g></g></svg></div>
+<nav aria-label="Read the book"><a href="book/reading.html">Read in this browser</a><a href="book/The_Language_Tree.pdf">Book · 44 pages</a><a href="book/The_Language_Tree.txt">Plain text</a><a href="catalogue/index.html">Reference catalogue</a><a href="proofs/Register.csv">Lean register</a></nav>
+<h2>Try the return journey</h2>
+<dl>
+<div class="row"><dt>Pages 6–17</dt><dd><a href="lab/index.html">Reconstruct an ordered pair</a><p>Change the order of the terms. Compare the rank before and after the change, then repair the message <code>?00110</code>.</p></dd></div>
+<div class="row"><dt>Pages 21–24</dt><dd><a href="lab/returns.html">Separate three questions</a><p>Start with case T01. The word and construction are known. Compare T05 to see what happens when two required routes conflict.</p></dd></div>
+<div class="row"><dt>Pages 25–31</dt><dd><a href="lab/measurements.html">Test six observations in four phases</a><p>Switch the selector for <code>033F</code> from <code>10</code> to <code>00</code>. Which observations still fit? Compare the three-pair and four-pair records for <code>3003</code>.</p></dd></div>
+<div class="row"><dt>Pages 34–41</dt><dd><a href="catalogue/index.html#LK1/G01.01">Trace a rectangle from the formula table to Lean</a><p>Follow the numerical example and its two checks. Then compare <a href="catalogue/index.html#TREE1/M09">TREE1/M09</a> and <a href="catalogue/index.html#LK1/M09">LK1/M09</a>, or browse the <a href="catalogue/index.html#pairs">1,152 reader–method pairs</a>.</p></dd></div>
+</dl>
+<h2>Repeat the checks</h2><p>See <a href="book/reading.html#p42">page 42</a> for the local commands. Each exercise offers English and German controls. All calculations are finite. The controlled sentences use a fixed vocabulary.</p>
+</main><footer><span>English edition · 1.0.0-rc.1</span><a href="README.md">Source guide</a><a href="LICENSE">CC BY-SA 4.0</a></footer>
+</body></html>

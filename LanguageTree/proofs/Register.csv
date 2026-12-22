@@ -1,0 +1,1301 @@
+group,declaration,file,line,axioms
+Prerequisite,Bit.kapazitaet,Bit.lean,9,"propext, Quot.sound"
+Prerequisite,Bit.mindestzahl,Bit.lean,41,"propext, Quot.sound"
+Prerequisite,Bit.ohne,Bit.lean,57,Quot.sound
+Prerequisite,Bit.umkehr,Bit.lean,64,Quot.sound
+Prerequisite,Bit.verschieden,Bit.lean,69,none
+Prerequisite,Bit.fuenfNoetig,Bit.lean,78,"propext, Quot.sound"
+Prerequisite,Bit.begrenzt,Bit.lean,99,"propext, Quot.sound"
+Prerequisite,Bit.verteilung,Bit.lean,111,"propext, Quot.sound"
+Prerequisite,Bit.signatur,Bit.lean,132,"propext, Quot.sound"
+Prerequisite,Bit.einzelAlarm,Bit.lean,145,"propext, Quot.sound"
+Prerequisite,Bit.fuenfGenuegen,Bit.lean,160,"propext, Quot.sound"
+Prerequisite,Bit.einsNoetig,Bit.lean,164,"propext, Quot.sound"
+Prerequisite,Bit.vollerErsatz,Bit.lean,178,"propext, Quot.sound"
+Prerequisite,Bit.beliebigerAlarm,Bit.lean,186,"propext, Quot.sound"
+Prerequisite,Bit.beliebigeRueckkehr,Bit.lean,195,"propext, Quot.sound"
+Prerequisite,Bit.fortsetzen,Bit.lean,204,"propext, Quot.sound"
+Prerequisite,Bit.sicher,Bit.lean,220,"propext, Quot.sound"
+Prerequisite,Bit.doppelAlarm,Bit.lean,225,"propext, Quot.sound"
+Prerequisite,Bit.dreiAlarm,Bit.lean,230,"propext, Quot.sound"
+Prerequisite,Bit.dreiScheinsicher,Bit.lean,239,"propext, Quot.sound"
+Prerequisite,Bit.vierAbweichungen,Bit.lean,247,none
+Prerequisite,Bit.vierUnbemerkt,Bit.lean,256,"propext, Quot.sound"
+015,Folge.assoziativ,Folge.lean,7,"propext, Quot.sound"
+015,Folge.tausch,Folge.lean,12,"propext, Quot.sound"
+015,Folge.leer,Folge.lean,17,"propext, Quot.sound"
+015,Folge.doppelt,Folge.lean,22,"propext, Quot.sound"
+015,Folge.kette,Folge.lean,32,"propext, Quot.sound"
+015,Folge.einzel,Folge.lean,36,"propext, Quot.sound"
+015,Folge.umordnen,Folge.lean,44,"propext, Quot.sound"
+015,Folge.ausklammern,Folge.lean,63,"propext, Quot.sound"
+015,Folge.gleicherWert,Folge.lean,67,"propext, Quot.sound"
+015,Folge.rest,Folge.lean,75,propext
+015,Folge.ohneNull,Folge.lean,85,"propext, Quot.sound"
+015,Folge.keineKopie,Folge.lean,98,"propext, Quot.sound"
+015,Folge.ohneWiederholung,Folge.lean,115,"propext, Quot.sound"
+015,Folge.paarMinimal,Folge.lean,120,"propext, Quot.sound"
+015,Folge.doppelteHerkunft,Folge.lean,138,"propext, Quot.sound"
+015,Folge.beideMinimal,Folge.lean,142,"propext, Quot.sound"
+015,Folge.sechs,Folge.lean,156,none
+015,Folge.zwoelf,Folge.lean,161,"propext, Quot.sound"
+015,Folge.syntaktisch,Folge.lean,167,propext
+015,Folge.linksOderRechts,Folge.lean,177,"propext, Quot.sound"
+015,Folge.alleGleich,Folge.lean,183,"propext, Quot.sound"
+015,Folge.vierBits,Folge.lean,200,"propext, Quot.sound"
+015,Folge.schleifenwert,Folge.lean,223,"propext, Quot.sound"
+015,Folge.unbeschraenkt,Folge.lean,233,"propext, Quot.sound"
+015,Konkret.grenze,Konkret.lean,12,"propext, Quot.sound"
+015,Konkret.paar033F,Konkret.lean,19,"propext, Quot.sound"
+015,Konkret.menge,Konkret.lean,20,"propext, Quot.sound"
+015,Konkret.folge,Konkret.lean,21,"propext, Quot.sound"
+015,Konkret.baum,Konkret.lean,22,"propext, Quot.sound"
+015,Konkret.namen,Konkret.lean,23,"propext, Quot.sound"
+015,Konkret.namenFolge,Konkret.lean,24,"propext, Quot.sound"
+015,Konkret.namenBaum,Konkret.lean,25,"propext, Quot.sound"
+015,Konkret.s07Rest,Konkret.lean,26,"propext, Quot.sound"
+015,Konkret.ohneRest,Konkret.lean,27,"propext, Quot.sound"
+015,Konkret.paarBekannt,Konkret.lean,29,"propext, Quot.sound"
+015,Konkret.dreierBekannt,Konkret.lean,30,"propext, Quot.sound"
+015,Konkret.dreierMitKlammer,Konkret.lean,31,"propext, Quot.sound"
+015,Praefix.festLaenge,Praefix.lean,17,propext
+015,Praefix.festLesen,Praefix.lean,24,"propext, Quot.sound"
+015,Praefix.rundung,Praefix.lean,45,"propext, Quot.sound"
+015,Praefix.grenzen,Praefix.lean,65,"propext, Quot.sound"
+015,Praefix.laenge,Praefix.lean,90,propext
+015,Praefix.rest,Praefix.lean,95,"propext, Quot.sound"
+015,Praefix.rueck,Praefix.lean,113,"propext, Quot.sound"
+015,Praefix.praefixfrei,Praefix.lean,118,"propext, Quot.sound"
+015,Praefix.restVerbot,Praefix.lean,126,"propext, Quot.sound"
+015,Praefix.leer,Praefix.lean,130,none
+015,Rang.nachlesen,Rang.lean,11,none
+015,Rang.keinRueckweg,Rang.lean,15,none
+015,Rang.verwerfen,Rang.lean,24,propext
+015,Rang.gueltig,Rang.lean,27,propext
+015,Rang.eintragen,Rang.lean,39,propext
+015,Rang.bereich,Rang.lean,50,propext
+015,Rang.auslesen,Rang.lean,54,propext
+015,Rang.fremd,Rang.lean,77,propext
+015,Rang.zuSchmal,Rang.lean,80,propext
+015,Rang.schreiben,Rang.lean,89,propext
+015,Rang.links,Rang.lean,95,propext
+015,Rang.rechts,Rang.lean,99,propext
+015,Rang.noetig,Rang.lean,107,"propext, Quot.sound"
+015,Rang.rueck,Rang.lean,123,propext
+015,Rang.listeGenau,Rang.lean,128,"propext, Quot.sound"
+015,Rang.proEndwert,Rang.lean,139,"propext, Quot.sound"
+015,Rang.radixPositiv,Rang.lean,169,none
+015,Rang.ziffern,Rang.lean,181,propext
+015,Rang.gesamt,Rang.lean,191,propext
+015,Rang.klammern,Rang.lean,196,propext
+015,Rang.produktGenau,Rang.lean,201,"propext, Quot.sound"
+016,Abdeckung.transitiv,Abdeckung.lean,19,none
+016,Abdeckung.aufwaerts,Abdeckung.lean,22,none
+016,Abdeckung.abwaerts,Abdeckung.lean,26,none
+016,Abdeckung.widerspruch,Abdeckung.lean,31,none
+016,Abdeckung.vertreter,Abdeckung.lean,38,none
+016,Abdeckung.bereich,Abdeckung.lean,75,none
+016,Abdeckung.wurzel,Abdeckung.lean,106,none
+016,Abdeckung.positivGenau,Abdeckung.lean,120,none
+016,Abdeckung.negativGenau,Abdeckung.lean,130,none
+016,Abdeckung.gegenpaar,Abdeckung.lean,140,none
+016,Abdeckung.schnitte,Abdeckung.lean,151,none
+016,Abdeckung.minimale,Abdeckung.lean,164,none
+016,Abdeckung.maximale,Abdeckung.lean,177,none
+016,Abdeckung.noetig,Abdeckung.lean,193,none
+016,Abdeckung.maximalitaet,Abdeckung.lean,214,none
+016,Abdeckung.ergaenzen,Abdeckung.lean,231,none
+016,Abdeckung.budget,Abdeckung.lean,245,none
+016,Rest.rueckTrennt,Rest.lean,23,none
+016,Rest.paarTrennt,Rest.lean,28,none
+016,Rest.keinErsatz,Rest.lean,37,none
+016,Rest.bitsLe,Rest.lean,46,propext
+016,Rest.gehoert,Rest.lean,65,propext
+016,Rest.eindeutig,Rest.lean,68,propext
+016,Rest.klassenschnitt,Rest.lean,71,"propext, Quot.sound"
+016,Rest.verfeinerung,Rest.lean,79,"propext, Quot.sound"
+016,Rest.lesbarGenau,Rest.lean,84,propext
+016,Rest.dritte,Rest.lean,101,propext
+016,Rest.maximumLe,Rest.lean,116,"propext, Quot.sound"
+016,Rest.obergrenze,Rest.lean,125,"propext, Quot.sound"
+016,Rest.keinWachstum,Rest.lean,139,"propext, Quot.sound"
+016,Rest.ohneZusatz,Rest.lean,150,none
+016,Rest.rangGenau,Rest.lean,165,"propext, Quot.sound"
+016,Rest.festeBreite,Rest.lean,174,"propext, Quot.sound"
+016,Rest.lokal,Rest.lean,178,"propext, Quot.sound"
+016,Rest.minimum,Rest.lean,184,"propext, Quot.sound"
+016,Rest.keineMehrkosten,Rest.lean,192,"propext, Quot.sound"
+016,Rest.bedingtGenau,Rest.lean,202,"propext, Quot.sound"
+016,Rest.getrenntGenau,Rest.lean,227,propext
+016,Rest.gemeinsamEinfacher,Rest.lean,236,none
+016,Rest.lokalEinBit,Rest.lean,247,"propext, Quot.sound"
+016,Rest.getrenntZweiBit,Rest.lean,257,"propext, Quot.sound"
+016,Rest.konflikt,Rest.lean,299,"propext, Quot.sound"
+016,Rest.vierKennungen,Rest.lean,310,"propext, Quot.sound"
+016,Rest.direkt,Rest.lean,340,"propext, Quot.sound"
+016,Rest.zweiGenuegen,Rest.lean,344,"propext, Quot.sound"
+016,Wege.trennt,Wege.lean,25,none
+016,Wege.klammern,Wege.lean,28,none
+016,Wege.ganzeKette,Wege.lean,45,none
+016,Wege.treu,Wege.lean,56,none
+016,Wege.nurBild,Wege.lean,62,none
+016,Wege.wechseln,Wege.lean,86,none
+016,Wege.umweg,Wege.lean,92,none
+016,Wege.beideRichtungen,Wege.lean,101,none
+016,Wege.normalform,Wege.lean,115,none
+016,Wege.fund,Wege.lean,136,none
+016,Wege.vorhanden,Wege.lean,153,none
+016,Wege.ursprung,Wege.lean,171,none
+016,Wege.verlauf,Wege.lean,190,none
+016,Wege.gleicherAusgang,Wege.lean,207,none
+016,Wege.mitKennung,Wege.lean,223,none
+016,Wege.zweiLeser,Wege.lean,233,none
+016,Wege.gleicheWege,Wege.lean,243,none
+017,Fenster.grenze,Fenster.lean,28,none
+017,Fenster.keinLeser,Fenster.lean,29,"propext, Quot.sound"
+017,Fenster.umfang,Fenster.lean,35,none
+017,Fenster.alle,Fenster.lean,39,none
+017,Fenster.rueck,Fenster.lean,40,"propext, Quot.sound"
+017,Fenster.getrennt,Fenster.lean,46,"propext, Quot.sound"
+017,Flaeche.nachInnen,Flaeche.lean,37,"propext, Quot.sound"
+017,Flaeche.rueck,Flaeche.lean,51,"propext, Quot.sound"
+017,Flaeche.ohneFernwirkung,Flaeche.lean,56,"propext, Quot.sound"
+017,Flaeche.praefix,Flaeche.lean,71,"propext, Quot.sound"
+017,Flaeche.paarVorher,Flaeche.lean,81,propext
+017,Flaeche.nachAussen,Flaeche.lean,85,"propext, Quot.sound"
+017,Flaeche.alleAnzeigen,Flaeche.lean,101,"propext, Quot.sound"
+017,Flaeche.letztesBild,Flaeche.lean,106,"propext, Quot.sound"
+017,Flaeche.minimal,Flaeche.lean,126,"propext, Quot.sound"
+017,Flaeche.xorRueck,Flaeche.lean,141,none
+017,Flaeche.offen,Flaeche.lean,164,"propext, Quot.sound"
+017,KSchutz.zeilen,KSchutz.lean,14,propext
+017,KSchutz.zerlegung,KSchutz.lean,23,propext
+017,KSchutz.loeschen,KSchutz.lean,27,"propext, Quot.sound"
+017,KSchutz.loeschregel,KSchutz.lean,32,"propext, Quot.sound"
+017,KSchutz.staffel,KSchutz.lean,55,"propext, Quot.sound"
+017,KSchutz.vier,KSchutz.lean,60,"propext, Quot.sound"
+017,KSchutz.getrennteStarts,KSchutz.lean,65,"propext, Quot.sound"
+017,KSchutz.fuenfLeser,KSchutz.lean,70,"propext, Quot.sound"
+017,Nest.beideArme,Nest.lean,23,none
+017,Nest.rueckweg,Nest.lean,56,none
+017,Nest.eindeutigkeit,Nest.lean,59,none
+017,Nest.reihenklammer,Nest.lean,63,none
+017,Nest.armklammer,Nest.lean,70,none
+017,Nest.austausch,Nest.lean,85,none
+017,Nest.langsamer,Nest.lean,118,none
+017,Nest.schranke,Nest.lean,126,none
+017,Nest.ausfuehrbar,Nest.lean,147,none
+017,Nest.keinMehraufwand,Nest.lean,158,none
+017,Nest.strikteErsparnis,Nest.lean,165,none
+017,Nest.normal,Nest.lean,172,none
+017,Nest.markeGenau,Nest.lean,188,none
+017,Nest.nurNormalform,Nest.lean,210,none
+017,Nest.seiteNoetig,Nest.lean,229,none
+017,Nest.ordnungVerloren,Nest.lean,244,none
+017,Nest.nichtVertauschbar,Nest.lean,259,none
+017,Pruefbit.position,Pruefbit.lean,13,propext
+017,Pruefbit.verschieden,Pruefbit.lean,22,propext
+017,Pruefbit.einzeln,Pruefbit.lean,29,"propext, Quot.sound"
+017,Pruefbit.fehlerstelle,Pruefbit.lean,37,"propext, Quot.sound"
+017,Pruefbit.paar,Pruefbit.lean,42,"propext, Quot.sound"
+017,Pruefbit.bisDrei,Pruefbit.lean,54,"propext, Quot.sound"
+017,Pruefbit.vier,Pruefbit.lean,70,propext
+017,Pruefbit.grenze,Pruefbit.lean,73,"propext, Quot.sound"
+017,Pruefbit.verwechslung,Pruefbit.lean,94,propext
+017,Schutz.gleichNull,Schutz.lean,38,none
+017,Schutz.dreieck,Schutz.lean,40,"propext, Quot.sound"
+017,Schutz.deckung,Schutz.lean,50,"propext, Quot.sound"
+017,Schutz.notwendig,Schutz.lean,73,"propext, Quot.sound"
+017,Schutz.zeuge,Schutz.lean,79,"propext, Quot.sound"
+017,Schutz.schnitt,Schutz.lean,121,"propext, Quot.sound"
+017,Schutz.paarweise,Schutz.lean,147,"propext, Quot.sound"
+017,Schutz.grenze,Schutz.lean,155,"propext, Quot.sound"
+017,Schutz.erkennen,Schutz.lean,166,"propext, Quot.sound"
+017,Schutz.kandidat,Schutz.lean,175,propext
+017,Schutz.rueck,Schutz.lean,184,propext
+017,Schutz.eindeutig,Schutz.lean,200,propext
+017,Schutz.korrigieren,Schutz.lean,208,"propext, Quot.sound"
+017,Schutz.alarm,Schutz.lean,212,propext
+017,Schutz.konsistenz,Schutz.lean,226,none
+017,Schutz.vierReicht,Schutz.lean,233,"propext, Quot.sound"
+017,Schutz.vierExakt,Schutz.lean,237,"propext, Quot.sound"
+017,Schutz.positiv,Schutz.lean,241,propext
+017,Schutz.umfang,Schutz.lean,267,"propext, Quot.sound"
+017,Schutz.vierAbstand,Schutz.lean,274,"propext, Quot.sound"
+017,Schutz.vierLaenge,Schutz.lean,285,"propext, Quot.sound"
+017,Schutz.vierfach,Schutz.lean,289,"propext, Quot.sound"
+017,Schutz.vierfachRueck,Schutz.lean,296,"propext, Quot.sound"
+017,Schutz.vierfachMinimum,Schutz.lean,301,"propext, Quot.sound"
+017,Schutz.zweiFehler,Schutz.lean,309,none
+017,Schutz.zweiLuecken,Schutz.lean,313,none
+017,Schutz.unbemerkt,Schutz.lean,317,none
+017,Schutz.andereKennung,Schutz.lean,321,none
+017,Stabil.rechts,Stabil.lean,20,none
+017,Stabil.addition,Stabil.lean,26,none
+017,Stabil.erhalten,Stabil.lean,32,none
+017,Stabil.verschieben,Stabil.lean,36,none
+017,Stabil.naechste,Stabil.lean,41,none
+017,Stabil.weiter,Stabil.lean,47,none
+017,Stabil.alleTiefen,Stabil.lean,52,none
+017,Stabil.plateau,Stabil.lean,59,none
+017,Stabil.gleicheZusaetze,Stabil.lean,67,none
+017,Stabil.gleicheBreiten,Stabil.lean,72,none
+017,Stabil.gehoert,Stabil.lean,84,propext
+017,Stabil.gleicheListe,Stabil.lean,88,propext
+017,Stabil.gleicherRang,Stabil.lean,93,propext
+017,Stabil.gleicheZahl,Stabil.lean,98,propext
+017,Stabil.links,Stabil.lean,108,none
+017,Stabil.beidseitig,Stabil.lean,118,none
+017,Stabil.injektiv,Stabil.lean,122,none
+017,Stabil.surjektiv,Stabil.lean,129,none
+017,Stabil.bijektion,Stabil.lean,138,none
+017,Stabil.periode,Stabil.lean,141,none
+017,Stabil.vonAnfang,Stabil.lean,145,none
+017,Stabil.fest,Stabil.lean,157,none
+017,Stabil.festAlle,Stabil.lean,162,none
+017,Stabil.linear,Stabil.lean,168,none
+017,Stabil.nulltest,Stabil.lean,174,none
+017,Stabil.nullkern,Stabil.lean,179,none
+017,Stabil.nullfolge,Stabil.lean,190,"propext, Quot.sound"
+017,Stabil.nullzahl,Stabil.lean,204,"propext, Quot.sound"
+017,Stabil.xorNull,Stabil.lean,222,Quot.sound
+017,Stabil.xorKern,Stabil.lean,234,Quot.sound
+017,Stabil.teilliste,Stabil.lean,247,propext
+017,Stabil.erfasst,Stabil.lean,256,"propext, Quot.sound"
+017,Stabil.einmal,Stabil.lean,274,"propext, Quot.sound"
+017,Stabil.verdichtung,Stabil.lean,292,"propext, Quot.sound"
+017,Stabil.zaehltest,Stabil.lean,308,"propext, Quot.sound"
+017,Stabil.hoechstens,Stabil.lean,322,"propext, Quot.sound"
+017,Stabil.endlich,Stabil.lean,337,"propext, Quot.sound"
+Worked example,Observation.orbit,Observation.lean,37,propext
+Worked example,Observation.readings,Observation.lean,40,propext
+Worked example,Observation.sliceFacts,Observation.lean,51,"propext, Quot.sound"
+Worked example,Observation.covers,Observation.lean,60,"propext, Quot.sound"
+Worked example,Observation.firstClass,Observation.lean,70,"propext, Quot.sound"
+Worked example,Observation.singleton,Observation.lean,88,propext
+Worked example,Observation.return033F,Observation.lean,90,propext
+Worked example,Observation.unique,Observation.lean,95,"propext, Quot.sound"
+Worked example,Observation.rivals,Observation.lean,116,propext
+Worked example,Observation.essential,Observation.lean,120,"propext, Quot.sound"
+Worked example,Observation.atLeastThree,Observation.lean,131,"propext, Quot.sound"
+Worked example,Observation.threeSuffice,Observation.lean,140,"propext, Quot.sound"
+Worked example,Observation.prefixSizes,Observation.lean,158,propext
+Worked example,Observation.finalPair,Observation.lean,161,propext
+Worked example,RoundTrip.selected,RoundTrip.lean,23,propext
+Worked example,RoundTrip.wordReturn,RoundTrip.lean,26,propext
+Worked example,RoundTrip.wholeRoute,RoundTrip.lean,34,"propext, Quot.sound"
+Worked example,RoundTrip.recovered,RoundTrip.lean,46,"propext, Quot.sound"
+Worked example,RoundTrip.parseEnglish,RoundTrip.lean,79,none
+Worked example,RoundTrip.parseGerman,RoundTrip.lean,80,none
+Worked example,RoundTrip.backTranslation,RoundTrip.lean,82,none
+Worked example,RoundTrip.printed,RoundTrip.lean,100,none
+Worked example,RoundTrip.finalLine,RoundTrip.lean,114,"propext, Quot.sound"
+Worked example,RoundTrip.noSilentRelabel,RoundTrip.lean,123,none
+Worked example,RoundTrip.complete,RoundTrip.lean,128,"propext, Quot.sound"
+Worked example,Side.codebook,Side.lean,20,propext
+Worked example,Side.checkBits,Side.lean,32,propext
+Worked example,Side.distanceFour,Side.lean,42,propext
+Worked example,Side.budget,Side.lean,70,"propext, Quot.sound"
+Worked example,Side.unique,Side.lean,94,"propext, Quot.sound"
+Worked example,Side.recover,Side.lean,107,"propext, Quot.sound"
+Worked example,Side.twoGaps,Side.lean,123,"propext, Quot.sound"
+Worked example,Side.placementCount,Side.lean,144,none
+Worked example,Side.allPlacements,Side.lean,147,propext
+Worked example,Side.bookEncoding,Side.lean,155,propext
+Worked example,Side.bookDamage,Side.lean,157,propext
+Worked example,Side.bookDistances,Side.lean,159,propext
+Worked example,Side.bookReturn,Side.lean,162,"propext, Quot.sound"
+Worked example,Side.doubleFlip,Side.lean,167,propext
+Worked example,Side.tripleFlip,Side.lean,173,propext
+Worked example,Trace.size,Trace.lean,40,none
+Worked example,Trace.distinct,Trace.lean,42,none
+Worked example,Trace.words,Trace.lean,44,none
+Worked example,Trace.singleImpossible,Trace.lean,46,"propext, Quot.sound"
+Worked example,Trace.cancel,Trace.lean,49,"propext, Quot.sound"
+Worked example,Trace.exhaustive,Trace.lean,62,"propext, Quot.sound"
+Worked example,Trace.exactFour,Trace.lean,85,propext
+Worked example,Trace.rowIff,Trace.lean,87,"propext, Quot.sound"
+Worked example,Trace.example033F,Trace.lean,100,propext
+Worked example,Trace.single,Trace.lean,110,"propext, Quot.sound"
+Worked example,Trace.shortest,Trace.lean,116,"propext, Quot.sound"
+Worked example,Trace.attained,Trace.lean,125,"propext, Quot.sound"
+Worked example,Trace.twoTerm,Trace.lean,136,"propext, Quot.sound"
+Worked example,Trace.roundTrip,Trace.lean,141,"propext, Quot.sound"
+Worked example,Trace.rejection,Trace.lean,147,"propext, Quot.sound"
+Worked example,Trace.validSide,Trace.lean,167,propext
+Worked example,Trace.readBack,Trace.lean,170,"propext, Quot.sound"
+Worked example,Trace.unique,Trace.lean,182,"propext, Quot.sound"
+Worked example,Trace.twoBits,Trace.lean,188,"propext, Quot.sound"
+Worked example,Trace.minimumBits,Trace.lean,203,"propext, Quot.sound"
+Further readings,Pair.slice,Pair.lean,22,none
+Further readings,Pair.word,Pair.lean,29,"propext, Quot.sound"
+Further readings,Pair.sameState,Pair.lean,59,"propext, Quot.sound"
+Further readings,Pair.spare,Pair.lean,65,none
+Further readings,Pair.unique,Pair.lean,80,none
+Further readings,Pair.fourPairs,Pair.lean,91,"propext, Quot.sound"
+Further readings,Pair.witnesses,Pair.lean,124,propext
+Further readings,Pair.splitCount,Pair.lean,130,"propext, Quot.sound"
+Further readings,Pair.atLeastEight,Pair.lean,140,"propext, Quot.sound"
+Further readings,Quartet.shared,Quartet.lean,18,propext
+Further readings,Quartet.cover,Quartet.lean,27,"propext, Quot.sound"
+Further readings,Quartet.filtered,Quartet.lean,37,propext
+Further readings,Quartet.exactClass,Quartet.lean,40,"propext, Quot.sound"
+Further readings,Quartet.pairsIff,Quartet.lean,52,"propext, Quot.sound"
+Further readings,Quartet.examples,Quartet.lean,74,"propext, Quot.sound"
+Further readings,Quartet.noSingle,Quartet.lean,81,"propext, Quot.sound"
+Further readings,Quartet.shortest,Quartet.lean,86,"propext, Quot.sound"
+Further readings,Quartet.computed,Quartet.lean,102,propext
+Further readings,Quartet.counts,Quartet.lean,104,propext
+Further readings,Quartet.distinct,Quartet.lean,108,propext
+Further readings,Quartet.total,Quartet.lean,112,propext
+Further readings,Quartet.widths,Quartet.lean,116,none
+Three returns,ReturnCore.incompatible_iff,ReturnCore.lean,34,propext
+Three returns,ReturnCore.unique_iff,ReturnCore.lean,41,"propext, Quot.sound"
+Three returns,ReturnCore.ambiguous_iff,ReturnCore.lean,64,"propext, Quot.sound"
+Three returns,ReturnCore.classify_congr,ReturnCore.lean,88,"propext, Quot.sound"
+Three returns,ReturnCore.ambiguous_before,ReturnCore.lean,109,"propext, Quot.sound"
+Three returns,ReturnCore.unique_after,ReturnCore.lean,114,"propext, Quot.sound"
+Three returns,ReturnCore.projection_incompatible_iff,ReturnCore.lean,129,propext
+Three returns,ReturnCore.projection_unique_iff,ReturnCore.lean,134,"propext, Quot.sound"
+Three returns,ReturnCore.projection_ambiguous_iff,ReturnCore.lean,147,"propext, Quot.sound"
+Three returns,ReturnCore.projection_congr,ReturnCore.lean,158,"propext, Quot.sound"
+Three returns,ReturnCore.filter_unique,ReturnCore.lean,165,"propext, Quot.sound"
+Three returns,ReturnCore.report_congr,ReturnCore.lean,176,"propext, Quot.sound"
+Three returns,ReturnCore.report_reverse,ReturnCore.lean,181,"propext, Quot.sound"
+Three returns,ReturnCore.report_duplicate,ReturnCore.lean,184,"propext, Quot.sound"
+Three returns,ReturnCore.any_incompatible_iff,ReturnCore.lean,192,propext
+Three returns,ReturnCore.all_incompatible_iff,ReturnCore.lean,197,propext
+Three returns,ReturnCore.construction_word,ReturnCore.lean,212,"propext, Quot.sound"
+Three returns,JointReturn.uniqueTriple,JointReturn.lean,12,"propext, Quot.sound"
+Three returns,JointReturn.reliable,JointReturn.lean,28,"propext, Quot.sound"
+Three returns,JointReturn.wholeReliable,JointReturn.lean,34,"propext, Quot.sound"
+Three returns,JointReturn.seven,JointReturn.lean,45,none
+Three returns,JointReturn.onlySeven,JointReturn.lean,47,"propext, Quot.sound"
+Three returns,JointReturn.actualExamples,JointReturn.lean,61,none
+Three returns,JointReturn.functionalExamples,JointReturn.lean,63,"propext, Quot.sound"
+Three returns,JointReturn.exactlySeven,JointReturn.lean,67,"propext, Quot.sound"
+Three returns,JointReturn.accepted,JointReturn.lean,95,propext
+Three returns,JointReturn.filterOrder,JointReturn.lean,99,"propext, Quot.sound"
+Three returns,JointReturn.closed,JointReturn.lean,111,"propext, Quot.sound"
+Three returns,JointReturn.emptyExactly,JointReturn.lean,117,propext
+Three returns,JointReturn.crossedExample,JointReturn.lean,141,none
+Three returns,JointReturn.backwardEvidence,JointReturn.lean,147,none
+Three returns,RouteEvidence.twoOrigins,RouteEvidence.lean,31,propext
+Three returns,RouteEvidence.collision,RouteEvidence.lean,37,none
+Three returns,RouteEvidence.noInverse,RouteEvidence.lean,46,propext
+Three returns,RouteEvidence.noInverseWithClaim,RouteEvidence.lean,52,propext
+Three returns,RouteEvidence.exactFrame,RouteEvidence.lean,65,propext
+Three returns,RouteEvidence.sameLength,RouteEvidence.lean,71,propext
+Three returns,RouteEvidence.missing,RouteEvidence.lean,99,propext
+Three returns,RouteEvidence.declaredOnly,RouteEvidence.lean,102,propext
+Three returns,RouteEvidence.unverified,RouteEvidence.lean,107,propext
+Three returns,RouteEvidence.witnessRecovers,RouteEvidence.lean,111,propext
+Three returns,RouteEvidence.strictTest,RouteEvidence.lean,117,propext
+Three returns,RouteEvidence.knownFirst,RouteEvidence.lean,125,propext
+Three returns,RouteEvidence.ordered,RouteEvidence.lean,129,none
+Three returns,RankEvidence.exhaustive,RankEvidence.lean,22,"propext, Quot.sound"
+Three returns,RankEvidence.shortest,RankEvidence.lean,39,"propext, Quot.sound"
+Three returns,RankEvidence.exactFour,RankEvidence.lean,51,propext
+Three returns,RankEvidence.lexical,RankEvidence.lean,54,none
+Three returns,RankEvidence.bySets,RankEvidence.lean,61,none
+Three returns,RankEvidence.sameHistories,RankEvidence.lean,65,propext
+Three returns,RankEvidence.roundTrip,RankEvidence.lean,85,none
+Three returns,RankEvidence.conversion,RankEvidence.lean,87,none
+Three returns,RankEvidence.collision,RankEvidence.lean,91,none
+Three returns,RankEvidence.keyInjective,RankEvidence.lean,101,"propext, Quot.sound"
+Three returns,RankEvidence.declared,RankEvidence.lean,111,none
+Three returns,RankEvidence.undisclosed,RankEvidence.lean,115,none
+Three returns,RankEvidence.lockedPair,RankEvidence.lean,120,none
+Three returns,JointExamples.labels,JointExamples.lean,24,none
+Three returns,JointExamples.isolate,JointExamples.lean,26,"propext, Quot.sound"
+Three returns,JointExamples.fromActualPairs,JointExamples.lean,47,propext
+Three returns,JointExamples.twoRoutesPerHistory,JointExamples.lean,51,propext
+Three returns,JointExamples.outputBefore,JointExamples.lean,52,propext
+Three returns,JointExamples.resolveWord,JointExamples.lean,60,propext
+Three returns,JointExamples.resolveHistory,JointExamples.lean,64,propext
+Three returns,JointExamples.resolveRoute,JointExamples.lean,68,propext
+Three returns,JointExamples.wrongPair,JointExamples.lean,72,propext
+Three returns,JointExamples.actualBook,JointExamples.lean,79,"propext, Quot.sound"
+Three returns,JointExamples.routeCollision,JointExamples.lean,88,none
+Phase,PhaseCheck.shiftBack,PhaseCheck.lean,16,none
+Phase,PhaseCheck.sixSources,PhaseCheck.lean,30,propext
+Phase,PhaseCheck.sixAligned,PhaseCheck.lean,34,propext
+Phase,PhaseCheck.separatePhase,PhaseCheck.lean,37,"propext, Quot.sound"
+Phase,PhaseCheck.knownPhase,PhaseCheck.lean,40,"propext, Quot.sound"
+Phase,PhaseCheck.rankOne,PhaseCheck.lean,45,propext
+Phase,PhaseCheck.jointCollision,PhaseCheck.lean,50,propext
+Phase,PhaseCheck.noReader,PhaseCheck.lean,56,propext
+Replay,Replay.G01_01,Replay.lean,24,none
+Replay,Replay.G01_02,Replay.lean,25,none
+Replay,Replay.G01_03,Replay.lean,26,none
+Replay,Replay.G01_04,Replay.lean,27,none
+Replay,Replay.G01_05,Replay.lean,28,none
+Replay,Replay.G01_06,Replay.lean,29,none
+Replay,Replay.G01_07,Replay.lean,30,none
+Replay,Replay.G02_01,Replay.lean,31,none
+Replay,Replay.G02_02,Replay.lean,32,none
+Replay,Replay.G02_03,Replay.lean,33,none
+Replay,Replay.G02_04,Replay.lean,34,none
+Replay,Replay.G02_05,Replay.lean,35,none
+Replay,Replay.G02_06,Replay.lean,36,none
+Replay,Replay.G02_07,Replay.lean,37,none
+Replay,Replay.G02_08,Replay.lean,38,none
+Replay,Replay.G02_09,Replay.lean,39,none
+Replay,Replay.E01,Replay.lean,40,none
+Replay,Replay.E02,Replay.lean,41,none
+Replay,Replay.E03,Replay.lean,42,none
+Replay,Replay.E04,Replay.lean,43,none
+Replay,Replay.E05,Replay.lean,44,none
+Replay,Replay.E06,Replay.lean,45,none
+Replay,Replay.E07,Replay.lean,46,none
+Replay,Replay.E08,Replay.lean,47,none
+Replay,Replay.E09,Replay.lean,48,none
+Replay,Replay.E10,Replay.lean,49,none
+Replay,Replay.E11,Replay.lean,50,none
+Replay,Replay.E12,Replay.lean,51,none
+Replay,Replay.E13,Replay.lean,52,none
+Replay,Replay.E14,Replay.lean,53,none
+Replay,Replay.E15,Replay.lean,54,none
+Replay,Replay.E16,Replay.lean,55,none
+Replay,Replay.E17,Replay.lean,56,none
+Replay,Replay.E18,Replay.lean,57,none
+Replay,Replay.E19,Replay.lean,58,none
+Replay,Replay.E20,Replay.lean,59,none
+Replay,Replay.E21,Replay.lean,60,none
+Replay,Replay.E22,Replay.lean,61,none
+Replay,Replay.E23,Replay.lean,62,none
+Replay,Replay.E24,Replay.lean,63,none
+Replay,Replay.T01,Replay.lean,64,none
+Replay,Replay.T02,Replay.lean,65,none
+Replay,Replay.T03,Replay.lean,66,none
+Replay,Replay.T04,Replay.lean,67,none
+Replay,Replay.T05,Replay.lean,68,none
+Replay,Replay.T06,Replay.lean,69,none
+Replay,Replay.T07,Replay.lean,70,none
+Replay,Replay.T08,Replay.lean,71,none
+Replay,Replay.T09,Replay.lean,72,propext
+Replay,Replay.T10,Replay.lean,73,none
+Replay,Replay.T11,Replay.lean,74,none
+Replay,Replay.T12,Replay.lean,75,none
+Replay,Replay.K01,Replay.lean,76,none
+Replay,Replay.K02,Replay.lean,77,none
+Replay,Replay.K03,Replay.lean,78,none
+Replay,Replay.K04,Replay.lean,79,none
+Replay,Replay.K05,Replay.lean,80,none
+Replay,Replay.K06,Replay.lean,81,none
+Replay,Replay.K07,Replay.lean,82,none
+Replay,Replay.K08,Replay.lean,83,none
+Replay,Replay.K09,Replay.lean,84,none
+Replay,Replay.K10,Replay.lean,85,none
+Replay,Replay.K11,Replay.lean,86,none
+Replay,Replay.K12,Replay.lean,87,none
+Replay,Replay.B01,Replay.lean,88,none
+Replay,Replay.B02,Replay.lean,89,none
+Replay,Replay.B03,Replay.lean,90,none
+Replay,Replay.B04,Replay.lean,91,none
+Replay,Replay.V01,Replay.lean,92,none
+Replay,Replay.V02,Replay.lean,93,none
+Replay,Replay.V03,Replay.lean,94,none
+Replay,Replay.V04,Replay.lean,95,none
+Replay,Replay.V05,Replay.lean,96,none
+Replay,Replay.V06,Replay.lean,97,none
+Replay,Replay.V07,Replay.lean,98,none
+Replay,Replay.V08,Replay.lean,99,none
+Replay,Replay.V09,Replay.lean,100,none
+Replay,Replay.V10,Replay.lean,101,none
+Replay,Replay.V11,Replay.lean,102,none
+Replay,Replay.V12,Replay.lean,103,none
+Replay,Replay.V13,Replay.lean,104,none
+Replay,Replay.V14,Replay.lean,105,none
+Replay,Replay.V15,Replay.lean,106,none
+Replay,Replay.V16,Replay.lean,107,none
+Replay,Replay.D01,Replay.lean,108,none
+Replay,Replay.D02,Replay.lean,109,none
+Replay,Replay.D03,Replay.lean,110,none
+Replay,Replay.D04,Replay.lean,111,none
+Replay,Replay.D05,Replay.lean,112,none
+Replay,Replay.D06,Replay.lean,113,none
+Replay,Replay.D07,Replay.lean,114,none
+Replay,Replay.D08,Replay.lean,115,none
+Replay,Replay.D09,Replay.lean,116,none
+Replay,Replay.D10,Replay.lean,117,none
+Replay,Replay.D11,Replay.lean,118,none
+Replay,Replay.D12,Replay.lean,119,none
+Replay,Replay.D13,Replay.lean,120,none
+Replay,Replay.D14,Replay.lean,121,none
+Replay,Replay.D15,Replay.lean,122,none
+Replay,Replay.D16,Replay.lean,123,none
+Replay,Replay.D17,Replay.lean,124,none
+Replay,Replay.D18,Replay.lean,125,none
+Replay,Replay.D19,Replay.lean,126,none
+Replay,Replay.D20,Replay.lean,127,none
+Replay,Replay.I01,Replay.lean,128,none
+Replay,Replay.I02,Replay.lean,129,none
+Replay,Replay.I03,Replay.lean,130,none
+Replay,Replay.I04,Replay.lean,131,none
+Replay,Replay.I05,Replay.lean,132,none
+Replay,Replay.I06,Replay.lean,133,none
+Replay,Replay.I07,Replay.lean,134,none
+Replay,Replay.I08,Replay.lean,135,none
+Replay,Replay.I09,Replay.lean,136,none
+Replay,Replay.I10,Replay.lean,137,none
+Replay,Replay.I11,Replay.lean,138,none
+Replay,Replay.I12,Replay.lean,139,none
+Replay,Replay.I13,Replay.lean,140,none
+Replay,Replay.I14,Replay.lean,141,none
+Replay,Replay.I15,Replay.lean,142,none
+Replay,Replay.M01,Replay.lean,143,none
+Replay,Replay.M02,Replay.lean,144,none
+Replay,Replay.M03,Replay.lean,145,none
+Replay,Replay.M04,Replay.lean,146,none
+Replay,Replay.M05,Replay.lean,147,none
+Replay,Replay.M06,Replay.lean,148,none
+Replay,Replay.M07,Replay.lean,149,none
+Replay,Replay.M08,Replay.lean,150,none
+Replay,Replay.M09,Replay.lean,151,none
+Replay,Replay.M10,Replay.lean,152,none
+Replay,Replay.M11,Replay.lean,153,none
+Replay,Replay.M12,Replay.lean,154,none
+Replay,Replay.F01,Replay.lean,155,none
+Replay,Replay.F02,Replay.lean,156,none
+Replay,Replay.F03,Replay.lean,157,none
+Replay,Replay.F04,Replay.lean,158,none
+Replay,Replay.F05,Replay.lean,159,none
+Replay,Replay.F06,Replay.lean,160,none
+Replay,Replay.F07,Replay.lean,161,none
+Replay,Replay.F08,Replay.lean,162,none
+Replay,Replay.F09,Replay.lean,163,none
+Replay,Replay.F10,Replay.lean,164,none
+Replay,Replay.S01,Replay.lean,165,none
+Replay,Replay.S02,Replay.lean,166,none
+Replay,Replay.S03,Replay.lean,167,none
+Replay,Replay.S04,Replay.lean,168,none
+Replay,Replay.S05,Replay.lean,169,none
+Replay,Replay.S06,Replay.lean,170,none
+Replay,Replay.S07,Replay.lean,171,none
+Replay,Replay.S08,Replay.lean,172,none
+Replay,Replay.S09,Replay.lean,173,none
+Replay,Replay.S10,Replay.lean,174,none
+Replay,Replay.S11,Replay.lean,175,none
+Replay,Replay.S12,Replay.lean,176,none
+Replay,Replay.S13,Replay.lean,177,none
+Replay,Replay.S14,Replay.lean,178,none
+Replay,Replay.S15,Replay.lean,179,none
+Replay,Replay.S16,Replay.lean,180,none
+Replay,Replay.S17,Replay.lean,181,none
+Replay,Replay.S18,Replay.lean,182,none
+Replay,Replay.P01,Replay.lean,183,none
+Replay,Replay.P02,Replay.lean,184,none
+Replay,Replay.P03,Replay.lean,185,none
+Replay,Replay.P04,Replay.lean,186,none
+Replay,Replay.P05,Replay.lean,187,none
+Replay,Replay.R01_01,Replay.lean,188,none
+Replay,Replay.R01_02,Replay.lean,189,none
+Replay,Replay.R01_03,Replay.lean,190,none
+Replay,Replay.R02_01,Replay.lean,191,none
+Replay,Replay.R02_02,Replay.lean,192,none
+Replay,Replay.R02_03,Replay.lean,193,none
+Replay,Replay.R03_01,Replay.lean,194,none
+Replay,Replay.R03_02,Replay.lean,195,none
+Replay,Replay.R03_03,Replay.lean,196,none
+Replay,Replay.R04_01,Replay.lean,197,none
+Replay,Replay.R04_02,Replay.lean,198,none
+Replay,Replay.R04_03,Replay.lean,199,none
+Replay,Replay.R05_01,Replay.lean,200,none
+Replay,Replay.R05_02,Replay.lean,201,none
+Replay,Replay.R05_03,Replay.lean,202,none
+Replay,Replay.R06_01,Replay.lean,203,none
+Replay,Replay.R06_02,Replay.lean,204,none
+Replay,Replay.R06_03,Replay.lean,205,none
+Replay,Replay.R07_01,Replay.lean,206,none
+Replay,Replay.R07_02,Replay.lean,207,none
+Replay,Replay.R07_03,Replay.lean,208,none
+Replay,Replay.R08_01,Replay.lean,209,none
+Replay,Replay.R08_02,Replay.lean,210,none
+Replay,Replay.R08_03,Replay.lean,211,none
+Replay,Replay.R09_01,Replay.lean,212,none
+Replay,Replay.R09_02,Replay.lean,213,none
+Replay,Replay.R09_03,Replay.lean,214,none
+Replay,Replay.R10_01,Replay.lean,215,propext
+Replay,Replay.R10_02,Replay.lean,216,none
+Replay,Replay.R10_03,Replay.lean,217,none
+Replay,Replay.R11_01,Replay.lean,218,none
+Replay,Replay.R11_02,Replay.lean,219,none
+Replay,Replay.R11_03,Replay.lean,220,none
+Replay,Replay.R12_01,Replay.lean,221,none
+Replay,Replay.R12_02,Replay.lean,222,none
+Replay,Replay.R12_03,Replay.lean,223,none
+Appendix,Registry.membership,Registry.lean,19,propext
+Appendix,Registry.disjoint,Registry.lean,24,none
+Appendix,Registry.reversible,Registry.lean,27,propext
+Appendix,Registry.noBareKey,Registry.lean,30,none
+Appendix,Registry.m09,Registry.lean,34,none
+Appendix,Registry.t01,Registry.lean,35,none
+Appendix,Registry.inherited,Registry.lean,37,none
+Appendix,Registry.frustum,Registry.lean,50,none
+Appendix,Registry.margins,Registry.lean,56,none
+Appendix,CounterOrigin.oneStep_iff,CounterOrigin.lean,27,"propext, Quot.sound"
+Appendix,CounterOrigin.fullCounter,CounterOrigin.lean,44,"propext, Quot.sound"
+Appendix,CounterOrigin.counterParts,CounterOrigin.lean,50,"propext, Quot.sound"
+Appendix,CounterOrigin.knownStart,CounterOrigin.lean,58,"propext, Quot.sound"
+Appendix,CounterOrigin.recoverAt_iff,CounterOrigin.lean,68,"propext, Quot.sound"
+Appendix,CounterOrigin.calibrated,CounterOrigin.lean,81,"propext, Quot.sound"
+Appendix,CounterOrigin.arbitraryOffset,CounterOrigin.lean,86,"propext, Quot.sound"
+Appendix,CounterOrigin.sameStationAndPhase,CounterOrigin.lean,92,"propext, Quot.sound"
+Appendix,CounterOrigin.firstJointReturn,CounterOrigin.lean,101,"propext, Quot.sound"
+Appendix,CounterOrigin.sameLabelsDifferentCounters,CounterOrigin.lean,107,"propext, Quot.sound"
+Appendix,CounterOrigin.gridExact,CounterOrigin.lean,121,none
+Appendix,CounterOrigin.fibres,CounterOrigin.lean,125,none
+Appendix,CounterOrigin.compatible,CounterOrigin.lean,131,"propext, Quot.sound"
+Appendix,CounterOrigin.stationTag,CounterOrigin.lean,145,"propext, Quot.sound"
+Appendix,CounterOrigin.phaseTag,CounterOrigin.lean,151,"propext, Quot.sound"
+Appendix,CounterOrigin.fromStationMinimum,CounterOrigin.lean,157,"propext, Quot.sound"
+Appendix,CounterOrigin.fromPhaseMinimum,CounterOrigin.lean,179,"propext, Quot.sound"
+Appendix,CounterOrigin.fixedPlanFails,CounterOrigin.lean,199,"propext, Quot.sound"
+Appendix,CounterOrigin.alternativeRate,CounterOrigin.lean,211,"propext, Quot.sound"
+Appendix,CounterOrigin.unknownOriginSuffices,CounterOrigin.lean,219,"propext, Quot.sound"
+Appendix,CounterOrigin.unknownOriginMinimum,CounterOrigin.lean,227,"propext, Quot.sound"
+Appendix,CounterOrigin.hiddenSteps,CounterOrigin.lean,261,"propext, Quot.sound"
+Appendix,CounterOrigin.depthExample,CounterOrigin.lean,268,"propext, Quot.sound"
+Appendix,BindOrigin.reverseSix,BindOrigin.lean,23,none
+Appendix,BindOrigin.beforeStart,BindOrigin.lean,29,"propext, Quot.sound"
+Appendix,BindOrigin.restore,BindOrigin.lean,35,"propext, Quot.sound"
+Appendix,BindOrigin.injective,BindOrigin.lean,48,"propext, Quot.sound"
+Appendix,BindOrigin.sixProfile,BindOrigin.lean,56,propext
+Appendix,BindOrigin.referenceStep,BindOrigin.lean,59,"propext, Quot.sound"
+Appendix,BindOrigin.collisionAtStation,BindOrigin.lean,68,"propext, Quot.sound"
+Appendix,BindOrigin.sameFullEndSeparates,BindOrigin.lean,82,"propext, Quot.sound"
+Appendix,BindOrigin.unknownInitial,BindOrigin.lean,92,"propext, Quot.sound"
+Appendix,BindOrigin.exampleReturn,BindOrigin.lean,106,"propext, Quot.sound"
+Appendix,BindOrigin.alignedWords,BindOrigin.lean,123,"propext, Quot.sound"
+Appendix,BindOrigin.fullWord,BindOrigin.lean,128,"propext, Quot.sound"
+Appendix,BindOrigin.correctTag,BindOrigin.lean,139,"propext, Quot.sound"
+Appendix,BindOrigin.twoBitsSuffice,BindOrigin.lean,150,"propext, Quot.sound"
+Appendix,BindOrigin.threeAligned,BindOrigin.lean,162,"propext, Quot.sound"
+Appendix,BindOrigin.twoBitsNecessary,BindOrigin.lean,171,"propext, Quot.sound"
+Appendix,Signed.reverse,Signed.lean,12,propext
+Appendix,Signed.negative_iff,Signed.lean,17,"propext, Quot.sound"
+Appendix,Signed.signedRemainder,Signed.lean,24,none
+Appendix,Signed.tailEquation,Signed.lean,31,"propext, Quot.sound"
+Appendix,Signed.squareNonnegative,Signed.lean,37,"propext, Quot.sound"
+Appendix,Signed.displacement,Signed.lean,47,propext
+Appendix,Signed.minimum,Signed.lean,57,"propext, Quot.sound"
+Appendix,Signed.sectors,Signed.lean,75,none
+Appendix,Signed.rayFails,Signed.lean,81,none
+Appendix,Fibres.alignedFour,Fibres.lean,32,propext
+Appendix,Fibres.stationTwelve,Fibres.lean,36,propext
+Appendix,Fibres.freeTwentyFour,Fibres.lean,40,propext
+Appendix,Fibres.stationBridge,Fibres.lean,46,"propext, Quot.sound"
+Appendix,Fibres.capacity,Fibres.lean,66,"propext, Quot.sound"
+Appendix,Fibres.lower,Fibres.lean,88,"propext, Quot.sound"
+Appendix,Fibres.twoBits,Fibres.lean,97,"propext, Quot.sound"
+Appendix,Fibres.fourBits,Fibres.lean,100,"propext, Quot.sound"
+Appendix,Fibres.fiveBits,Fibres.lean,103,"propext, Quot.sound"
+Appendix,Fibres.witnessWidths,Fibres.lean,107,"propext, Quot.sound"
+Appendix,Closure.aligned,Closure.lean,13,"propext, Quot.sound"
+Appendix,Closure.combine,Closure.lean,22,propext
+Appendix,Closure.station,Closure.lean,39,"propext, Quot.sound"
+Appendix,Closure.anyPhase,Closure.lean,46,"propext, Quot.sound"
+Appendix,Closure.widths,Closure.lean,53,"propext, Quot.sound"
+Bounds,Low.corner,Low.lean,9,"propext, Quot.sound"
+Bounds,Low.far,Low.lean,14,"propext, Quot.sound"
+Bounds,Low.take,Low.lean,20,"propext, Quot.sound"
+Bounds,Low.basic,Low.lean,26,propext
+Bounds,Low.base,Low.lean,40,"propext, Quot.sound"
+Bounds,Digits.stepBound,Digits.lean,8,"propext, Quot.sound"
+Bounds,Digits.digitBound,Digits.lean,20,"propext, Quot.sound"
+Bounds,Digits.bit,Digits.lean,25,"propext, Quot.sound"
+Bounds,Digits.same,Digits.lean,30,"propext, Quot.sound"
+Bounds,Digits.disarmXor,Digits.lean,55,"propext, Quot.sound"
+Bounds,Digits.disarm,Digits.lean,70,"propext, Quot.sound"
+Bounds,Digits.missingParity,Digits.lean,80,propext
+Bounds,Nib.xcancel,Slice.lean,15,none
+Bounds,Nib.xpair,Slice.lean,18,none
+Bounds,Nib.lo0,Slice.lean,21,"propext, Quot.sound"
+Bounds,Nib.hi0,Slice.lean,27,"propext, Quot.sound"
+Bounds,Nib.b0,Slice.lean,32,"propext, Quot.sound"
+Bounds,Nib.c0,Slice.lean,38,"propext, Quot.sound"
+Bounds,Nib.a0,Slice.lean,43,"propext, Quot.sound"
+Bounds,Nib.lo1,Slice.lean,47,"propext, Quot.sound"
+Bounds,Nib.hi1,Slice.lean,53,"propext, Quot.sound"
+Bounds,Nib.b1,Slice.lean,58,"propext, Quot.sound"
+Bounds,Nib.c1,Slice.lean,64,"propext, Quot.sound"
+Bounds,Nib.a1,Slice.lean,69,"propext, Quot.sound"
+Bounds,Nib.lo2,Slice.lean,73,"propext, Quot.sound"
+Bounds,Nib.hi2,Slice.lean,79,"propext, Quot.sound"
+Bounds,Nib.b2,Slice.lean,84,"propext, Quot.sound"
+Bounds,Nib.c2,Slice.lean,90,"propext, Quot.sound"
+Bounds,Nib.a2,Slice.lean,95,"propext, Quot.sound"
+Bounds,Nib.first,Slice.lean,99,"propext, Quot.sound"
+Bounds,Nib.second,Slice.lean,106,"propext, Quot.sound"
+Bounds,Nib.third,Slice.lean,114,"propext, Quot.sound"
+Bounds,Prefix.witnesses,Prefix.lean,18,propext
+Bounds,Prefix.shorter,Prefix.lean,23,propext
+Bounds,Prefix.capacity,Prefix.lean,30,"propext, Quot.sound"
+Bounds,Prefix.minimum,Prefix.lean,40,"propext, Quot.sound"
+Bounds,Adaptive.early,Adaptive.lean,29,propext
+Bounds,Adaptive.lowDigit,Adaptive.lean,31,"propext, Quot.sound"
+Bounds,Adaptive.start,Adaptive.lean,36,"propext, Quot.sound"
+Bounds,Adaptive.extract,Adaptive.lean,41,"propext, Quot.sound"
+Bounds,Adaptive.propagate,Adaptive.lean,50,"propext, Quot.sound"
+Bounds,Adaptive.unpackMark,Adaptive.lean,65,propext
+Bounds,Adaptive.between,Adaptive.lean,70,"propext, Quot.sound"
+Bounds,Adaptive.pair,Adaptive.lean,80,"propext, Quot.sound"
+Bounds,Adaptive.wholeSlice,Adaptive.lean,106,"propext, Quot.sound"
+Bounds,Adaptive.recover,Adaptive.lean,125,"propext, Quot.sound"
+Bounds,Adaptive.injective,Adaptive.lean,143,"propext, Quot.sound"
+Bounds,Adaptive.sound,Adaptive.lean,153,"propext, Quot.sound"
+Bounds,Adaptive.back,Adaptive.lean,160,"propext, Quot.sound"
+Bounds,Adaptive.readBack,Adaptive.lean,173,"propext, Quot.sound"
+Bounds,Adaptive.checkRecord,Adaptive.lean,178,"propext, Quot.sound"
+Bounds,Adaptive.rowBound,Adaptive.lean,194,propext
+Bounds,Adaptive.rowExact,Adaptive.lean,197,"propext, Quot.sound"
+Bounds,Adaptive.covered,Adaptive.lean,209,"propext, Quot.sound"
+Bounds,Adaptive.exactWidths,Adaptive.lean,213,"propext, Quot.sound"
+Bounds,Adaptive.adaptiveAligned,Adaptive.lean,217,"propext, Quot.sound"
+Bounds,Adaptive.firstFour,Adaptive.lean,224,"propext, Quot.sound"
+Bounds,Adaptive.exactPrefix,Adaptive.lean,229,"propext, Quot.sound"
+Bounds,Adaptive.fixtures,Adaptive.lean,232,propext
+Bounds,Ends.outerLow,Ends.lean,5,"propext, Quot.sound"
+Bounds,Ends.outerHigh,Ends.lean,14,"propext, Quot.sound"
+Bounds,Ends.cancel,Ends.lean,22,none
+Bounds,Ends.dropThird,Ends.lean,25,none
+Bounds,Ends.doubleLow,Ends.lean,29,"propext, Quot.sound"
+Bounds,Ends.tripleLow,Ends.lean,33,"propext, Quot.sound"
+Bounds,Ends.lowBit,Ends.lean,37,"propext, Quot.sound"
+Bounds,Shape.localTable,Shape.lean,12,propext
+Bounds,Shape.casesAt,Shape.lean,19,"propext, Quot.sound"
+Bounds,Shape.lowFlip,Shape.lean,30,"propext, Quot.sound"
+Bounds,Shape.highFlip,Shape.lean,35,"propext, Quot.sound"
+Bounds,Shape.fixed,Shape.lean,40,"propext, Quot.sound"
+Bounds,Seven.doubleHigh,Seven.lean,21,"propext, Quot.sound"
+Bounds,Seven.tripleHigh,Seven.lean,24,"propext, Quot.sound"
+Bounds,Seven.middle,Seven.lean,28,"propext, Quot.sound"
+Bounds,Seven.seven,Seven.lean,52,"propext, Quot.sound"
+Bounds,Seven.restoreField,Seven.lean,70,"propext, Quot.sound"
+Bounds,Seven.deletion,Seven.lean,100,propext
+Bounds,Seven.fails,Seven.lean,107,propext
+Bounds,Seven.changedTag,Seven.lean,115,"propext, Quot.sound"
+Bounds,Fourth.outerB,Fourth.lean,9,"propext, Quot.sound"
+Bounds,Fourth.outerC,Fourth.lean,18,"propext, Quot.sound"
+Bounds,Fourth.d0,Fourth.lean,26,"propext, Quot.sound"
+Bounds,Fourth.d2,Fourth.lean,30,"propext, Quot.sound"
+Bounds,Fourth.scalar,Fourth.lean,34,propext
+Bounds,Fourth.low,Fourth.lean,51,"propext, Quot.sound"
+Bounds,Fourth.transfer,Fourth.lean,66,"propext, Quot.sound"
+Bounds,Window.six,Window.lean,15,"propext, Quot.sound"
+Bounds,Window.restore,Window.lean,35,"propext, Quot.sound"
+Bounds,SixMinimum.hit,SixMinimum.lean,18,"propext, Quot.sound"
+Bounds,SixMinimum.select,SixMinimum.lean,39,"propext, Quot.sound"
+Bounds,SixMinimum.fits,SixMinimum.lean,53,"propext, Quot.sound"
+Bounds,SixMinimum.minimum,SixMinimum.lean,69,"propext, Quot.sound"
+Bounds,Conclusion.sufficesSix,Conclusion.lean,6,"propext, Quot.sound"
+Bounds,Conclusion.exactSlots,Conclusion.lean,11,"propext, Quot.sound"
+Bounds,Conclusion.roundcheck,Conclusion.lean,18,"propext, Quot.sound"
+Bounds,Period.a3,Period.lean,8,"propext, Quot.sound"
+Bounds,Period.d1,Period.lean,12,"propext, Quot.sound"
+Bounds,Period.d3,Period.lean,16,"propext, Quot.sound"
+Bounds,Period.channel,Period.lean,22,"propext, Quot.sound"
+Bounds,Period.loop,Period.lean,55,"propext, Quot.sound"
+Bounds,Joint.shift,Joint.lean,15,"propext, Quot.sound"
+Bounds,Joint.roundtrip,Joint.lean,23,"propext, Quot.sound"
+Bounds,Joint.works,Joint.lean,31,"propext, Quot.sound"
+Bounds,Joint.sameDecoder,Joint.lean,36,propext
+Bounds,Joint.earliest,Joint.lean,37,"propext, Quot.sound"
+Bounds,Joint.both,Joint.lean,42,"propext, Quot.sound"
+Bounds,Joint.originalExample,Joint.lean,49,propext
+Werk,Werk.B01,Formelwerk/Kernvergleich.lean,3,propext
+Werk,Werk.B02,Formelwerk/Kernvergleich.lean,6,propext
+Werk,Werk.B03,Formelwerk/Kernvergleich.lean,8,none
+Werk,Werk.B04,Formelwerk/Kernvergleich.lean,9,propext
+Werk,Werk.G01_01,Formelwerk/Geometrie.lean,4,none
+Werk,Werk.G01_02,Formelwerk/Geometrie.lean,5,none
+Werk,Werk.G01_03,Formelwerk/Geometrie.lean,6,none
+Werk,Werk.G01_04,Formelwerk/Geometrie.lean,7,none
+Werk,Werk.G01_05,Formelwerk/Geometrie.lean,8,none
+Werk,Werk.G01_06,Formelwerk/Geometrie.lean,9,none
+Werk,Werk.G01_07,Formelwerk/Geometrie.lean,11,propext
+Werk,Werk.G02_01,Formelwerk/Geometrie.lean,13,none
+Werk,Werk.G02_02,Formelwerk/Geometrie.lean,14,none
+Werk,Werk.G02_03,Formelwerk/Geometrie.lean,15,none
+Werk,Werk.G02_04,Formelwerk/Geometrie.lean,16,none
+Werk,Werk.G02_05,Formelwerk/Geometrie.lean,17,none
+Werk,Werk.G02_06,Formelwerk/Geometrie.lean,19,none
+Werk,Werk.G02_07,Formelwerk/Geometrie.lean,21,none
+Werk,Werk.G02_08,Formelwerk/Geometrie.lean,24,none
+Werk,Werk.G02_09,Formelwerk/Geometrie.lean,25,none
+Werk,Werk.K01,Formelwerk/Kernvergleich.lean,11,none
+Werk,Werk.K02,Formelwerk/Kernvergleich.lean,12,none
+Werk,Werk.K03,Formelwerk/Kernvergleich.lean,13,"propext, Quot.sound"
+Werk,Werk.K04,Formelwerk/Kernvergleich.lean,15,none
+Werk,Werk.K05,Formelwerk/Kernvergleich.lean,16,none
+Werk,Werk.K06,Formelwerk/Kernvergleich.lean,17,none
+Werk,Werk.K07,Formelwerk/Kernvergleich.lean,18,none
+Werk,Werk.K08,Formelwerk/Kernvergleich.lean,19,none
+Werk,Werk.K09,Formelwerk/Kernvergleich.lean,20,none
+Werk,Werk.K10,Formelwerk/Kernvergleich.lean,21,propext
+Werk,Werk.K11,Formelwerk/Kernvergleich.lean,34,"propext, Quot.sound"
+Werk,Werk.K12,Formelwerk/Kernvergleich.lean,36,none
+Werk,Werk.R01_01,Formelwerk/Rechnung.lean,11,none
+Werk,Werk.R01_02,Formelwerk/Rechnung.lean,12,none
+Werk,Werk.R01_03,Formelwerk/Rechnung.lean,13,"propext, Quot.sound"
+Werk,Werk.R02_01,Formelwerk/Rechnung.lean,15,none
+Werk,Werk.R02_02,Formelwerk/Rechnung.lean,16,none
+Werk,Werk.R02_03,Formelwerk/Rechnung.lean,17,none
+Werk,Werk.R03_01,Formelwerk/Rechnung.lean,18,none
+Werk,Werk.R03_02,Formelwerk/Rechnung.lean,19,"propext, Quot.sound"
+Werk,Werk.R03_03,Formelwerk/Rechnung.lean,20,none
+Werk,Werk.R04_01,Formelwerk/Rechnung.lean,21,none
+Werk,Werk.R04_02,Formelwerk/Rechnung.lean,22,"propext, Quot.sound"
+Werk,Werk.R04_03,Formelwerk/Rechnung.lean,28,none
+Werk,Werk.R05_01,Formelwerk/Rechnung.lean,29,none
+Werk,Werk.R05_02,Formelwerk/Rechnung.lean,33,propext
+Werk,Werk.R05_03,Formelwerk/Rechnung.lean,34,none
+Werk,Werk.R06_01,Formelwerk/Rechnung.lean,35,none
+Werk,Werk.R06_01_cover,Formelwerk/Erweiterungen.lean,66,none
+Werk,Werk.R06_02,Formelwerk/Rechnung.lean,36,none
+Werk,Werk.R06_03,Formelwerk/Rechnung.lean,37,"propext, Quot.sound"
+Werk,Werk.R07_01,Formelwerk/Rechnung.lean,38,none
+Werk,Werk.R07_02,Formelwerk/Rechnung.lean,39,propext
+Werk,Werk.R07_03,Formelwerk/Rechnung.lean,40,none
+Werk,Werk.R08_01,Formelwerk/Rechnung.lean,43,"propext, Quot.sound"
+Werk,Werk.R08_02,Formelwerk/Rechnung.lean,55,none
+Werk,Werk.R08_03,Formelwerk/Rechnung.lean,57,"propext, Quot.sound"
+Werk,Werk.R08_03_cubic,Formelwerk/Erweiterungen.lean,85,"propext, Quot.sound"
+Werk,Werk.R09_01,Formelwerk/Rechnung.lean,58,none
+Werk,Werk.R09_02,Formelwerk/Rechnung.lean,59,none
+Werk,Werk.R09_02_threshold,Formelwerk/Erweiterungen.lean,58,"propext, Quot.sound"
+Werk,Werk.R09_03,Formelwerk/Rechnung.lean,60,"propext, Quot.sound"
+Werk,Werk.R09_03_dyadic,Formelwerk/Erweiterungen.lean,53,"propext, Quot.sound"
+Werk,Werk.R10_01,Formelwerk/Rechnung.lean,63,propext
+Werk,Werk.R10_02,Formelwerk/Rechnung.lean,64,none
+Werk,Werk.R10_03,Formelwerk/Rechnung.lean,65,none
+Werk,Werk.R11_01,Formelwerk/Rechnung.lean,66,"propext, Quot.sound"
+Werk,Werk.R11_02,Formelwerk/Rechnung.lean,67,none
+Werk,Werk.R11_03,Formelwerk/Rechnung.lean,68,none
+Werk,Werk.R12_01,Formelwerk/Rechnung.lean,69,none
+Werk,Werk.R12_02,Formelwerk/Rechnung.lean,91,"propext, Quot.sound"
+Werk,Werk.R12_03,Formelwerk/Rechnung.lean,92,propext
+Werk,Werk.R12_03_wiring,Formelwerk/Erweiterungen.lean,88,none
+Werk,Werk.harmonicScaled,Formelwerk/Erweiterungen.lean,18,"propext, Quot.sound"
+Werk,Werk.noRoot,Formelwerk/Rechnung.lean,75,"propext, Quot.sound"
+Werk,Werk.B01_scale,Formelwerk/Skalierung.lean,8,"propext, Quot.sound"
+Werk,Werk.B01_scale_zero,Formelwerk/Skalierung.lean,16,"propext, Quot.sound"
+Werk,Werk.G01_07_counter,Formelwerk/Skalierung.lean,33,propext
+Werk,Werk.G01_07_measured,Formelwerk/Skalierung.lean,45,propext
+Werk,Werk.G01_07_scaled,Formelwerk/Skalierung.lean,55,"propext, Quot.sound"
+Werk,Werk.G02_04_scaled,Formelwerk/Skalierung.lean,61,"propext, Quot.sound"
+Werk,Werk.G02_06_scaled,Formelwerk/Skalierung.lean,70,"propext, Quot.sound"
+Werk,Werk.G02_07_scaled,Formelwerk/Skalierung.lean,78,"propext, Quot.sound"
+Werk,Werk.G02_09_scaled,Formelwerk/Skalierung.lean,86,"propext, Quot.sound"
+Werk,Werk.R12_03_closed_iff,Formelwerk/Skalierung.lean,99,propext
+Werk,Werk.R12_03_ring,Formelwerk/Skalierung.lean,109,"propext, Quot.sound"
+Tafel,Tafel.G01_01,Tafelproben.lean,10,none
+Tafel,Tafel.G01_02,Tafelproben.lean,12,none
+Tafel,Tafel.G01_03,Tafelproben.lean,14,none
+Tafel,Tafel.G01_04,Tafelproben.lean,16,none
+Tafel,Tafel.G01_05,Tafelproben.lean,18,none
+Tafel,Tafel.G01_06,Tafelproben.lean,20,none
+Tafel,Tafel.G01_07,Tafelproben.lean,22,none
+Tafel,Tafel.G02_01,Tafelproben.lean,24,none
+Tafel,Tafel.G02_02,Tafelproben.lean,26,none
+Tafel,Tafel.G02_03,Tafelproben.lean,28,none
+Tafel,Tafel.G02_04,Tafelproben.lean,30,none
+Tafel,Tafel.G02_05,Tafelproben.lean,32,none
+Tafel,Tafel.G02_06,Tafelproben.lean,34,none
+Tafel,Tafel.G02_07,Tafelproben.lean,36,none
+Tafel,Tafel.G02_08,Tafelproben.lean,38,none
+Tafel,Tafel.G02_09,Tafelproben.lean,40,none
+Tafel,Tafel.E01,Tafelproben.lean,42,none
+Tafel,Tafel.E02,Tafelproben.lean,44,none
+Tafel,Tafel.E03,Tafelproben.lean,46,none
+Tafel,Tafel.E04,Tafelproben.lean,48,none
+Tafel,Tafel.E05,Tafelproben.lean,50,none
+Tafel,Tafel.E06,Tafelproben.lean,52,none
+Tafel,Tafel.E07,Tafelproben.lean,54,none
+Tafel,Tafel.E08,Tafelproben.lean,56,none
+Tafel,Tafel.E09,Tafelproben.lean,58,none
+Tafel,Tafel.E10,Tafelproben.lean,60,none
+Tafel,Tafel.E11,Tafelproben.lean,62,none
+Tafel,Tafel.E12,Tafelproben.lean,64,none
+Tafel,Tafel.E13,Tafelproben.lean,66,none
+Tafel,Tafel.E14,Tafelproben.lean,68,none
+Tafel,Tafel.E15,Tafelproben.lean,70,none
+Tafel,Tafel.E16,Tafelproben.lean,72,none
+Tafel,Tafel.E17,Tafelproben.lean,74,none
+Tafel,Tafel.E18,Tafelproben.lean,76,none
+Tafel,Tafel.E19,Tafelproben.lean,78,none
+Tafel,Tafel.E20,Tafelproben.lean,80,none
+Tafel,Tafel.E21,Tafelproben.lean,82,none
+Tafel,Tafel.E22,Tafelproben.lean,84,none
+Tafel,Tafel.E23,Tafelproben.lean,86,none
+Tafel,Tafel.E24,Tafelproben.lean,88,none
+Tafel,Tafel.T01,Tafelproben.lean,90,none
+Tafel,Tafel.T02,Tafelproben.lean,92,none
+Tafel,Tafel.T03,Tafelproben.lean,94,none
+Tafel,Tafel.T04,Tafelproben.lean,96,none
+Tafel,Tafel.T05,Tafelproben.lean,98,none
+Tafel,Tafel.T06,Tafelproben.lean,100,none
+Tafel,Tafel.T07,Tafelproben.lean,102,none
+Tafel,Tafel.T08,Tafelproben.lean,104,none
+Tafel,Tafel.T09,Tafelproben.lean,106,propext
+Tafel,Tafel.T10,Tafelproben.lean,108,none
+Tafel,Tafel.T11,Tafelproben.lean,110,none
+Tafel,Tafel.T12,Tafelproben.lean,112,none
+Tafel,Tafel.K01,Tafelproben.lean,114,none
+Tafel,Tafel.K02,Tafelproben.lean,116,none
+Tafel,Tafel.K03,Tafelproben.lean,118,none
+Tafel,Tafel.K04,Tafelproben.lean,120,none
+Tafel,Tafel.K05,Tafelproben.lean,122,none
+Tafel,Tafel.K06,Tafelproben.lean,124,none
+Tafel,Tafel.K07,Tafelproben.lean,126,none
+Tafel,Tafel.K08,Tafelproben.lean,128,none
+Tafel,Tafel.K09,Tafelproben.lean,130,none
+Tafel,Tafel.K10,Tafelproben.lean,132,none
+Tafel,Tafel.K11,Tafelproben.lean,134,none
+Tafel,Tafel.K12,Tafelproben.lean,136,none
+Tafel,Tafel.B01,Tafelproben.lean,138,none
+Tafel,Tafel.B02,Tafelproben.lean,140,none
+Tafel,Tafel.B03,Tafelproben.lean,142,none
+Tafel,Tafel.B04,Tafelproben.lean,144,none
+Tafel,Tafel.V01,Tafelproben.lean,146,none
+Tafel,Tafel.V02,Tafelproben.lean,148,none
+Tafel,Tafel.V03,Tafelproben.lean,150,none
+Tafel,Tafel.V04,Tafelproben.lean,152,none
+Tafel,Tafel.V05,Tafelproben.lean,154,none
+Tafel,Tafel.V06,Tafelproben.lean,156,none
+Tafel,Tafel.V07,Tafelproben.lean,158,none
+Tafel,Tafel.V08,Tafelproben.lean,160,none
+Tafel,Tafel.V09,Tafelproben.lean,162,none
+Tafel,Tafel.V10,Tafelproben.lean,164,none
+Tafel,Tafel.V11,Tafelproben.lean,166,none
+Tafel,Tafel.V12,Tafelproben.lean,168,none
+Tafel,Tafel.V13,Tafelproben.lean,170,none
+Tafel,Tafel.V14,Tafelproben.lean,172,none
+Tafel,Tafel.V15,Tafelproben.lean,174,none
+Tafel,Tafel.V16,Tafelproben.lean,176,none
+Tafel,Tafel.D01,Tafelproben.lean,178,none
+Tafel,Tafel.D02,Tafelproben.lean,180,none
+Tafel,Tafel.D03,Tafelproben.lean,182,none
+Tafel,Tafel.D04,Tafelproben.lean,184,none
+Tafel,Tafel.D05,Tafelproben.lean,186,none
+Tafel,Tafel.D06,Tafelproben.lean,188,none
+Tafel,Tafel.D07,Tafelproben.lean,190,none
+Tafel,Tafel.D08,Tafelproben.lean,192,none
+Tafel,Tafel.D09,Tafelproben.lean,194,none
+Tafel,Tafel.D10,Tafelproben.lean,196,none
+Tafel,Tafel.D11,Tafelproben.lean,198,none
+Tafel,Tafel.D12,Tafelproben.lean,200,none
+Tafel,Tafel.D13,Tafelproben.lean,202,none
+Tafel,Tafel.D14,Tafelproben.lean,204,none
+Tafel,Tafel.D15,Tafelproben.lean,206,none
+Tafel,Tafel.D16,Tafelproben.lean,208,none
+Tafel,Tafel.D17,Tafelproben.lean,210,none
+Tafel,Tafel.D18,Tafelproben.lean,212,none
+Tafel,Tafel.D19,Tafelproben.lean,214,none
+Tafel,Tafel.D20,Tafelproben.lean,216,none
+Tafel,Tafel.I01,Tafelproben.lean,218,none
+Tafel,Tafel.I02,Tafelproben.lean,220,none
+Tafel,Tafel.I03,Tafelproben.lean,222,none
+Tafel,Tafel.I04,Tafelproben.lean,224,none
+Tafel,Tafel.I05,Tafelproben.lean,226,none
+Tafel,Tafel.I06,Tafelproben.lean,228,none
+Tafel,Tafel.I07,Tafelproben.lean,230,none
+Tafel,Tafel.I08,Tafelproben.lean,232,none
+Tafel,Tafel.I09,Tafelproben.lean,234,none
+Tafel,Tafel.I10,Tafelproben.lean,236,none
+Tafel,Tafel.I11,Tafelproben.lean,238,none
+Tafel,Tafel.I12,Tafelproben.lean,240,none
+Tafel,Tafel.I13,Tafelproben.lean,242,none
+Tafel,Tafel.I14,Tafelproben.lean,244,none
+Tafel,Tafel.I15,Tafelproben.lean,246,none
+Tafel,Tafel.M01,Tafelproben.lean,248,none
+Tafel,Tafel.M02,Tafelproben.lean,250,none
+Tafel,Tafel.M03,Tafelproben.lean,252,none
+Tafel,Tafel.M04,Tafelproben.lean,254,none
+Tafel,Tafel.M05,Tafelproben.lean,256,none
+Tafel,Tafel.M06,Tafelproben.lean,258,none
+Tafel,Tafel.M07,Tafelproben.lean,260,none
+Tafel,Tafel.M08,Tafelproben.lean,262,none
+Tafel,Tafel.M09,Tafelproben.lean,264,none
+Tafel,Tafel.M10,Tafelproben.lean,266,none
+Tafel,Tafel.M11,Tafelproben.lean,268,none
+Tafel,Tafel.M12,Tafelproben.lean,270,none
+Tafel,Tafel.F01,Tafelproben.lean,272,none
+Tafel,Tafel.F02,Tafelproben.lean,274,none
+Tafel,Tafel.F03,Tafelproben.lean,276,none
+Tafel,Tafel.F04,Tafelproben.lean,278,none
+Tafel,Tafel.F05,Tafelproben.lean,280,none
+Tafel,Tafel.F06,Tafelproben.lean,282,none
+Tafel,Tafel.F07,Tafelproben.lean,284,none
+Tafel,Tafel.F08,Tafelproben.lean,286,none
+Tafel,Tafel.F09,Tafelproben.lean,288,none
+Tafel,Tafel.F10,Tafelproben.lean,290,none
+Tafel,Tafel.S01,Tafelproben.lean,292,none
+Tafel,Tafel.S02,Tafelproben.lean,294,none
+Tafel,Tafel.S03,Tafelproben.lean,296,none
+Tafel,Tafel.S04,Tafelproben.lean,298,none
+Tafel,Tafel.S05,Tafelproben.lean,300,none
+Tafel,Tafel.S06,Tafelproben.lean,302,none
+Tafel,Tafel.S07,Tafelproben.lean,304,none
+Tafel,Tafel.S08,Tafelproben.lean,306,none
+Tafel,Tafel.S09,Tafelproben.lean,308,none
+Tafel,Tafel.S10,Tafelproben.lean,310,none
+Tafel,Tafel.S11,Tafelproben.lean,312,none
+Tafel,Tafel.S12,Tafelproben.lean,314,none
+Tafel,Tafel.S13,Tafelproben.lean,316,none
+Tafel,Tafel.S14,Tafelproben.lean,318,none
+Tafel,Tafel.S15,Tafelproben.lean,320,none
+Tafel,Tafel.S16,Tafelproben.lean,322,none
+Tafel,Tafel.S17,Tafelproben.lean,324,none
+Tafel,Tafel.S18,Tafelproben.lean,326,none
+Tafel,Tafel.P01,Tafelproben.lean,328,none
+Tafel,Tafel.P02,Tafelproben.lean,330,none
+Tafel,Tafel.P03,Tafelproben.lean,332,none
+Tafel,Tafel.P04,Tafelproben.lean,334,none
+Tafel,Tafel.P05,Tafelproben.lean,336,none
+Tafel,Tafel.R01_01,Tafelproben.lean,338,none
+Tafel,Tafel.R01_02,Tafelproben.lean,340,none
+Tafel,Tafel.R01_03,Tafelproben.lean,342,none
+Tafel,Tafel.R02_01,Tafelproben.lean,344,none
+Tafel,Tafel.R02_02,Tafelproben.lean,346,none
+Tafel,Tafel.R02_03,Tafelproben.lean,348,none
+Tafel,Tafel.R03_01,Tafelproben.lean,350,none
+Tafel,Tafel.R03_02,Tafelproben.lean,352,none
+Tafel,Tafel.R03_03,Tafelproben.lean,354,none
+Tafel,Tafel.R04_01,Tafelproben.lean,356,none
+Tafel,Tafel.R04_02,Tafelproben.lean,358,none
+Tafel,Tafel.R04_03,Tafelproben.lean,360,none
+Tafel,Tafel.R05_01,Tafelproben.lean,362,none
+Tafel,Tafel.R05_02,Tafelproben.lean,364,none
+Tafel,Tafel.R05_03,Tafelproben.lean,366,none
+Tafel,Tafel.R06_01,Tafelproben.lean,368,none
+Tafel,Tafel.R06_02,Tafelproben.lean,370,none
+Tafel,Tafel.R06_03,Tafelproben.lean,372,none
+Tafel,Tafel.R07_01,Tafelproben.lean,374,none
+Tafel,Tafel.R07_02,Tafelproben.lean,376,none
+Tafel,Tafel.R07_03,Tafelproben.lean,378,none
+Tafel,Tafel.R08_01,Tafelproben.lean,380,none
+Tafel,Tafel.R08_02,Tafelproben.lean,382,none
+Tafel,Tafel.R08_03,Tafelproben.lean,384,none
+Tafel,Tafel.R09_01,Tafelproben.lean,386,none
+Tafel,Tafel.R09_02,Tafelproben.lean,388,none
+Tafel,Tafel.R09_03,Tafelproben.lean,390,none
+Tafel,Tafel.R10_01,Tafelproben.lean,392,propext
+Tafel,Tafel.R10_02,Tafelproben.lean,394,none
+Tafel,Tafel.R10_03,Tafelproben.lean,396,none
+Tafel,Tafel.R11_01,Tafelproben.lean,398,none
+Tafel,Tafel.R11_02,Tafelproben.lean,400,none
+Tafel,Tafel.R11_03,Tafelproben.lean,402,none
+Tafel,Tafel.R12_01,Tafelproben.lean,404,none
+Tafel,Tafel.R12_02,Tafelproben.lean,406,none
+Tafel,Tafel.R12_03,Tafelproben.lean,408,none
+Bridge,Bridge.positive,Bridge.lean,10,"propext, Quot.sound"
+Bridge,Bridge.ring,Bridge.lean,19,none
+Bridge,Bridge.vertex,Bridge.lean,21,"propext, Quot.sound"
+Bridge,Bridge.det,Bridge.lean,28,"propext, Quot.sound"
+Bridge,Bridge.edge,Bridge.lean,33,"propext, Quot.sound"
+Bridge,Bridge.disk,Bridge.lean,38,"propext, Quot.sound"
+Bridge,Bridge.trial,Bridge.lean,43,"propext, Quot.sound"
+Bridge,Bridge.nonnegative,Bridge.lean,58,propext
+Bridge,Bridge.truncation,Bridge.lean,63,none
+Statement,Statement.G01_01,Statements.lean,11,"propext, Quot.sound"
+Statement,Statement.G01_02,Statements.lean,15,"propext, Quot.sound"
+Statement,Statement.G01_03,Statements.lean,19,"propext, Quot.sound"
+Statement,Statement.G01_04,Statements.lean,23,"propext, Quot.sound"
+Statement,Statement.G01_05,Statements.lean,27,"propext, Quot.sound"
+Statement,Statement.G01_06,Statements.lean,31,"propext, Quot.sound"
+Statement,Statement.G01_07,Statements.lean,35,"propext, Quot.sound"
+Statement,Statement.G02_01,Statements.lean,39,none
+Statement,Statement.G02_02,Statements.lean,42,none
+Statement,Statement.G02_03,Statements.lean,45,"propext, Quot.sound"
+Statement,Statement.G02_04,Statements.lean,49,"propext, Quot.sound"
+Statement,Statement.G02_05,Statements.lean,53,"propext, Quot.sound"
+Statement,Statement.G02_06,Statements.lean,57,"propext, Quot.sound"
+Statement,Statement.G02_07,Statements.lean,61,"propext, Quot.sound"
+Statement,Statement.G02_08,Statements.lean,65,"propext, Quot.sound"
+Statement,Statement.G02_09,Statements.lean,69,"propext, Quot.sound"
+Statement,Statement.E01,Statements.lean,73,"propext, Quot.sound"
+Statement,Statement.E02,Statements.lean,77,"propext, Quot.sound"
+Statement,Statement.E03,Statements.lean,81,"propext, Quot.sound"
+Statement,Statement.E04,Statements.lean,85,"propext, Quot.sound"
+Statement,Statement.E05,Statements.lean,89,"propext, Quot.sound"
+Statement,Statement.E06,Statements.lean,93,none
+Statement,Statement.E07,Statements.lean,96,"propext, Quot.sound"
+Statement,Statement.E08,Statements.lean,100,"propext, Quot.sound"
+Statement,Statement.E09,Statements.lean,104,none
+Statement,Statement.E10,Statements.lean,107,"propext, Quot.sound"
+Statement,Statement.E11,Statements.lean,111,"propext, Quot.sound"
+Statement,Statement.E12,Statements.lean,115,"propext, Quot.sound"
+Statement,Statement.E13,Statements.lean,119,"propext, Quot.sound"
+Statement,Statement.E14,Statements.lean,123,"propext, Quot.sound"
+Statement,Statement.E15,Statements.lean,127,"propext, Quot.sound"
+Statement,Statement.E16,Statements.lean,131,none
+Statement,Statement.E17,Statements.lean,134,"propext, Quot.sound"
+Statement,Statement.E18,Statements.lean,138,"propext, Quot.sound"
+Statement,Statement.E19,Statements.lean,142,none
+Statement,Statement.E20,Statements.lean,145,none
+Statement,Statement.E21,Statements.lean,148,"propext, Quot.sound"
+Statement,Statement.E22,Statements.lean,152,"propext, Quot.sound"
+Statement,Statement.E23,Statements.lean,156,"propext, Quot.sound"
+Statement,Statement.E24,Statements.lean,160,"propext, Quot.sound"
+Statement,Statement.T01,Statements.lean,164,"propext, Quot.sound"
+Statement,Statement.T02,Statements.lean,168,none
+Statement,Statement.T03,Statements.lean,171,"propext, Quot.sound"
+Statement,Statement.T04,Statements.lean,175,"propext, Quot.sound"
+Statement,Statement.T05,Statements.lean,179,"propext, Quot.sound"
+Statement,Statement.T06,Statements.lean,183,"propext, Quot.sound"
+Statement,Statement.T07,Statements.lean,187,"propext, Quot.sound"
+Statement,Statement.T08,Statements.lean,191,"propext, Quot.sound"
+Statement,Statement.T09,Statements.lean,195,propext
+Statement,Statement.T10,Statements.lean,199,"propext, Quot.sound"
+Statement,Statement.T11,Statements.lean,203,none
+Statement,Statement.T12,Statements.lean,206,"propext, Quot.sound"
+Statement,Statement.K01,Statements.lean,210,"propext, Quot.sound"
+Statement,Statement.K02,Statements.lean,214,none
+Statement,Statement.K03,Statements.lean,217,propext
+Statement,Statement.K04,Statements.lean,221,"propext, Quot.sound"
+Statement,Statement.K05,Statements.lean,225,"propext, Quot.sound"
+Statement,Statement.K06,Statements.lean,229,"propext, Quot.sound"
+Statement,Statement.K07,Statements.lean,233,none
+Statement,Statement.K08,Statements.lean,236,"propext, Quot.sound"
+Statement,Statement.K09,Statements.lean,240,"propext, Quot.sound"
+Statement,Statement.K10,Statements.lean,244,none
+Statement,Statement.K11,Statements.lean,247,"propext, Quot.sound"
+Statement,Statement.K12,Statements.lean,251,none
+Statement,Statement.B01,Statements.lean,254,"propext, Quot.sound"
+Statement,Statement.B02,Statements.lean,258,"propext, Quot.sound"
+Statement,Statement.B03,Statements.lean,262,"propext, Quot.sound"
+Statement,Statement.B04,Statements.lean,266,"propext, Quot.sound"
+Statement,Statement.V01,Statements.lean,270,none
+Statement,Statement.V02,Statements.lean,273,"propext, Quot.sound"
+Statement,Statement.V03,Statements.lean,277,"propext, Quot.sound"
+Statement,Statement.V04,Statements.lean,281,"propext, Quot.sound"
+Statement,Statement.V05,Statements.lean,285,none
+Statement,Statement.V06,Statements.lean,288,"propext, Quot.sound"
+Statement,Statement.V07,Statements.lean,292,"propext, Quot.sound"
+Statement,Statement.V08,Statements.lean,296,none
+Statement,Statement.V09,Statements.lean,299,"propext, Quot.sound"
+Statement,Statement.V10,Statements.lean,303,"propext, Quot.sound"
+Statement,Statement.V11,Statements.lean,307,"propext, Quot.sound"
+Statement,Statement.V12,Statements.lean,311,"propext, Quot.sound"
+Statement,Statement.V13,Statements.lean,315,none
+Statement,Statement.V14,Statements.lean,318,"propext, Quot.sound"
+Statement,Statement.V15,Statements.lean,322,"propext, Quot.sound"
+Statement,Statement.V16,Statements.lean,326,"propext, Quot.sound"
+Statement,Statement.D01,Statements.lean,330,"propext, Quot.sound"
+Statement,Statement.D02,Statements.lean,334,"propext, Quot.sound"
+Statement,Statement.D03,Statements.lean,338,"propext, Quot.sound"
+Statement,Statement.D04,Statements.lean,342,"propext, Quot.sound"
+Statement,Statement.D05,Statements.lean,346,"propext, Quot.sound"
+Statement,Statement.D06,Statements.lean,350,"propext, Quot.sound"
+Statement,Statement.D07,Statements.lean,354,"propext, Quot.sound"
+Statement,Statement.D08,Statements.lean,358,"propext, Quot.sound"
+Statement,Statement.D09,Statements.lean,362,"propext, Quot.sound"
+Statement,Statement.D10,Statements.lean,366,"propext, Quot.sound"
+Statement,Statement.D11,Statements.lean,370,"propext, Quot.sound"
+Statement,Statement.D12,Statements.lean,374,"propext, Quot.sound"
+Statement,Statement.D13,Statements.lean,378,"propext, Quot.sound"
+Statement,Statement.D14,Statements.lean,382,"propext, Quot.sound"
+Statement,Statement.D15,Statements.lean,386,"propext, Quot.sound"
+Statement,Statement.D16,Statements.lean,390,"propext, Quot.sound"
+Statement,Statement.D17,Statements.lean,394,"propext, Quot.sound"
+Statement,Statement.D18,Statements.lean,398,"propext, Quot.sound"
+Statement,Statement.D19,Statements.lean,402,"propext, Quot.sound"
+Statement,Statement.D20,Statements.lean,406,"propext, Quot.sound"
+Statement,Statement.I01,Statements.lean,410,"propext, Quot.sound"
+Statement,Statement.I02,Statements.lean,414,"propext, Quot.sound"
+Statement,Statement.I03,Statements.lean,418,"propext, Quot.sound"
+Statement,Statement.I04,Statements.lean,422,"propext, Quot.sound"
+Statement,Statement.I05,Statements.lean,426,"propext, Quot.sound"
+Statement,Statement.I06,Statements.lean,430,"propext, Quot.sound"
+Statement,Statement.I07,Statements.lean,434,"propext, Quot.sound"
+Statement,Statement.I08,Statements.lean,438,"propext, Quot.sound"
+Statement,Statement.I09,Statements.lean,442,"propext, Quot.sound"
+Statement,Statement.I10,Statements.lean,446,"propext, Quot.sound"
+Statement,Statement.I11,Statements.lean,450,none
+Statement,Statement.I12,Statements.lean,453,"propext, Quot.sound"
+Statement,Statement.I13,Statements.lean,457,"propext, Quot.sound"
+Statement,Statement.I14,Statements.lean,461,"propext, Quot.sound"
+Statement,Statement.I15,Statements.lean,465,none
+Statement,Statement.M01,Statements.lean,468,none
+Statement,Statement.M02,Statements.lean,471,propext
+Statement,Statement.M03,Statements.lean,475,none
+Statement,Statement.M04,Statements.lean,478,"propext, Quot.sound"
+Statement,Statement.M05,Statements.lean,482,none
+Statement,Statement.M06,Statements.lean,485,"propext, Quot.sound"
+Statement,Statement.M07,Statements.lean,489,"propext, Quot.sound"
+Statement,Statement.M08,Statements.lean,493,"propext, Quot.sound"
+Statement,Statement.M09,Statements.lean,497,none
+Statement,Statement.M10,Statements.lean,500,"propext, Quot.sound"
+Statement,Statement.M11,Statements.lean,504,"propext, Quot.sound"
+Statement,Statement.M12,Statements.lean,508,"propext, Quot.sound"
+Statement,Statement.F01,Statements.lean,512,"propext, Quot.sound"
+Statement,Statement.F02,Statements.lean,516,"propext, Quot.sound"
+Statement,Statement.F03,Statements.lean,520,"propext, Quot.sound"
+Statement,Statement.F04,Statements.lean,524,"propext, Quot.sound"
+Statement,Statement.F05,Statements.lean,528,"propext, Quot.sound"
+Statement,Statement.F06,Statements.lean,532,"propext, Quot.sound"
+Statement,Statement.F07,Statements.lean,536,"propext, Quot.sound"
+Statement,Statement.F08,Statements.lean,540,"propext, Quot.sound"
+Statement,Statement.F09,Statements.lean,544,"propext, Quot.sound"
+Statement,Statement.F10,Statements.lean,548,none
+Statement,Statement.S01,Statements.lean,551,none
+Statement,Statement.S02,Statements.lean,554,"propext, Quot.sound"
+Statement,Statement.S03,Statements.lean,558,none
+Statement,Statement.S04,Statements.lean,561,"propext, Quot.sound"
+Statement,Statement.S05,Statements.lean,565,"propext, Quot.sound"
+Statement,Statement.S06,Statements.lean,569,"propext, Quot.sound"
+Statement,Statement.S07,Statements.lean,573,"propext, Quot.sound"
+Statement,Statement.S08,Statements.lean,577,"propext, Quot.sound"
+Statement,Statement.S09,Statements.lean,581,propext
+Statement,Statement.S10,Statements.lean,585,"propext, Quot.sound"
+Statement,Statement.S11,Statements.lean,589,"propext, Quot.sound"
+Statement,Statement.S12,Statements.lean,593,"propext, Quot.sound"
+Statement,Statement.S13,Statements.lean,597,"propext, Quot.sound"
+Statement,Statement.S14,Statements.lean,601,"propext, Quot.sound"
+Statement,Statement.S15,Statements.lean,605,"propext, Quot.sound"
+Statement,Statement.S16,Statements.lean,609,"propext, Quot.sound"
+Statement,Statement.S17,Statements.lean,613,"propext, Quot.sound"
+Statement,Statement.S18,Statements.lean,617,"propext, Quot.sound"
+Statement,Statement.P01,Statements.lean,621,none
+Statement,Statement.P02,Statements.lean,624,"propext, Quot.sound"
+Statement,Statement.P03,Statements.lean,628,none
+Statement,Statement.P04,Statements.lean,631,"propext, Quot.sound"
+Statement,Statement.P05,Statements.lean,635,"propext, Quot.sound"
+Statement,Statement.R01_01,Statements.lean,639,"propext, Quot.sound"
+Statement,Statement.R01_02,Statements.lean,643,"propext, Quot.sound"
+Statement,Statement.R01_03,Statements.lean,647,"propext, Quot.sound"
+Statement,Statement.R02_01,Statements.lean,651,none
+Statement,Statement.R02_02,Statements.lean,654,none
+Statement,Statement.R02_03,Statements.lean,657,"propext, Quot.sound"
+Statement,Statement.R03_01,Statements.lean,661,none
+Statement,Statement.R03_02,Statements.lean,664,none
+Statement,Statement.R03_03,Statements.lean,667,"propext, Quot.sound"
+Statement,Statement.R04_01,Statements.lean,671,"propext, Quot.sound"
+Statement,Statement.R04_02,Statements.lean,675,"propext, Quot.sound"
+Statement,Statement.R04_03,Statements.lean,679,"propext, Quot.sound"
+Statement,Statement.R05_01,Statements.lean,683,"propext, Quot.sound"
+Statement,Statement.R05_02,Statements.lean,687,"propext, Quot.sound"
+Statement,Statement.R05_03,Statements.lean,691,"propext, Quot.sound"
+Statement,Statement.R06_01,Statements.lean,695,"propext, Quot.sound"
+Statement,Statement.R06_02,Statements.lean,699,"propext, Quot.sound"
+Statement,Statement.R06_03,Statements.lean,703,"propext, Quot.sound"
+Statement,Statement.R07_01,Statements.lean,707,none
+Statement,Statement.R07_02,Statements.lean,710,none
+Statement,Statement.R07_03,Statements.lean,713,"propext, Quot.sound"
+Statement,Statement.R08_01,Statements.lean,717,"propext, Quot.sound"
+Statement,Statement.R08_02,Statements.lean,721,"propext, Quot.sound"
+Statement,Statement.R08_03,Statements.lean,725,"propext, Quot.sound"
+Statement,Statement.R09_01,Statements.lean,729,"propext, Quot.sound"
+Statement,Statement.R09_02,Statements.lean,733,"propext, Quot.sound"
+Statement,Statement.R09_03,Statements.lean,737,"propext, Quot.sound"
+Statement,Statement.R10_01,Statements.lean,741,propext
+Statement,Statement.R10_02,Statements.lean,745,none
+Statement,Statement.R10_03,Statements.lean,748,none
+Statement,Statement.R11_01,Statements.lean,751,none
+Statement,Statement.R11_02,Statements.lean,754,none
+Statement,Statement.R11_03,Statements.lean,757,none
+Statement,Statement.R12_01,Statements.lean,760,none
+Statement,Statement.R12_02,Statements.lean,763,none
+Statement,Statement.R12_03,Statements.lean,766,none

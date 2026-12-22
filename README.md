@@ -1,5 +1,17 @@
 # C12-HRC-Algebra-Formula-Collection
 
+## The Language Tree
+
+**Recovering Words, Constructions and Routes** · Daniel Bauer · English edition 1.0.0-rc.1
+
+Four ordered pairs give the same result. Can three observations and a damaged message recover the original pair? Follow 0330 ⊕ 000F = 033F from a diagram on paper to a checked Lean proof. Then change the starting phase and see why recovering the word can still leave its route open.
+
+[Download the complete edition](Downloads/LanguageTree/1.0.0-rc.1/The_Language_Tree_1.0.0-rc.1.zip) · [SHA-256](Downloads/LanguageTree/1.0.0-rc.1/SHA256SUMS.txt)
+
+[Read the 44-page book](LanguageTree/book/The_Language_Tree.pdf) · [Plain text](LanguageTree/book/The_Language_Tree.txt) · [Examples and instructions](LanguageTree/) · [Mathematical catalogue](LanguageTree/catalogue/) · [Lean register](LanguageTree/proofs/Register.csv)
+
+The companion includes three interactive exercises, 200 formula examples and tests of all 1,152 reader–method pairs. Extract the ZIP and open **LanguageTree/index.html** locally. The book is in English. All 200 formula titles are indexed in English, German, Russian and Chinese. The existing formula collection and bridge geometry editions remain available below.
+
 ## HRC-Q Brückengeometriesprache · V2 · 0.2.0-alpha
 
 [Start and examples](Brueckengeometriesprache/V2/) · [Complete PDF](Brueckengeometriesprache/V2/HRC-Q_Brueckengeometriesprache_V2.pdf) · [Cube appendix](Brueckengeometriesprache/V2/HRC-Q_V2_Anhang_Wuerfel.pdf) · [Step-by-step text](Brueckengeometriesprache/V2/Endlauf.txt)
@@ -36,4 +48,9 @@ The verification package documents the technical source state B1–6b (6b.028-r1
 
  
 
+<details>
+<summary>Archive · Brückengeometriesprache Alpha 0.1.0</summary>
+
 [HRC-Q Brückengeometriesprache · Alpha 0.1.0](Brueckengeometriesprache/) · [ZIP](Brueckengeometriesprache/HRC-Q_Brueckengeometriesprache_Alpha_0.1.0.zip)
+
+</details>

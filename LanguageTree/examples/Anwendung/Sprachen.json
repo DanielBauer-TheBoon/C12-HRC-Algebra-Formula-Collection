@@ -1,0 +1,12 @@
+[
+{"id":"core.en","name":"English","version":1,"dir":"ltr","end":"Result","side":"Side bits","modes":["Set","Sequence","Tree","Named set","Named sequence","Named tree"]},
+{"id":"core.es","name":"Español","version":1,"dir":"ltr","end":"Resultado","side":"Bits auxiliares","modes":["Conjunto","Secuencia","Árbol","Conjunto con nombres","Secuencia con nombres","Árbol con nombres"]},
+{"id":"core.fr","name":"Français","version":1,"dir":"ltr","end":"Résultat","side":"Bits auxiliaires","modes":["Ensemble","Séquence","Arbre","Ensemble nommé","Séquence nommée","Arbre nommé"]},
+{"id":"core.pt","name":"Português","version":1,"dir":"ltr","end":"Resultado","side":"Bits auxiliares","modes":["Conjunto","Sequência","Árvore","Conjunto com nomes","Sequência com nomes","Árvore com nomes"]},
+{"id":"core.ru","name":"Русский","version":1,"dir":"ltr","end":"Результат","side":"Дополнительные биты","modes":["Множество","Последовательность","Дерево","Множество с именами","Последовательность с именами","Дерево с именами"]},
+{"id":"core.zh","name":"中文","version":1,"dir":"ltr","end":"结果","side":"辅助位","modes":["集合","序列","树","带名称的集合","带名称的序列","带名称的树"]},
+{"id":"core.ja","name":"日本語","version":1,"dir":"ltr","end":"結果","side":"補助ビット","modes":["集合","列","木","名前付き集合","名前付き列","名前付き木"]},
+{"id":"core.ar","name":"العربية","version":1,"dir":"rtl","end":"النتيجة","side":"البتات الإضافية","modes":["مجموعة","تسلسل","شجرة","مجموعة بأسماء","تسلسل بأسماء","شجرة بأسماء"]},
+{"id":"core.hi","name":"हिन्दी","version":1,"dir":"ltr","end":"परिणाम","side":"सहायक बिट","modes":["समुच्चय","अनुक्रम","वृक्ष","नाम सहित समुच्चय","नाम सहित अनुक्रम","नाम सहित वृक्ष"]},
+{"id":"core.de","name":"Deutsch","version":1,"dir":"ltr","end":"Ergebnis","side":"Seitenbits","modes":["Menge","Folge","Baum","Menge mit Namen","Folge mit Namen","Baum mit Namen"]}
+]

@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "Please cite the edition you used and give the theorem name or catalogue address when applicable."
+type: software
+title: "The Language Tree. Recovering Words, Constructions and Routes"
+authors:
+  - family-names: Bauer
+    given-names: Daniel
+version: "1.0.0-rc.1"
+license: CC-BY-SA-4.0
+keywords:
+  - discrete mathematics
+  - finite state systems
+  - inverse problems
+  - formal verification
+  - Lean 4
+  - mathematical education
+preferred-citation:
+  type: book
+  title: "The Language Tree. Recovering Words, Constructions and Routes"
+  authors:
+    - family-names: Bauer
+      given-names: Daniel
+  year: 2026
+  edition: "English edition 1.0.0-rc.1"
+  languages:
+    - en
